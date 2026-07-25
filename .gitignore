@@ -2,3 +2,8 @@
 __pycache__/
 bin/
 /mcp/
+.DS_Store
+/wikipedia_pages/
+/driftscript_output/
+/driftscript_batch/
+/nal_nlp_output/
