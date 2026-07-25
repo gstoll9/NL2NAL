@@ -73,8 +73,10 @@ OBJS_LIB  := $(filter-out $(BUILDDIR)/main.o, $(OBJS_ALL))
 DEPFILES  := $(OBJS_CORE:.o=.d)
 
 # ── Targets ───────────────────────────────────────────────────────────────────
-.PHONY: all clean test httpd
+.PHONY: all clean test httpd driftscript
 all: $(BINDIR)/driftnars $(BINDIR)/libdriftnars.a $(BINDIR)/libdriftnars.$(SHLIB_EXT) $(BINDIR)/driftscript
+
+driftscript: $(BINDIR)/driftscript
 
 # ── Stage 1: bootstrap binary — only purpose is generating RuleTable.c ────────
 $(BUILDDIR)/bootstrap: $(SRCS_CORE)
