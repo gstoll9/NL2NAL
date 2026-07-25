@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`wikiScraper` is the knowledge-acquisition pipeline for [garrettstoll.info](../../): it scrapes Wikipedia
+`wikiScraper` is the knowledge-acquisition pipeline: it scrapes Wikipedia
 articles, sends each paragraph to Gemini to translate into **DriftScript** (a Lisp-like DSL for
 Non-Axiomatic Logic / NARS), validates the output by compiling it with the `DriftNARS-main` engine, and
 writes the validated statements to a fine-tuning-ready JSONL dataset. See [mission-statement.md](mission-statement.md)
@@ -44,7 +44,7 @@ python driftscript_pipeline_batch.py "<Wikipedia Topic>"   # async, submits a Ge
 
 Both scripts: fetch the article via `wikiScraper.full_parse_wikipedia`, filter out non-content sections
 (See also, References, External links, etc.), build a Gemini context cache from
-`finetuneData/DriftScript.pdf` + `finetuneData/DriftScript_CheatSheet.md` + the page's logic-object list,
+`papers/DriftScript.pdf` + `papers/DriftScript_CheatSheet.md` + the page's logic-object list,
 then translate paragraph-by-paragraph (or submit a batch job).
 
 There is no test suite or linter configured for the Python side; validate changes by running the pipeline
@@ -96,7 +96,7 @@ outputs), not source.
 ## NL2Logic: alternative FOL-based translation path
 
 `NL2Logic-main/` is a vendored copy of [peng-gao-lab/nl2logic](https://github.com/peng-gao-lab/nl2logic)
-(see [finetuneData/NL2Logic.pdf](finetuneData/NL2Logic.pdf) for the paper). It's a second, independent way
+(see [papers/NL2Logic.pdf](papers/NL2Logic.pdf) for the paper). It's a second, independent way
 to get from natural language to validated DriftScript: instead of asking an LLM to emit DriftScript
 directly (the `driftscript_pipeline.py` approach above), NL2Logic recursively parses one sentence at a
 time into a strict First-Order Logic AST (`NL2Logic-main/ast_rl.py`: `Constant`, `Variable`,
@@ -140,7 +140,7 @@ bulk Wikipedia ingestion.
 
 `nal_translation.py` implements a subset of the translation rules from Juárez, Godoy-Calderon & Calvo
 (2023), "Non-Axiomatic Logic Modeling of English Texts for Knowledge Discovery and Commonsense Reasoning"
-(see [finetuneData/NAL_NLP_Translation.pdf](finetuneData/NAL_NLP_Translation.pdf)). Unlike the other two
+(see [papers/NAL_NLP_Translation.pdf](papers/NAL_NLP_Translation.pdf)). Unlike the other two
 paths, this one needs no LLM at all: it uses spaCy for dependency parsing/POS tagging/NER and NLTK's
 WordNet interface for hypernym lookup, deterministically applying the paper's translation rules to produce
 DriftScript. `nal_nlp_pipeline.py` is the test harness (mirrors `nl2logic_pipeline.py`); its default demo
