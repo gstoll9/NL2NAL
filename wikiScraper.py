@@ -542,7 +542,7 @@ def save_wikipedia(topic, soup=None, paragraphs=None, logic_objects=None, citati
     """
     topic = topic.replace(' ', '_')
     if not directory:
-        directory = os.path.dirname(os.path.abspath(__file__)) + f'/wikipedia_pages/{topic}/' 
+        directory = os.path.dirname(os.path.abspath(__file__)) + f'/artifacts/wikipedia_pages/{topic}/'
     
     os.makedirs(directory, exist_ok=True)
     html_path = os.path.join(directory, f"{topic}.html")

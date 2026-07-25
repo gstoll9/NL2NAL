@@ -48,7 +48,7 @@ Both scripts: fetch the article via `wikiScraper.full_parse_wikipedia`, filter o
 then translate paragraph-by-paragraph (or submit a batch job).
 
 There is no test suite or linter configured for the Python side; validate changes by running the pipeline
-against a small Wikipedia topic end-to-end and checking `driftscript_output/<Topic>/`.
+against a small Wikipedia topic end-to-end and checking `artifacts/driftscript_output/<Topic>/`.
 
 ## Architecture
 
@@ -73,10 +73,10 @@ tells the whole story, but the non-obvious parts are:
 5. **Rate limiting**: the synchronous pipeline enforces `RPM_LIMIT = 15` (4s between calls) and a hard cap
    of `MAX_DAILY_REQUESTS = 500`, halting mid-run rather than exceeding Gemini free-tier quota.
 6. **Batch variant** (`driftscript_pipeline_batch.py`) skips per-paragraph validation and rate limiting
-   entirely: it writes all prompts to `driftscript_batch/<topic>_batch.jsonl`, uploads it, and polls
-   `client.batches.get()` every 30s until the Gemini Batch API job finishes.
+   entirely: it writes all prompts to `artifacts/driftscript_batch/<topic>_batch.jsonl`, uploads it, and
+   polls `client.batches.get()` every 30s until the Gemini Batch API job finishes.
 
-Output layout per topic in `driftscript_output/<Topic>/`:
+Output layout per topic in `artifacts/driftscript_output/<Topic>/`:
 - `<Topic>_logicObjects_<timestamp>.txt` — snapshot of all logic objects (written before and after the run)
 - `<Topic>_dataset_<timestamp>.jsonl` — fine-tuning records: `{messages: [user paragraph, assistant
   DriftScript], validation_passed, validation_error_message?}`
@@ -89,9 +89,9 @@ per the "Automation-Ready Integration" tenet in the mission statement. It is not
 independently (see [mcp/README-MCP.md](mcp/README-MCP.md)). Note `mcp/` is gitignored, so it only exists
 locally, not in version control.
 
-`sentence_parsing/`, `wikipedia_pages/`, `driftscript_batch/`, and `driftscript_output/` are also gitignored
-— they hold local run artifacts (raw HTML/pickled DataFrames per scraped page, batch job inputs, pipeline
-outputs), not source.
+`sentence_parsing/`, and `artifacts/` (which holds `wikipedia_pages/`, `driftscript_batch/`,
+`driftscript_output/`, `nal_nlp_output/`, and `nl2logic_output/`) are also gitignored — they hold local run
+artifacts (raw HTML/pickled DataFrames per scraped page, batch job inputs, pipeline outputs), not source.
 
 ## NL2Logic: alternative FOL-based translation path
 
@@ -132,7 +132,7 @@ needing a separate OpenAI key. Backend SDK imports in `pipeline.py` are lazy (mo
 `Pipeline.rephrase_and_parse()`, converts the resulting AST with `to_driftscript()`, and validates it by
 reusing `driftscript_pipeline.validate_driftscript()` — the same compiled-binary check the Wikipedia
 pipeline uses. Run it with `python nl2logic_pipeline.py "Some sentence." "Another one."` (no args uses a
-small built-in demo set); results land in `nl2logic_output/results_<timestamp>.json`. Since NL2Logic parses
+small built-in demo set); results land in `artifacts/nl2logic_output/results_<timestamp>.json`. Since NL2Logic parses
 one sentence at a time, this path is for testing/validating the FOL→DriftScript conversion itself, not for
 bulk Wikipedia ingestion.
 

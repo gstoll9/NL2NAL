@@ -1,9 +1,6 @@
-/sentence_parsing/
+/artifacts/
 __pycache__/
 bin/
 /mcp/
+/sentence parsing/
 .DS_Store
-/wikipedia_pages/
-/driftscript_output/
-/driftscript_batch/
-/nal_nlp_output/

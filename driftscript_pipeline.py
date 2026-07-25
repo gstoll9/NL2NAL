@@ -16,7 +16,7 @@ import subprocess
 from wikiScraper import full_parse_wikipedia
 
 # output directory
-output_folder = "driftscript_output"
+output_folder = os.path.join("artifacts", "driftscript_output")
 output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), output_folder)
 os.makedirs(output_dir, exist_ok=True)
 

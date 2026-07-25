@@ -19,12 +19,12 @@ from driftscript_pipeline import setup_context_cache, validate_driftscript, appe
 model = "gemini-3.5-flash"
 
 # output directory
-output_folder = "driftscript_output"
+output_folder = os.path.join("artifacts", "driftscript_output")
 output_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), output_folder)
 os.makedirs(output_dir, exist_ok=True)
 
 # batch directory
-batch_folder = "driftscript_batch"
+batch_folder = os.path.join("artifacts", "driftscript_batch")
 batch_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), batch_folder)
 os.makedirs(batch_dir, exist_ok=True)
 

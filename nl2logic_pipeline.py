@@ -19,7 +19,7 @@ DEFAULT_SENTENCES = [
     "John gave Mary a book.",
 ]
 
-output_folder = "nl2logic_output"
+output_folder = os.path.join("artifacts", "nl2logic_output")
 output_dir = os.path.join(SCRIPT_DIR, output_folder)
 
 

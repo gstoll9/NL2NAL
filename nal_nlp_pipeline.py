@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "NL2Logic-main"))
 from nal_translation import translate_sentence, MISSING_CASES
 from driftscript_pipeline import validate_driftscript
 
-output_dir = os.path.join(SCRIPT_DIR, "nal_nlp_output")
+output_dir = os.path.join(SCRIPT_DIR, "artifacts", "nal_nlp_output")
 
 # Paper's own worked examples (Section 5), labeled by dependency case, for
 # direct comparison against the expected NAL formulas quoted in the article.
