@@ -1,0 +1,7 @@
+wtpsplit
+openai
+ollama
+google-genai>=0.5.0
+pydantic
+python-dotenv
+torch

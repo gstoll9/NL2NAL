@@ -1,0 +1,16 @@
+Paragraph Text:
+{paragraph text}
+
+Topics with Wikipedia Links in this paragraph:
+{list of logic objects in the paragraph text}
+
+CRITICAL CONSTRAINTS:
+1. All DriftScript statements are wrapped in parenthesis ()
+2. All DriftScript statements start with believe (believe ...)
+3. Do not include logic with numerical facts or measurements including comparisons, such as "90% mass", "5 astronomical units", "greater_mass" etc.
+4. Use the existing logic objects and add to them sparingly
+5. You must output valid DriftScript statements. Consider the arity of each term. Use variables where appropriate (e.g., $var).
+6. Only use Non-Axiomatic Logic (NAL) levels 1-7.
+
+Existing Logic Objects:
+{list of all logic object for this page}

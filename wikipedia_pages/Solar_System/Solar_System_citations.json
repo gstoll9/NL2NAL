@@ -1,0 +1,93 @@
+[
+  {
+    "text":"Lurie, John C.; Henry, Todd J.; Jao, Wei-Chun; et\u00a0al. (2014). \"The Solar neighborhood. XXXIV. A search for planets orbiting nearby M dwarfs using astrometry\". The Astronomical Journal. 148 (5): 91. arXiv:1407.4820. Bibcode:2014AJ....148...91L. doi:10.1088\/0004-6256\/148\/5\/91. ISSN\u00a00004-6256. S2CID\u00a0118492541.",
+    "links":[
+      "\/\/en.wikipedia.org\/wiki\/ArXiv_(identifier)",
+      "https:\/\/arxiv.org\/abs\/1407.4820",
+      "\/\/en.wikipedia.org\/wiki\/Bibcode_(identifier)",
+      "https:\/\/ui.adsabs.harvard.edu\/abs\/2014AJ....148...91L",
+      "\/\/en.wikipedia.org\/wiki\/Doi_(identifier)",
+      "https:\/\/doi.org\/10.1088%2F0004-6256%2F148%2F5%2F91",
+      "\/\/en.wikipedia.org\/wiki\/ISSN_(identifier)",
+      "https:\/\/search.worldcat.org\/issn\/0004-6256",
+      "\/\/en.wikipedia.org\/wiki\/S2CID_(identifier)",
+      "https:\/\/api.semanticscholar.org\/CorpusID:118492541"
+    ]
+  },
+  {
+    "text":"\"The One Hundred Nearest Star Systems\". astro.gsu.edu. Research Consortium On Nearby Stars, Georgia State University. 7 September 2007. Archived from the original on 12 November 2007. Retrieved 2 December 2014.",
+    "links":[
+      "http:\/\/www.astro.gsu.edu\/RECONS\/TOP100.posted.htm",
+      "https:\/\/web.archive.org\/web\/20071112173559\/http:\/\/www.chara.gsu.edu\/RECONS\/TOP100.posted.htm"
+    ]
+  },
+  {
+    "text":"\"Solar System Objects\". NASA\/JPL Solar System Dynamics. Archived from the original on 7 July 2021. Retrieved 14 August 2023.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/",
+      "https:\/\/web.archive.org\/web\/20210707142304\/https:\/\/ssd.jpl.nasa.gov\/"
+    ]
+  },
+  {
+    "text":"\"Latest Published Data\". The International Astronomical Union Minor Planet Center. Archived from the original on 5 March 2019. Retrieved 27 May 2024.",
+    "links":[
+      "https:\/\/minorplanetcenter.net\/mpc\/summary",
+      "https:\/\/web.archive.org\/web\/20190305034947\/https:\/\/minorplanetcenter.net\/mpc\/summary"
+    ]
+  },
+  {
+    "text":"Yeomans, Donald K. \"HORIZONS Web-Interface for Neptune Barycenter (Major Body=8)\". jpl.nasa.gov. JPL Horizons On-Line Ephemeris System. Archived from the original on 7 September 2021. Retrieved 18 July 2014.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/horizons_batch.cgi?batch=1&COMMAND=%278%27&TABLE_TYPE=%27ELEMENTS%27&START_TIME=%272000-01-01%27&STOP_TIME=%272000-01-02%27&STEP_SIZE=%27200%20years%27&CENTER=%27@0%27&OUT_UNITS=%27AU-D%27",
+      "\/\/en.wikipedia.org\/wiki\/JPL_Horizons_On-Line_Ephemeris_System",
+      "https:\/\/web.archive.org\/web\/20210907055935\/https:\/\/ssd.jpl.nasa.gov\/horizons_batch.cgi?batch=1&COMMAND=%278%27&TABLE_TYPE=%27ELEMENTS%27&START_TIME=%272000-01-01%27&STOP_TIME=%272000-01-02%27&STEP_SIZE=%27200%20years%27&CENTER=%27%400%27&OUT_UNITS=%27AU-D%27"
+    ]
+  },
+  {
+    "text":"Williams, David (27 December 2021). \"Planetary Fact Sheet\u00a0\u2013 Metric\". Goddard Space Flight Center. Archived from the original on 18 August 2011. Retrieved 11 December 2022.",
+    "links":[
+      "https:\/\/nssdc.gsfc.nasa.gov\/planetary\/factsheet",
+      "\/\/en.wikipedia.org\/wiki\/Goddard_Space_Flight_Center",
+      "https:\/\/web.archive.org\/web\/20110818181734\/http:\/\/nssdc.gsfc.nasa.gov\/planetary\/factsheet\/"
+    ]
+  },
+  {
+    "text":"\"Planetary Satellite Physical Parameters\". JPL (Solar System Dynamics). 13 July 2006. Archived from the original on 1 November 2013. Retrieved 29 January 2008.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/?sat_phys_par",
+      "\/\/en.wikipedia.org\/wiki\/JPL",
+      "https:\/\/web.archive.org\/web\/20131101144111\/http:\/\/ssd.jpl.nasa.gov\/?sat_phys_par"
+    ]
+  },
+  {
+    "text":"\"HORIZONS Web-Interface\". NASA. 21 September 2013. Archived from the original on 28 March 2007. Retrieved 4 December 2013.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/?horizons",
+      "https:\/\/web.archive.org\/web\/20070328180634\/http:\/\/ssd.jpl.nasa.gov\/?horizons"
+    ]
+  },
+  {
+    "text":"\"Planetary Satellite Physical Parameters\". Jet Propulsion Laboratory (Solar System Dynamics). 13 July 2006. Archived from the original on 1 November 2013. Retrieved 29 January 2008.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/?sat_phys_par",
+      "\/\/en.wikipedia.org\/wiki\/Jet_Propulsion_Laboratory",
+      "https:\/\/web.archive.org\/web\/20131101144111\/http:\/\/ssd.jpl.nasa.gov\/?sat_phys_par"
+    ]
+  },
+  {
+    "text":"\"JPL Small-Body Database Browser: 225088 Gonggong (2007 OR10)\" (20 September 2015 last obs.). Jet Propulsion Laboratory. 10 April 2017. Archived from the original on 10 June 2020. Retrieved 20 February 2020.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/sbdb.cgi?sstr=2225088",
+      "\/\/en.wikipedia.org\/wiki\/Jet_Propulsion_Laboratory",
+      "https:\/\/web.archive.org\/web\/20200610013703\/https:\/\/ssd.jpl.nasa.gov\/sbdb.cgi?sstr=2225088"
+    ]
+  },
+  {
+    "text":"\"JPL Small-Body Database Browser: (2015 TG387)\" (2018-10-17 last obs.). Jet Propulsion Laboratory. Archived from the original on 14 April 2020. Retrieved 13 December 2018.",
+    "links":[
+      "https:\/\/ssd.jpl.nasa.gov\/sbdb.cgi?sstr=3830896",
+      "\/\/en.wikipedia.org\/wiki\/Jet_Propulsion_Laboratory",
+      "https:\/\/web.archive.org\/web\/20200414180200\/https:\/\/ssd.jpl.nasa.gov\/sbdb.cgi?sstr=3830896"
+    ]
+  }
+]
