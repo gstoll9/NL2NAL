@@ -2,5 +2,5 @@
 __pycache__/
 bin/
 /mcp/
-/sentence parsing/
+/NER/
 .DS_Store

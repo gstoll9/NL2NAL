@@ -29,7 +29,7 @@ DriftScript validation shells out to a compiled binary, so build the engine once
 pipeline script:
 
 ```bash
-cd DriftNARS-main && make
+cd DriftNARS-main && make driftscript
 ```
 
 This produces `DriftNARS-main/bin/driftscript`, which `driftscript_pipeline.py`'s `validate_driftscript()`
@@ -89,7 +89,7 @@ per the "Automation-Ready Integration" tenet in the mission statement. It is not
 independently (see [mcp/README-MCP.md](mcp/README-MCP.md)). Note `mcp/` is gitignored, so it only exists
 locally, not in version control.
 
-`sentence_parsing/`, and `artifacts/` (which holds `wikipedia_pages/`, `driftscript_batch/`,
+`NER/`, and `artifacts/` (which holds `wikipedia_pages/`, `driftscript_batch/`,
 `driftscript_output/`, `nal_nlp_output/`, and `nl2logic_output/`) are also gitignored — they hold local run
 artifacts (raw HTML/pickled DataFrames per scraped page, batch job inputs, pipeline outputs), not source.
 
