@@ -47,13 +47,16 @@ Results land in `artifacts/nl2logic_output/results_<timestamp>.json`.
 ### 4. Rule-based translation (no LLM at all)
 
 ```bash
+brew install swi-prolog
 pip install -r requirements-nal.txt
-python -m spacy download en_core_web_md
 python -c "import nltk; nltk.download('wordnet'); nltk.download('omw-1.4')"
 python nal_nlp_pipeline.py
 ```
 
-No `.env`/API key needed. Output lands in `artifacts/nal_nlp_output/`.
+No `.env`/API key needed. Also requires `english-nal/` to be vendored with its own runtime dependencies
+(full Stanford Parser, wordnet-prolog, a couple of JAXB compatibility jars) — see
+[CLAUDE.md](CLAUDE.md#english_nal_bridgepy-rule-based-non-llm-translation-path) for the full setup.
+Output lands in `artifacts/nal_nlp_output/`.
 
 ## Overview
 
@@ -65,7 +68,7 @@ guaranteed to actually parse:
 |------|-------------|--------------|
 | **Gemini / DriftScript** | [`driftscript_pipeline.py`](driftscript_pipeline.py), [`driftscript_pipeline_batch.py`](driftscript_pipeline_batch.py) | Scrapes a Wikipedia article ([`wikiScraper.py`](wikiScraper.py)), sends each paragraph to Gemini with a cached DriftScript reference (PDF + cheat sheet), and asks the LLM to emit DriftScript directly. |
 | **NL2Logic (FOL)** | [`nl2logic_pipeline.py`](nl2logic_pipeline.py), [`NL2Logic-main/`](NL2Logic-main) | Parses one sentence at a time into a strict First-Order Logic AST, then deterministically compiles that AST into DriftScript — no LLM involved in the logic step itself (an LLM only helps rephrase/parse the sentence into the AST). |
-| **Rule-based (non-LLM)** | [`nal_translation.py`](nal_translation.py), [`nal_nlp_pipeline.py`](nal_nlp_pipeline.py) | Implements translation rules from a published NAL-modeling paper using spaCy dependency parsing and WordNet — fully deterministic, no API key required. |
+| **Rule-based (non-LLM)** | [`english_nal_bridge.py`](english_nal_bridge.py), [`nal_nlp_pipeline.py`](nal_nlp_pipeline.py) | Shells out to the paper authors' own vendored Prolog implementation ([`english-nal/`](english-nal)) and compiles its judgments through DriftScript to raw Narsese — fully deterministic, no API key required. |
 
 Every path's generated statements are piped through the compiled `DriftNARS-main/bin/driftscript`
 binary; pass/fail plus the compiler's output is recorded alongside each translation, so failed
@@ -85,6 +88,13 @@ correction corpus).
   Wikipedia browsing as MCP tools; a piloting layer for future agent-driven scraping, not wired into
   any pipeline yet.
 - [`test_notebooks/`](test_notebooks) — incremental/manual-testing notebooks for the pipelines above.
+- [`benchmarks/`](benchmarks) — exploratory notebooks evaluating NARS-style reasoning against published QA
+  datasets. `benchmarks/triviaqa-rc/` is gitignored; download it yourself from
+  [nlp.cs.washington.edu/triviaqa](https://nlp.cs.washington.edu/triviaqa/) or directly via:
+  ```bash
+  curl -L -o triviaqa-rc.tar.gz https://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz
+  mkdir -p benchmarks && tar -xzf triviaqa-rc.tar.gz -C benchmarks
+  ```
 - `artifacts/` — gitignored output directory for all pipeline runs (Wikipedia HTML/pickles, batch job
   inputs, generated datasets, timing logs).
 

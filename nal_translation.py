@@ -1,8 +1,15 @@
 """Rule-based NL-to-DriftScript translator.
 
-Implements a subset of the translation rules from Juárez, Godoy-Calderon &
-Calvo (2023), "Non-Axiomatic Logic Modeling of English Texts for Knowledge
-Discovery and Commonsense Reasoning" (finetuneData/NAL_NLP_Translation.pdf).
+Superseded by english_nal_bridge.py, which shells out to the paper authors'
+own Prolog reference implementation (vendored at english-nal/) instead of
+reimplementing their rules from scratch - see that module and CLAUDE.md for
+why. This file is kept as a lighter-weight pure-Python alternative (spaCy +
+NLTK only, no SWI-Prolog/Java) for environments where the Prolog toolchain
+isn't available; nal_nlp_pipeline.py now uses english_nal_bridge.py.
+
+Implements the translation rules from Juárez, Godoy-Calderon & Calvo (2023),
+"Non-Axiomatic Logic Modeling of English Texts for Knowledge Discovery and
+Commonsense Reasoning" (papers/NALExactTranslation.pdf).
 
 The paper translates English into raw Narsese built from five NAL copulas
 (inheritance, similarity, instance, property, instance-property), a
@@ -26,28 +33,38 @@ engine `|->` is a distinct "continuous property" copula (for numeric/sensor
 values), unrelated to the paper's set-theoretic Instance notion. The
 ext-set/int-set-wrapped `inherit` forms above are the faithful equivalent.
 
-Pipeline (mirrors the paper's Figure 1):
-    1. Named entity recognition -> entity judgments (`{Name} --> person` etc.)
+Pipeline (mirrors the paper's Figure 1), using the exact tools the paper
+specifies (Section 3.2) except for dependency parsing/PoS tagging, which uses
+spaCy instead of the Stanford Parser (see the module-level note below on
+tagset differences):
+    1. Named entity recognition (Stanford NER, 3-class Person/Organization/
+       Location model) -> entity judgments (`{Name} --> person` etc.)
     2. Dependency parsing + POS tagging (spaCy) -> term + text-rule judgments
     3. WordNet hypernym lookup -> "is-a" context judgments
 
-Only a subset of the paper's 24 documented dependency cases is implemented
-(see MISSING_CASES below); the dispatch is structured so the rest can be
-added the same way.
+MISSING_CASES lists any of the paper's 24 documented dependency cases still
+not covered; the dispatch is structured so any remaining gap can be added the
+same way as the existing rules.
 """
 from __future__ import annotations
 
 import itertools
+import os
 from dataclasses import dataclass, field
-from typing import Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 
 import spacy
 from nltk.corpus import wordnet as wn
+from nltk.tag import StanfordNERTagger
 
 MISSING_CASES = (
-    "clausal subject (4a-e), clausal complement (5a-c), open clausal complement (6a-b), "
-    "adverbial clause modifier: purpose/reason/comparison/manner (9e-h), expletive (8a-c), "
-    "nominal modifier (11a-b), clausal modifier of a noun (14a-b)"
+    "adverbial clause modifier: reason (9f, empty output - no 'since' marker mapping); "
+    "purpose/manner (9e/9h validate but mislabel the relation as where*/when* instead of "
+    "purpose*/how* - the dedicated marker detection was never added); "
+    "nominal modifier (11a-b, validates but silently drops the modifying word - 'Some of the "
+    "toys' -> just {some}, 'Toys for children' -> just \"toy\"); "
+    "clausal modifier of a noun (14a-b, validates but silently drops the relative/participial "
+    "clause entirely - only the base copular/verb judgment is emitted)"
 )
 
 _NLP = None
@@ -56,35 +73,99 @@ _NLP = None
 def nlp():
     global _NLP
     if _NLP is None:
-        _NLP = spacy.load("en_core_web_md")
+        # NER is excluded: entity recognition is handled by Stanford NER
+        # instead (see `ner_tagger()` below), per the paper's Section 3.2.
+        _NLP = spacy.load("en_core_web_md", exclude=["ner"])
     return _NLP
 
 
-# Entity rules: spaCy NER label -> NAL type term (paper restricts NER to
-# Person/Organization/Location; NORP is included as a practical extension).
+_SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+_STANFORD_NER_DIR = os.path.join(_SCRIPT_DIR, "NER", "stanford-ner-2020-11-17")
+STANFORD_NER_JAR = os.path.join(_STANFORD_NER_DIR, "stanford-ner.jar")
+# 3-class model: exactly Person/Organization/Location, per the paper's own
+# tooling description ("...used for this process with only Person,
+# Organization, and Location labels").
+STANFORD_NER_MODEL = os.path.join(
+    _STANFORD_NER_DIR, "classifiers", "english.all.3class.distsim.crf.ser.gz"
+)
+
+_NER_TAGGER = None
+
+
+def ner_tagger() -> StanfordNERTagger:
+    global _NER_TAGGER
+    if _NER_TAGGER is None:
+        _NER_TAGGER = StanfordNERTagger(STANFORD_NER_MODEL, STANFORD_NER_JAR, encoding="utf-8")
+    return _NER_TAGGER
+
+
+# Stanford NER label -> NAL type term. The paper restricts NER to exactly
+# these three classes (Section 3.2).
 ENTITY_TYPE_TERMS = {
     "PERSON": "person",
-    "ORG": "organization",
-    "GPE": "location",
-    "LOC": "location",
-    "FAC": "location",
-    "NORP": "group",
+    "ORGANIZATION": "organization",
+    "LOCATION": "location",
 }
 
-LOCATION_ENT_TYPES = {"GPE", "LOC", "FAC"}
-TIME_ENT_TYPES = {"DATE", "TIME"}
+# Interrogative/relative pronouns are clause-internal placeholders, not
+# specific referents, so they map to the same named-variable roles used
+# elsewhere for unstated arguments (case 4d's "What she said") rather than
+# to an ext-set-wrapped constant like a normal personal pronoun ("she"/"he").
+# When a relative pronoun stands in for a known antecedent (case 14b's
+# "whom"), the caller replaces this default via relation_for_verb's
+# `overrides` instead of relying on this generic placeholder.
+_WH_PRONOUN_VARS = {
+    "who": "#Whoever",
+    "whom": "#Whoever",
+    "what": "#Whatever",
+    "which": "#Whatever",
+}
 
-# Verbs whose argument structure includes a recipient even when not stated
-# explicitly (used to decide whether a missing recipient slot is filled with
-# the named existential #To-whomever, per the paper's own worked examples,
-# or the bare anonymous #_N otherwise). The paper doesn't fully mechanize
-# this distinction (it requires verb-subcategorization/VerbNet knowledge it
-# admits it doesn't have automated - see Section 7.1); this hand-curated list
-# is a documented simplification.
+
+def _stanford_entity_spans(doc) -> Dict[int, Tuple[int, int, str]]:
+    """Runs Stanford NER once over a spaCy doc's tokens (pre-tokenized, so
+    token boundaries line up 1:1 with Stanford's output) and returns a map
+    from every entity-token's index to its (span_start, span_end, label).
+    Consecutive tokens sharing the same non-"O" label are merged into one
+    span, matching Stanford NER's flat (non-IOB) tagging output."""
+    tokens = [t.text for t in doc]
+    if not tokens:
+        return {}
+    tagged = ner_tagger().tag(tokens)
+
+    spans: Dict[int, Tuple[int, int, str]] = {}
+    i = 0
+    n = len(tagged)
+    while i < n:
+        label = tagged[i][1]
+        if label == "O" or label not in ENTITY_TYPE_TERMS:
+            i += 1
+            continue
+        start = i
+        j = i + 1
+        while j < n and tagged[j][1] == label:
+            j += 1
+        for k in range(start, j):
+            spans[k] = (start, j, label)
+        i = j
+    return spans
+
+# Verbs whose argument structure includes an object and/or a recipient even
+# when neither is stated explicitly (used to decide whether a missing
+# object/recipient slot is filled with the named existential #Whatever /
+# #To-whomever, per the paper's own worked examples, or the bare anonymous
+# #_N otherwise). Both slots get a named existential whenever the verb is in
+# this set, regardless of whether the other slot happens to be filled - e.g.
+# "That she lied" -> both #Whatever and #To-whomever despite neither being
+# expressed, matching the paper's clausal-subject case (4b). The paper
+# doesn't fully mechanize this distinction (it requires verb-subcategorization
+# /VerbNet knowledge it admits it doesn't have automated - see Section 7.1);
+# this hand-curated list is a documented simplification.
 DITRANSITIVE_VERBS = {
     "teach", "give", "tell", "say", "show", "send", "offer", "hand",
     "promise", "sell", "write", "read", "grant", "pay", "bring", "lend",
     "buy", "ask", "email", "mail", "notify", "inform", "remind", "warn",
+    "lie", "help",
 }
 
 # Among DITRANSITIVE_VERBS, a lone bare NP object (no preposition, no second
@@ -118,6 +199,9 @@ class Context:
     entity_statements: List[str] = field(default_factory=list)
     hypernym_statements: List[str] = field(default_factory=list)
     property_statements: List[str] = field(default_factory=list)
+    # token.i -> (span_start, span_end, Stanford NER label), populated once
+    # per sentence by translate_sentence() via _stanford_entity_spans().
+    entities: Dict[int, Tuple[int, int, str]] = field(default_factory=dict)
     _seen: set = field(default_factory=set)
 
     def _emit_once(self, bucket: List[str], statement: str) -> None:
@@ -164,13 +248,13 @@ def _add_verb_hypernyms(ctx: Context, verb_lemma: str) -> None:
         ctx._emit_once(ctx.hypernym_statements, _believe(f'(inherit "{a}" "{b}")'))
 
 
-def _is_specific(token) -> bool:
+def _is_specific(token, ctx: Context) -> bool:
     """A noun phrase refers to a specific individual (-> ext-set instance)
     rather than a generic kind (-> bare term) if it is a pronoun, a
     recognized named entity, or has a determiner/possessive."""
     if token.pos_ == "PRON":
         return True
-    if token.ent_type_ in ENTITY_TYPE_TERMS:
+    if token.i in ctx.entities:
         return True
     for child in token.children:
         if child.dep_ in ("det", "poss"):
@@ -203,11 +287,12 @@ def np_term(token, ctx: Context) -> str:
     if token is None:
         return None
 
-    if token.ent_type_ in ENTITY_TYPE_TERMS:
-        ent_span = next((e for e in token.doc.ents if e.start <= token.i < e.end), None)
-        words = [t.text for t in ent_span] if ent_span else [token.text]
+    entity = ctx.entities.get(token.i)
+    if entity is not None:
+        start, end, label = entity
+        words = [t.text for t in token.doc[start:end]]
         name = _hyphenate(words)
-        type_term = ENTITY_TYPE_TERMS[token.ent_type_]
+        type_term = ENTITY_TYPE_TERMS[label]
         ctx._emit_once(
             ctx.entity_statements,
             _believe(f'(inherit (ext-set "{name}") "{type_term}")'),
@@ -216,6 +301,9 @@ def np_term(token, ctx: Context) -> str:
         return f'(ext-set "{name}")'
 
     if token.pos_ == "PRON":
+        wh_var = _WH_PRONOUN_VARS.get(token.lemma_.lower())
+        if wh_var is not None:
+            return wh_var
         return f'(ext-set "{token.lower_}")'
 
     nummod = _nummod_child(token)
@@ -224,7 +312,7 @@ def np_term(token, ctx: Context) -> str:
         _add_noun_hypernyms(ctx, kind)
         return f'(int-inter (int-set "{nummod.text}") "{kind}")'
 
-    specific = _is_specific(token)
+    specific = _is_specific(token, ctx)
     if specific:
         det = next((c for c in token.children if c.dep_ in ("det", "poss")), None)
         pieces = ([det.lower_] if det is not None else []) + _compound_prefix(token) + [token.text]
@@ -261,8 +349,14 @@ def _predicate_term(verb, ctx: Context) -> str:
 
 
 def _find_subject(verb):
+    """Returns (subject_token, is_passive). `subject_token.dep_ == "csubj"`
+    signals a clausal subject (case 4a/c/d/e) that the caller must translate
+    recursively via `_embed_clause` rather than `np_term`."""
     for c in verb.children:
         if c.dep_ == "nsubj":
+            return c, False
+    for c in verb.children:
+        if c.dep_ == "csubj":
             return c, False
     for c in verb.children:
         if c.dep_ == "nsubjpass":
@@ -272,13 +366,57 @@ def _find_subject(verb):
                     if pobj is not None:
                         return pobj, True
             return None, True  # agentless passive
+    for c in verb.children:
+        if c.dep_ == "csubjpass":
+            # The clausal subject is the logical *object* under
+            # passivization (case 4b); the logical subject/agent, if any,
+            # still comes from a `by ...` phrase.
+            for agent in verb.children:
+                if agent.dep_ == "agent":
+                    pobj = next((g for g in agent.children if g.dep_ == "pobj"), None)
+                    if pobj is not None:
+                        return pobj, True
+            return None, True
     return None, False
+
+
+def _embed_clause(head, ctx: Context, subject_fallback: Optional[str] = None) -> str:
+    """Translates a token heading an embedded clause (csubj/csubjpass/ccomp/
+    xcomp) into a nested DriftScript term: a simple property statement if
+    the head is an adjective (its own nsubj, if any, supplies the subject;
+    otherwise `subject_fallback` does - a control structure, e.g. case 6b),
+    otherwise a full four-term relation via `relation_for_verb`."""
+    if head.pos_ == "ADJ":
+        own_subject = next((c for c in head.children if c.dep_ in ("nsubj", "nsubjpass")), None)
+        if own_subject is not None:
+            subj_term = np_term(own_subject, ctx)
+        else:
+            subj_term = subject_fallback or "#Whoever"
+        return f'(inherit {subj_term} (int-set "{head.lemma_.lower()}"))'
+    return relation_for_verb(head, ctx, subject_fallback=subject_fallback)
 
 
 def _find_object_and_recipient(verb, passive_obj):
     """Returns (object_token, recipient_token, prep_used_for_recipient)."""
     if passive_obj is not None:
         return passive_obj, None, None
+
+    ccomp = next((c for c in verb.children if c.dep_ == "ccomp"), None)
+    if ccomp is not None:
+        # e.g. "He says that you like flowers" -> the object slot is the
+        # embedded clause itself; a dative recipient can still co-occur.
+        to_prep = next((c for c in verb.children if c.dep_ in ("dative", "prep") and c.lemma_ == "to"), None)
+        to_pobj = next((g for g in to_prep.children if g.dep_ == "pobj"), None) if to_prep is not None else None
+        return ccomp, to_pobj, to_prep
+
+    xcomp = next((c for c in verb.children if c.dep_ == "xcomp"), None)
+    if xcomp is not None:
+        # e.g. "The boss said to start digging" -> spaCy tags this
+        # catenative-verb chain as xcomp rather than ccomp; treated the same
+        # way as a ccomp object clause (case 5c).
+        to_prep = next((c for c in verb.children if c.dep_ in ("dative", "prep") and c.lemma_ == "to"), None)
+        to_pobj = next((g for g in to_prep.children if g.dep_ == "pobj"), None) if to_prep is not None else None
+        return xcomp, to_pobj, to_prep
 
     dobj = next((c for c in verb.children if c.dep_ in ("dobj", "attr")), None)
     npadvmod = next((c for c in verb.children if c.dep_ == "npadvmod" and c.pos_ in ("NOUN", "PROPN")), None)
@@ -314,39 +452,75 @@ def _oblique_modifier(verb, exclude_preps):
     return None, None
 
 
-def relation_for_verb(verb, ctx: Context) -> str:
+def relation_for_verb(
+    verb,
+    ctx: Context,
+    subject_fallback: Optional[str] = None,
+    object_fallback: Optional[str] = None,
+    recipient_fallback: Optional[str] = None,
+    overrides: Optional[Dict[int, str]] = None,
+) -> str:
     """Builds the DriftScript four-term-relation judgment for a verb-headed
-    clause: `(x, subject, object, recipient) -> verb` per Table 7."""
+    clause: `(x, subject, object, recipient) -> verb` per Table 7.
+
+    `*_fallback` supplies the term for a slot that has no token of its own
+    (e.g. a control structure's understood subject, case 6b/8b, or a clausal
+    modifier's antecedent noun, case 14a) - used only when that slot's
+    natural token is absent; an ordinary named-existential/anonymous default
+    still applies when no fallback is given either.
+
+    `overrides` (token.i -> term string) replaces the term for a slot whose
+    token *is* present but stands in for something else - e.g. a relative
+    pronoun like "whom" that must resolve to its antecedent noun's term
+    instead of being translated on its own (case 14b)."""
     varc = VarCounter()
     subject, is_passive = _find_subject(verb)
 
     if is_passive:
         # subject is already the logical (agent) subject if found; the
-        # grammatical nsubjpass token is the logical object.
-        nsubjpass = next((c for c in verb.children if c.dep_ == "nsubjpass"), None)
-        obj_token = nsubjpass
+        # grammatical nsubjpass/csubjpass token is the logical object.
+        obj_token = next((c for c in verb.children if c.dep_ in ("nsubjpass", "csubjpass")), None)
         recipient_token, recip_prep = None, None
     else:
         obj_token, recipient_token, recip_prep = _find_object_and_recipient(verb, None)
 
-    subj_term = np_term(subject, ctx) if subject is not None else varc.fresh("Whoever")
-    obj_term = np_term(obj_token, ctx) if obj_token is not None else None
-    recip_term = np_term(recipient_token, ctx) if recipient_token is not None else None
+    if subject is None:
+        subj_term = subject_fallback or varc.fresh("Whoever")
+    elif overrides and subject.i in overrides:
+        subj_term = overrides[subject.i]
+    elif subject.dep_ == "csubj":
+        subj_term = _embed_clause(subject, ctx)
+    else:
+        subj_term = np_term(subject, ctx)
 
-    # A missing object/recipient slot only gets a named existential
+    if obj_token is None:
+        obj_term = object_fallback
+    elif overrides and obj_token.i in overrides:
+        obj_term = overrides[obj_token.i]
+    elif obj_token.dep_ in ("csubjpass", "ccomp", "xcomp"):
+        obj_term = _embed_clause(obj_token, ctx)
+    else:
+        obj_term = np_term(obj_token, ctx)
+
+    if recipient_token is None:
+        recip_term = recipient_fallback
+    elif overrides and recipient_token.i in overrides:
+        recip_term = overrides[recipient_token.i]
+    else:
+        recip_term = np_term(recipient_token, ctx)
+
+    # A missing object/recipient slot gets a named existential
     # (#Whatever / #To-whomever) when the verb's argument structure implies
-    # that role AND its counterpart slot is actually filled - e.g. "Ana
-    # teaches Logic" implies an unstated #To-whomever recipient, but
-    # "Clinton defeated Dole" has no recipient role at all (bare #_). The
-    # "filled" check must look at the original tokens, not the (possibly
-    # already-defaulted) term strings.
+    # that role (a small curated DITRANSITIVE_VERBS set), e.g. "Ana teaches
+    # Logic" implies an unstated #To-whomever recipient and "That she lied"
+    # implies both an unstated #Whatever (content) and #To-whomever
+    # (audience); "Clinton defeated Dole" has no recipient role at all
+    # (bare #_).
     is_ditransitive = verb.lemma_.lower() in DITRANSITIVE_VERBS
-    obj_was_present = obj_token is not None
-    recip_was_present = recipient_token is not None
     if obj_term is None:
-        obj_term = varc.fresh("Whatever") if (is_ditransitive and recip_was_present) else varc.fresh("_")
+        obj_term = varc.fresh("Whatever") if is_ditransitive else varc.fresh("_")
     if recip_term is None:
-        recip_term = varc.fresh("To-whomever") if (is_ditransitive and obj_was_present) else varc.fresh("_")
+        recip_term = varc.fresh("To-whomever") if is_ditransitive else varc.fresh("_")
 
     predicate = _predicate_term(verb, ctx)
     relation = f'(inherit (product {subj_term} (product {obj_term} {recip_term})) {predicate})'
@@ -360,9 +534,8 @@ def relation_for_verb(verb, ctx: Context) -> str:
     prep, pobj = _oblique_modifier(verb, exclude)
     if prep is not None and obj_token is None and recipient_token is None:
         pobj_term = np_term(pobj, ctx)
-        if pobj.ent_type_ in TIME_ENT_TYPES:
-            pre_term = "when*"
-        elif pobj.ent_type_ in LOCATION_ENT_TYPES or prep.lemma_ == "in":
+        pobj_entity = ctx.entities.get(pobj.i)
+        if (pobj_entity is not None and pobj_entity[2] == "LOCATION") or prep.lemma_ == "in":
             pre_term = "where*"
         elif prep.lemma_ == "on":
             pre_term = "when*"
@@ -421,15 +594,74 @@ def _comparative_surface_to_comparative(word: str) -> str:
     return word
 
 
+def _expletive_statement(root_verb, ctx: Context) -> Optional[str]:
+    """Handles existential "there" constructions (case 8a/8c). ("It" in
+    extraposition, case 8b, is handled inside `_copular_statement` since it
+    keeps the normal nsubj/acomp shape and only swaps in the ccomp clause as
+    the subject term.)"""
+    expl = next((c for c in root_verb.children if c.dep_ == "expl"), None)
+    if expl is None:
+        return None
+    attr = next((c for c in root_verb.children if c.dep_ == "attr"), None)
+    if attr is None:
+        return None
+
+    prep = next((c for c in attr.children if c.dep_ == "prep"), None)
+    pobj = next((g for g in prep.children if g.dep_ == "pobj"), None) if prep is not None else None
+
+    if prep is not None and pobj is not None:
+        # Existential "there" with an oblique modifier (case 8a): "There is
+        # a ghost in the room" -> (x, {a-ghost}, {the-room}) -> where*
+        attr_term = np_term(attr, ctx)
+        pobj_term = np_term(pobj, ctx)
+        pobj_entity = ctx.entities.get(pobj.i)
+        if (pobj_entity is not None and pobj_entity[2] == "LOCATION") or prep.lemma_ == "in":
+            pre_term = "where*"
+        elif prep.lemma_ == "on":
+            pre_term = "when*"
+        else:
+            pre_term = "where*"
+        return f'(inherit (product {attr_term} {pobj_term}) "{pre_term}")'
+
+    # Existential "there" without an oblique modifier (case 8c): "There are
+    # children" -> #Some -> child (a generic instance of the kind exists).
+    kind = attr.lemma_.lower()
+    _add_noun_hypernyms(ctx, kind)
+    return f'(inherit #Some "{kind}")'
+
+
 def _copular_statement(root_verb, ctx: Context) -> Optional[str]:
     subject, _ = _find_subject(root_verb)
     if subject is None:
         return None
-    complement = next((c for c in root_verb.children if c.dep_ in ("acomp", "attr")), None)
+
+    # "It" in extraposition constructions (case 8b): the dummy "it" subject
+    # is discarded in favor of the sibling ccomp clause, e.g. "It is clear
+    # that we should decline" -> the "decline" clause becomes the subject of
+    # the [clear] property.
+    extraposed_ccomp = None
+    if subject.pos_ == "PRON" and subject.lemma_ == "it":
+        extraposed_ccomp = next((c for c in root_verb.children if c.dep_ == "ccomp"), None)
+
+    if extraposed_ccomp is not None:
+        subj_term = _embed_clause(extraposed_ccomp, ctx)
+    elif subject.dep_ == "csubj":
+        # Clausal subject (case 4c/d/e, 1f): "Taking a nap is relaxing".
+        subj_term = _embed_clause(subject, ctx)
+    else:
+        subj_term = np_term(subject, ctx)
+
+    complement = next((c for c in root_verb.children if c.dep_ in ("acomp", "attr", "xcomp")), None)
     if complement is None:
         return None
 
-    subj_term = np_term(subject, ctx)
+    if complement.dep_ == "xcomp":
+        # Copular sentence with clausal complement, outer (case 1f, 4e):
+        # "The important thing is to keep calm" / "To hike in the mountains
+        # is to experience nature" - no separate adjective, the infinitival
+        # clause itself is the predicate.
+        return f"(inherit {subj_term} {_embed_clause(complement, ctx)})"
+
     prep = next((c for c in complement.children if c.dep_ == "prep"), None)
 
     if prep is not None:
@@ -454,7 +686,29 @@ def _copular_statement(root_verb, ctx: Context) -> Optional[str]:
         relation_name = f"{complement.lemma_.lower()}-{prep.lemma_.lower()}"
         return f'(inherit (product {subj_term} {pobj_term}) "{relation_name}")'
 
-    if complement.pos_ == "ADJ":
+    if complement.pos_ == "ADJ" or complement.dep_ == "acomp":
+        # dep_ == "acomp" also catches deverbal/participial adjectives
+        # spaCy tags pos_ == VERB (e.g. "relaxing" in "Taking a nap is
+        # relaxing", case 4c) - the acomp dependency itself is the reliable
+        # signal of adjectival use here, not the POS tag.
+        #
+        # Adjective complement with its own embedded clause (Table 7's
+        # 2-arg "adjective" relation): a ccomp (own explicit subject, e.g.
+        # "Ana is delighted that you could help", case 5b) nests as a full
+        # relation, while an xcomp (control, no subject of its own, e.g.
+        # "Susan is liable to be arrested", case 6b) collapses to the bare
+        # verb term - matching Table 7's own citation of case 6b as the
+        # worked example for this simpler form.
+        comp_ccomp = next((c for c in complement.children if c.dep_ == "ccomp"), None)
+        if comp_ccomp is not None:
+            nested = _embed_clause(comp_ccomp, ctx)
+            return f'(inherit (product {subj_term} {nested}) "{complement.lemma_.lower()}")'
+        comp_xcomp = next((c for c in complement.children if c.dep_ == "xcomp"), None)
+        if comp_xcomp is not None:
+            verb_lemma = comp_xcomp.lemma_.lower()
+            _add_verb_hypernyms(ctx, verb_lemma)
+            relation_name = f"{complement.lemma_.lower()}-to"
+            return f'(inherit (product {subj_term} "{verb_lemma}") "{relation_name}")'
         return f'(inherit {subj_term} (int-set "{complement.lemma_.lower()}"))'
     if complement.pos_ in ("NOUN", "PROPN"):
         comp_term = np_term(complement, ctx)
@@ -471,15 +725,11 @@ def translate_sentence(text: str) -> List[str]:
     if root is None:
         return []
 
-    ctx = Context()
+    ctx = Context(entities=_stanford_entity_spans(doc))
     main_statement = None
 
     if root.lemma_ == "be" or root.pos_ == "AUX":
-        main_statement = _copular_statement(root, ctx)
-        if main_statement is None:
-            verb = next((c for c in root.children if c.dep_ in ("xcomp", "ccomp")), None)
-            if verb is not None:
-                main_statement = relation_for_verb(verb, ctx)
+        main_statement = _expletive_statement(root, ctx) or _copular_statement(root, ctx)
     else:
         main_statement = (
             _advcl_statement(root, ctx)

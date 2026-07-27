@@ -3,4 +3,6 @@ __pycache__/
 bin/
 /mcp/
 /NER/
+/english-nal/
 .DS_Store
+/benchmarks/triviaqa-rc/

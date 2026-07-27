@@ -136,58 +136,98 @@ small built-in demo set); results land in `artifacts/nl2logic_output/results_<ti
 one sentence at a time, this path is for testing/validating the FOL→DriftScript conversion itself, not for
 bulk Wikipedia ingestion.
 
-## nal_translation.py: rule-based (non-LLM) translation path
+## english_nal_bridge.py: rule-based (non-LLM) translation path
 
-`nal_translation.py` implements a subset of the translation rules from Juárez, Godoy-Calderon & Calvo
-(2023), "Non-Axiomatic Logic Modeling of English Texts for Knowledge Discovery and Commonsense Reasoning"
-(see [papers/NAL_NLP_Translation.pdf](papers/NAL_NLP_Translation.pdf)). Unlike the other two
-paths, this one needs no LLM at all: it uses spaCy for dependency parsing/POS tagging/NER and NLTK's
-WordNet interface for hypernym lookup, deterministically applying the paper's translation rules to produce
-DriftScript. `nal_nlp_pipeline.py` is the test harness (mirrors `nl2logic_pipeline.py`); its default demo
-set is the paper's own 21 worked examples, labeled by dependency case (`1a`, `7c`, `15d`, ...) for direct
-comparison against the article's stated expected output.
+`english_nal_bridge.py` translates via the paper authors' own reference implementation rather than a
+from-scratch reimplementation of Juárez, Godoy-Calderon & Calvo (2023), "Non-Axiomatic Logic Modeling of
+English Texts for Knowledge Discovery and Commonsense Reasoning" (see
+[papers/NALExactTranslation.pdf](papers/NALExactTranslation.pdf)). `english-nal/` vendors their Prolog
+implementation ([aosirisj/english-nal](https://github.com/aosirisj/english-nal)) plus its own runtime
+dependencies (full Stanford Parser, a symlink to this repo's Stanford NER, and `wordnet-prolog`); this
+module shells out to it and compiles its judgments first into DriftScript, then into raw Narsese via the
+DriftNARS `driftscript` compiler binary (the same one `driftscript_pipeline.validate_driftscript()` uses —
+its stdout on success *is* the compiled Narsese). `nal_nlp_pipeline.py` is the test harness (mirrors
+`nl2logic_pipeline.py`); its default demo set is the paper's own 49 worked examples, labeled by dependency
+case (`1a`, `7c`, `15d`, ...) for direct comparison against the article's stated expected output.
 
-Setup: `pip install -r requirements-nal.txt`, then `python -m spacy download en_core_web_md` and
-`python -c "import nltk; nltk.download('wordnet'); nltk.download('omw-1.4')"`. No `.env`/API key needed.
+`nal_translation.py` is an earlier, from-scratch pure-Python port of a subset of the same rules (spaCy +
+NLTK WordNet, no Prolog/Java dependency) — superseded by `english_nal_bridge.py` for fidelity to the
+paper's actual translation behavior, but left in place as a lighter-weight alternative when SWI-Prolog/Java
+aren't available.
 
-The paper's own five NAL copulas and pre-defined four-term relation map onto DriftScript's existing
-primitives (see the mapping table at the top of `nal_translation.py`) — notably, DriftScript's own
-`instance` builtin (`|->`) is **not** used for the paper's Instance/Property/Instance-property copulas: in
-the underlying DriftNARS engine `|->` is a distinct "continuous property" copula (numeric/sensor values),
-unrelated to the paper's set-theoretic Instance notion. The faithful equivalent is built from `inherit` +
-`ext-set`/`int-set` instead (e.g. `{S} --> [P]` → `(inherit (ext-set S) (int-set P))`).
+### Setup
 
-Key implementation decisions, since the paper doesn't fully mechanize everything it describes:
-- **spaCy's tagset ≠ the paper's Universal Dependencies labels.** spaCy's English models use an older
-  ClearNLP-style scheme (`dobj`/`nsubjpass`/`acomp`/`attr`/`prep`+`pobj`) rather than pure UD
-  (`obj`/`obl`/`nmod`/`case`). The rule dispatch in `nal_translation.py` is keyed on spaCy's actual labels,
-  not the paper's table names — verified empirically against the paper's own example sentences (see
-  `_find_subject`, `_find_object_and_recipient`, `_oblique_modifier`).
-- **Specific vs. generic noun phrases** (`{the-manual}` instance-wrapped vs. bare `rose` kind term):
-  `_is_specific()` wraps a noun in `ext-set` iff it's a pronoun, a named entity recognized by NER, or has a
-  determiner/possessive child; bare plural/mass nouns with neither become kind terms. This single heuristic
-  reproduces every wrapped-vs-bare judgment call in the paper's 21 examples.
-- **The anonymous placeholder `_`**: the paper reuses the literal `_` for every "don't care" argument slot,
-  but DriftScript variables unify by name, so reusing one literal name for multiple distinct missing
-  arguments in the same judgment would incorrectly treat them as the same entity. `VarCounter` mints a
-  fresh `#_N` per missing slot instead (see the class docstring).
-- **Named existentials vs. bare `_` for missing object/recipient slots**: `#Whatever`/`#To-whomever` are
-  only used when the verb's argument structure implies that role (a small curated `DITRANSITIVE_VERBS` set)
-  *and* the slot's counterpart is actually filled — e.g. "Ana teaches Logic" implies an unstated
-  `#To-whomever` recipient, but "Clinton defeated Dole" has no recipient role at all (bare `#_`). Verbs like
-  "tell"/"ask"/"notify" (`RECIPIENT_PREFERRING_VERBS`) treat a lone bare object as the recipient rather than
-  the direct object ("tell the teacher" addresses the teacher; contrast "teach Logic"). The paper's own
-  footnote (Section 7.1) admits this level of verb-argument-structure disambiguation would require VerbNet
-  roles it doesn't actually have automated either — this is a documented, curated-list simplification, not
-  a full solution.
-- **NER coverage on short, low-context sentences is genuinely unreliable** (e.g. spaCy's `en_core_web_md`
-  fails to recognize "Ana" as a `PERSON` in "Ana teaches Logic" in isolation, though it succeeds with more
-  surrounding context) — this mirrors the paper's own Section 7.1 caveat that translation quality depends
-  entirely on the underlying linguistic tools, so the translator trusts NER's judgment rather than working
-  around it with a name gazetteer.
-- Only ~18 of the paper's 24 documented dependency cases are implemented; `nal_translation.MISSING_CASES`
-  lists what's left (clausal subject/complement, open clausal complement, expletive, nominal modifier,
-  clausal modifier of a noun, and the purpose/reason/comparison/manner adverbial-clause subtypes). The
-  dispatch (`translate_sentence` → `relation_for_verb` / `_copular_statement` / `_advcl_statement` /
-  `_appositional_statement`) is structured so each remaining case can be added as another branch following
-  the same pattern.
+```bash
+brew install swi-prolog                          # or your platform's SWI-Prolog package
+pip install -r requirements-nal.txt
+python -m spacy download en_core_web_md          # NL2Logic/nal_translation.py fallback path only
+python -c "import nltk; nltk.download('wordnet'); nltk.download('omw-1.4')"
+```
+
+`english-nal/` must additionally contain (not fetched by any script — see the vendoring note below):
+- `traduccion/` — the `aosirisj/english-nal` repo itself, cloned and renamed
+- `stanford-parser-full-2020-11-17/` — the **full** Stanford Parser 4.2.0 package (different from, and
+  larger than, the Stanford NER package already vendored at `NER/stanford-ner-2020-11-17/`), with
+  `englishPCFG.ser.gz` extracted from `stanford-parser-4.2.0-models.jar` into that directory's root
+- `stanford-ner-4.2.0/stanford-ner-2020-11-17` — a symlink to `../../NER/stanford-ner-2020-11-17` (avoids
+  vendoring a second ~173MB copy)
+- `wordnet-prolog-master/` — [ekaf/wordnet-prolog](https://github.com/ekaf/wordnet-prolog) (branch
+  `WNprolog-3.1`), cloned and renamed
+- Three small JAXB compatibility jars in `NER/stanford-ner-2020-11-17/lib/` (`jaxb-api-2.3.1.jar`,
+  `jaxb-runtime-2.3.1.jar` renamed `jaxb-impl-2.3.1.jar`, `istack-commons-runtime-3.0.7.jar`) — Java 11+
+  removed `javax.xml.bind`, which Stanford's `NERClassifierCombiner` needs transitively via its bundled
+  SUTime/JollyDayHoliday library
+
+No `.env`/API key needed for this path.
+
+### Architecture
+
+- `english-nal/translate_server.pl` is a persistent SWI-Prolog process (started lazily, kept alive across
+  calls) that loads WordNet's ~810K Prolog facts once, then reads one sentence per stdin line and writes
+  its judgments as compact single-line JSON (`english-nal/to_driftscript.pl`) followed by a `###END###`/
+  `###ERROR###` sentinel. A persistent process is required — `english-nal`'s own code was only ever
+  designed for one sentence per fresh `swipl` invocation, and reloading WordNet per sentence would make
+  even the demo set impractically slow.
+- **english-nal accumulates state across sentences with no retract anywhere in its own code**
+  (`juicio/2`, `entidades/1`, `lema/2` all grow via `assert`/`consult` and are never cleared) — running many
+  sentences in one persistent process without intervention both leaks stale judgments into later sentences
+  and gets slower with each sentence (reprocessing every previous sentence's words too). `translate_server.pl`'s
+  `reset_state/0` retracts all three back to a fresh-process baseline after each sentence.
+- **Two hardcoded absolute paths from the original author's machine** (`/home/alejandra/...` in
+  `ner.pl`/`arbol.pl`) were patched to use `working_directory/2` instead, matching the CWD-relative
+  convention the rest of their code already uses.
+- Judgment arguments are almost entirely **flat string atoms** built via `atomic_list_concat`, not nested
+  Prolog terms (see `english_nal_bridge.py`'s module docstring for the small sub-grammar this implies) —
+  except embedded clauses (e.g. case 7a/b's oblique modifier, "They will arrive in Boston"), which nest a
+  genuine `inheritance/2` compound as a list element. `to_driftscript.pl`/`english_nal_bridge.py` both
+  handle this recursively.
+- **A handful of grammatically complex sentences hang indefinitely** somewhere in english-nal's own Prolog
+  (observed at ~0% CPU — a real stall, not slow WordNet/Java work): case 8c (expletive with no oblique
+  modifier), 9c/9d (concession/condition adverbial clauses), 12a (appositional modifier), 14a/14b (clausal
+  modifier of a noun), and 15d (superlative) — all involving more elaborate structure than the rest. Not
+  root-caused, since the point of vendoring english-nal is to use it as-is rather than rewrite it. Confirmed
+  as genuine non-termination rather than merely slow: the same 7 sentences still hang at the full timeout
+  even after raising `TRANSLATE_TIMEOUT_SECONDS` from 45s to 300s (nearly 7×) — none completed in the extra
+  time. `english_nal_bridge.py` bounds each sentence via a background reader thread (plain `select()` on the
+  pipe isn't sufficient — a buffered `readline()` can still block past the `select()` check mid-line) and
+  restarts the server on timeout so one bad sentence can't wedge a batch. 38/49 of the paper's own worked
+  examples currently succeed, regardless of which timeout value is configured.
+- The paper's own five NAL copulas and pre-defined four-term relation map onto DriftScript's existing
+  primitives — notably, DriftScript's own `instance` builtin (`|->`) is **not** used for the paper's
+  Instance/Property/Instance-property copulas: in the underlying DriftNARS engine `|->` is a distinct
+  "continuous property" copula (numeric/sensor values), unrelated to the paper's set-theoretic Instance
+  notion. The faithful equivalent is built from `inherit` + `ext-set`/`int-set` instead (e.g.
+  `{S} --> [P]` → `(inherit (ext-set S) (int-set P))`).
+
+## Benchmarks
+
+`benchmarks/` holds exploratory notebooks for evaluating NARS/DriftNARS-style reasoning against published
+QA datasets. `benchmarks/triviaqa-rc/` is gitignored (not fetched by any script) — download it yourself:
+
+```bash
+curl -L -o triviaqa-rc.tar.gz https://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz
+mkdir -p benchmarks && tar -xzf triviaqa-rc.tar.gz -C benchmarks
+```
+
+Or browse to [nlp.cs.washington.edu/triviaqa](https://nlp.cs.washington.edu/triviaqa/) for the dataset page
+(licensing, format docs, other splits). Extract so the layout is `benchmarks/triviaqa-rc/{qa,evidence}/...`.
