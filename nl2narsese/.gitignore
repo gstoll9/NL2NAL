@@ -1,0 +1,10 @@
+/stanford-parser-full-2020-11-17
+/stanford-ner-4.2.0
+/wordnet-prolog-master
+/translation/sentence.txt
+/translation/parsed/
+/translation/ner/
+/translation/lemmas/
+/translation/trees/
+__pycache__/
+/translation_server.stderr.log

@@ -210,14 +210,75 @@ No `.env`/API key needed for this path.
   even after raising `TRANSLATE_TIMEOUT_SECONDS` from 45s to 300s (nearly 7×) — none completed in the extra
   time. `english_nal_bridge.py` bounds each sentence via a background reader thread (plain `select()` on the
   pipe isn't sufficient — a buffered `readline()` can still block past the `select()` check mid-line) and
-  restarts the server on timeout so one bad sentence can't wedge a batch. 38/49 of the paper's own worked
-  examples currently succeed, regardless of which timeout value is configured.
+  restarts the server on timeout so one bad sentence can't wedge a batch. 42/49 of the paper's own worked
+  examples currently succeed, regardless of which timeout value is configured — see `nl2narsese/` below for
+  a fixed rewrite that resolves the remaining 7.
 - The paper's own five NAL copulas and pre-defined four-term relation map onto DriftScript's existing
   primitives — notably, DriftScript's own `instance` builtin (`|->`) is **not** used for the paper's
   Instance/Property/Instance-property copulas: in the underlying DriftNARS engine `|->` is a distinct
   "continuous property" copula (numeric/sensor values), unrelated to the paper's set-theoretic Instance
   notion. The faithful equivalent is built from `inherit` + `ext-set`/`int-set` instead (e.g.
   `{S} --> [P]` → `(inherit (ext-set S) (int-set P))`).
+
+## nl2narsese: fixed, English-language rewrite of english-nal
+
+`nl2narsese/` is a fully independent, English-language rewrite of `english-nal/traduccion/`'s own Prolog
+source (predicate names, variable names, comments, filenames — not just prose), created to fix the 7
+sentences that hang `english_nal_bridge.py` indefinitely (see above) without touching the vendored Spanish
+original at all. `nl2narsese/translation/README.md` has the full file-by-file provenance and a detailed
+account of every fix applied — including one (dropping `find_dep/4`'s dead fallback branch) that looked
+like an obvious bug fix but empirically broke 25 of the 42 previously-passing sentences and was reverted.
+Read that file before touching anything under `translation/`.
+
+`nl2narsese/bridge.py` is the drop-in Python interface (`translate_sentence`, `translate_sentence_to_narsese`,
+`TranslationError`), mirroring `english_nal_bridge.py`'s API and reusing its term-parsing/DriftScript
+compilation functions directly rather than duplicating them. It is not yet wired into `nal_nlp_pipeline.py`
+or the benchmark notebook — both still exercise `english_nal_bridge.py` only.
+
+### Setup
+
+Needs the same SWI-Prolog + `english-nal/` vendoring as `english_nal_bridge.py` above, plus three symlinks
+(gitignored, not fetched by any script) so `nl2narsese/` can reference `english-nal/`'s large third-party
+resources instead of duplicating them:
+
+```bash
+cd nl2narsese
+ln -s ../english-nal/stanford-parser-full-2020-11-17 stanford-parser-full-2020-11-17
+ln -s ../english-nal/stanford-ner-4.2.0 stanford-ner-4.2.0
+ln -s ../english-nal/wordnet-prolog-master wordnet-prolog-master
+```
+
+### Running
+
+```bash
+cd nl2narsese
+python run_regression.py --cases 8c,9c,9d,12a,14a,14b,15d   # the 7 previously-hanging cases
+python run_regression.py --full                              # all 49 DEFAULT_SENTENCES vs baseline_results.json
+```
+
+Each `.pl` edit under `translation/` only takes effect in a freshly started `swipl` process (Prolog consults
+its source at process startup), so `run_regression.py` always starts its own fresh `translation_server.pl`
+subprocess — there is no persistent dev-loop process to restart by hand between edits.
+
+### Architecture
+
+- `translation_server.pl` (adapted from `english-nal/translate_server.pl`) wraps `create_judgments/1` (pure
+  Prolog logic, no I/O) in `call_with_time_limit/2` as a safety net, distinguishing
+  `###ERROR### TIME_LIMIT_EXCEEDED` from other failures — not currently known to trigger on any of the 49
+  `DEFAULT_SENTENCES`.
+- **`working_directory(_, '..')` doesn't undo a `chdir` through a symlink**: `wordnet-prolog-master` is a
+  symlink, so `working_directory(_, 'wordnet-prolog-master')` follows it and `getcwd()` afterwards returns
+  the physical path under `english-nal/`, not the logical `nl2narsese/wordnet-prolog-master` — a bare
+  `working_directory(_, '..')` (what `english-nal/translate_server.pl` uses safely, since its
+  `wordnet-prolog-master` is a real directory, not a symlink) then lands one level too high, silently
+  breaking every relative-CWD `:- include/1` downstream. `translation_server.pl` captures the absolute CWD
+  before entering and restores it explicitly instead of relying on `'..'`.
+- `nl2narsese/bridge.py`'s `judgment_to_driftscript` handles one judgment shape
+  `english_nal_bridge.judgment_to_driftscript` doesn't: `{"antecedent": {...}, "consequent": {...}, "freq":
+  F, "conf": C}`, compiled to DriftScript's `(imply ...)` connector. This comes from `advcl/3`'s fallback
+  clause for adverbial clauses (concession, condition) that translate to a genuine NAL implication between
+  two embedded clauses rather than a single inheritance judgment — real output, not a bug, but a wire shape
+  the original `{"subject", "predicate"}` JSON protocol was never built to carry.
 
 ## Benchmarks
 

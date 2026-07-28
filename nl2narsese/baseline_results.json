@@ -1,0 +1,323 @@
+{
+  "1a": {
+    "sentence": "Clinton defeated Dole",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Clinton}, (*, Dole, #1)) --> defeat>. {1 0.9}"
+    ]
+  },
+  "1b": {
+    "sentence": "Dole was defeated by Clinton",
+    "status": "pass",
+    "narsese": [
+      "<(*, Clinton, (*, {Dole}, #1)) --> defeat>. {1 0.9}"
+    ]
+  },
+  "1c": {
+    "sentence": "This toy is red",
+    "status": "pass",
+    "narsese": [
+      "<{This-toy} --> [red]>. {1 0.9}"
+    ]
+  },
+  "1d": {
+    "sentence": "Roses are flowers",
+    "status": "pass",
+    "narsese": [
+      "<Roses --> flower>. {1 0.9}"
+    ]
+  },
+  "1e": {
+    "sentence": "We are in the barn",
+    "status": "pass",
+    "narsese": [
+      "<(*, {we}, {the-barn}) --> where*>. {1 0.9}"
+    ]
+  },
+  "1f": {
+    "sentence": "The important thing is to keep calm",
+    "status": "pass",
+    "narsese": []
+  },
+  "2a": {
+    "sentence": "Ana teaches Logic",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, (*, Logic, #1)) --> teach>. {1 0.9}"
+    ]
+  },
+  "3a": {
+    "sentence": "Ana teaches the students Logic",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, (*, {the-Logic}, #1)) --> teach>. {1 0.9}"
+    ]
+  },
+  "4a": {
+    "sentence": "Taking a nap will relax you",
+    "status": "pass",
+    "narsese": []
+  },
+  "4b": {
+    "sentence": "That she lied was suspected by everyone",
+    "status": "pass",
+    "narsese": [
+      "<(*, everyone, (*, That, #1)) --> suspect>. {1 0.9}"
+    ]
+  },
+  "4c": {
+    "sentence": "Taking a nap is relaxing",
+    "status": "pass",
+    "narsese": []
+  },
+  "4d": {
+    "sentence": "What she said is a proverb",
+    "status": "pass",
+    "narsese": []
+  },
+  "4e": {
+    "sentence": "To hike in the mountains is to experience nature",
+    "status": "pass",
+    "narsese": [
+      "<<(*, #1, (*, #2, #3)) --> hike> --> nature>. {1 0.9}"
+    ]
+  },
+  "5a": {
+    "sentence": "He says you like flowers",
+    "status": "pass",
+    "narsese": [
+      "<(*, {he}, (*, {you}, #1)) --> say>. {1 0.9}"
+    ]
+  },
+  "5b": {
+    "sentence": "Ana is delighted that you could help",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, <(*, {you}, (*, #1, #2)) --> help>) --> [delighted]>. {1 0.9}"
+    ]
+  },
+  "5c": {
+    "sentence": "The boss said to start digging",
+    "status": "pass",
+    "narsese": [
+      "<(*, {The-boss}, (*, <(*, {The-boss}, (*, digging, #1)) --> start>, #1)) --> say>. {1 0.9}"
+    ]
+  },
+  "6a": {
+    "sentence": "I consider her honest",
+    "status": "pass",
+    "narsese": [
+      "<(*, {I}, (*, <{I} --> [honest]>, #1)) --> consider>. {1 0.9}"
+    ]
+  },
+  "6b": {
+    "sentence": "Susan is liable to be arrested",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Susan}, <(*, {Susan}, (*, #1, #2)) --> arrest>) --> [liable]>. {1 0.9}"
+    ]
+  },
+  "7a": {
+    "sentence": "They will arrive in Boston",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {they}, (*, #1, #2)) --> arrive>, Boston) --> where*>. {1 0.9}"
+    ]
+  },
+  "7b": {
+    "sentence": "They will arrive on Friday",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {they}, (*, #1, #2)) --> arrive>, Friday) --> when*>. {1 0.9}"
+    ]
+  },
+  "7c": {
+    "sentence": "Ana teaches Logic to the students",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, (*, {Logic}, {the-students})) --> teach>. {1 0.9}"
+    ]
+  },
+  "7d": {
+    "sentence": "The cat was chased by a dog",
+    "status": "pass",
+    "narsese": [
+      "<(*, {a-dog}, (*, {The-cat}, #1)) --> chase>. {1 0.9}"
+    ]
+  },
+  "7e": {
+    "sentence": "He is afraid of sharks",
+    "status": "pass",
+    "narsese": [
+      "<(*, {he}, shark) --> [afraid]>. {1 0.9}"
+    ]
+  },
+  "7f": {
+    "sentence": "The director is 65 years old",
+    "status": "pass",
+    "narsese": [
+      "<{The-director} --> (|, [old], [65])>. {1 0.9}"
+    ]
+  },
+  "8a": {
+    "sentence": "There is a ghost in the room",
+    "status": "pass",
+    "narsese": [
+      "<(*, {a-ghost}, {the-room}) --> where*>. {1 0.9}"
+    ]
+  },
+  "8b": {
+    "sentence": "It is clear that we should decline",
+    "status": "pass",
+    "narsese": [
+      "<(*, It, <(*, {we}, (*, #1, #2)) --> decline>) --> [clear]>. {1 0.9}"
+    ]
+  },
+  "8c": {
+    "sentence": "There are children",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "9a": {
+    "sentence": "The accident happened as night was falling",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {The-accident}, (*, #1, #2)) --> happen>, <(*, {night}, (*, #1, #2)) --> fall>) --> when*>. {1 0.9}"
+    ]
+  },
+  "9b": {
+    "sentence": "They drove beyond where the city ends",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {they}, (*, #1, #2)) --> drive>, <(*, {the-city}, (*, #1, #2)) --> (|, end, where)>) --> where*>. {1 0.9}"
+    ]
+  },
+  "9c": {
+    "sentence": "He is a teacher, although he no longer teaches",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "9d": {
+    "sentence": "If you know who did it, you should tell the teacher",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "9e": {
+    "sentence": "He talked to you in order to secure the account",
+    "status": "pass",
+    "narsese": [
+      "<(*, {he}, (*, <(*, {he}, (*, {the-account}, #1)) --> secure>, {you})) --> talk>. {1 0.9}"
+    ]
+  },
+  "9f": {
+    "sentence": "I am in my house since I caught a cold",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {I}, {my-house}) --> where*>, <(*, {I}, (*, {a-cold}, #1)) --> catch>) --> reason*>. {1 0.9}"
+    ]
+  },
+  "9g": {
+    "sentence": "John can speak English as fluently as his teacher can",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {John}, (*, {English}, #1)) --> speak>, <(*, {his-teacher}, (*, {English}, #1)) --> speak>) --> as_fluently>. {1 0.9}"
+    ]
+  },
+  "9h": {
+    "sentence": "He spent a lot of money as if he was rich",
+    "status": "pass",
+    "narsese": [
+      "<(*, <(*, {he}, (*, money-6_, #1)) --> spend>, <{he} --> [rich]>) --> how*>. {1 0.9}"
+    ]
+  },
+  "10a": {
+    "sentence": "Ana rarely drinks coffee",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, (*, coffee, #1)) --> (|, drink, [rarely])>. {1 0.9}"
+    ]
+  },
+  "10b": {
+    "sentence": "About 200 people came",
+    "status": "pass",
+    "narsese": [
+      "<(*, [About], (*, #1, #2)) --> come>. {1 0.9}"
+    ]
+  },
+  "10c": {
+    "sentence": "Tom is almost always busy",
+    "status": "pass",
+    "narsese": [
+      "<{Tom} --> [almost]>. {1 0.9}"
+    ]
+  },
+  "10d": {
+    "sentence": "Tom does not like Italian food",
+    "status": "pass",
+    "narsese": [
+      "(-- <(*, {Tom}, (*, (|, [Italian], food), #1)) --> like>). {1 0.9}"
+    ]
+  },
+  "11a": {
+    "sentence": "Some of the toys are red",
+    "status": "pass",
+    "narsese": [
+      "<Some --> [red]>. {1 0.9}"
+    ]
+  },
+  "11b": {
+    "sentence": "Toys for children are cute",
+    "status": "pass",
+    "narsese": [
+      "<children-3_Toys --> [cute]>. {1 0.9}"
+    ]
+  },
+  "12a": {
+    "sentence": "Sam, my brother, arrived",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "13a": {
+    "sentence": "Sam spend forty dollars",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Sam}, (*, (|, [forty], dollar), #1)) --> spend>. {1 0.9}"
+    ]
+  },
+  "14a": {
+    "sentence": "My sister has a parakeet named Cookie",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "14b": {
+    "sentence": "He is a teacher whom the students really love",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  },
+  "15a": {
+    "sentence": "Canaries are yellow",
+    "status": "pass",
+    "narsese": [
+      "<Canaries --> [yellow]>. {1 0.9}"
+    ]
+  },
+  "15b": {
+    "sentence": "Ana is taller than Tom",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, Tom) --> taller>. {1 0.9}"
+    ]
+  },
+  "15c": {
+    "sentence": "Ana is as tall as Tom",
+    "status": "pass",
+    "narsese": [
+      "<(*, {Ana}, Tom) --> [tall]>. {1 0.9}"
+    ]
+  },
+  "15d": {
+    "sentence": "Ana is the tallest in the group",
+    "status": "error",
+    "error": "translation timed out after 45s (english-nal appears to hang on this sentence; server restarted)"
+  }
+}
