@@ -282,8 +282,9 @@ subprocess — there is no persistent dev-loop process to restart by hand betwee
 
 ## Benchmarks
 
-`benchmarks/` holds exploratory notebooks for evaluating NARS/DriftNARS-style reasoning against published
-QA datasets. `benchmarks/triviaqa-rc/` is gitignored (not fetched by any script) — download it yourself:
+`benchmarks/` holds exploratory notebooks and scripts for evaluating NARS/DriftNARS-style reasoning against
+published QA datasets. `benchmarks/triviaqa-rc/` is gitignored (not fetched by any script) — download it
+yourself:
 
 ```bash
 curl -L -o triviaqa-rc.tar.gz https://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz
@@ -292,3 +293,35 @@ mkdir -p benchmarks && tar -xzf triviaqa-rc.tar.gz -C benchmarks
 
 Or browse to [nlp.cs.washington.edu/triviaqa](https://nlp.cs.washington.edu/triviaqa/) for the dataset page
 (licensing, format docs, other splits). Extract so the layout is `benchmarks/triviaqa-rc/{qa,evidence}/...`.
+
+### NARS-Reasoning-v0.1: english-nal / nl2narsese translation coverage
+
+`benchmarks/nars_reasoning_eval.py` evaluates a rule-based translation backend (`english_nal_bridge.py` or
+`nl2narsese/bridge.py`) against [MinaGabriel/NARS-Reasoning-v0.1](https://huggingface.co/datasets/MinaGabriel/NARS-Reasoning-v0.1)
+(a HuggingFace dataset, not vendored — `load_test_split()` fetches its 200-row test split on demand via
+`pd.read_parquet("hf://datasets/...")`, no separate download step). Each row's `context` (premise
+sentences) and `question` (an embedded yes/no/uncertain question, with a fixed framing preamble stripped)
+are split into individual sentences with NLTK, since both backends translate one sentence at a time, then
+each is run through the backend and its DriftScript + compiled Narsese (or the failure) is recorded
+alongside the dataset's own hand-written `narsese` reference column. This measures **translation
+coverage** (does the backend produce valid DriftScript/Narsese at all), not semantic accuracy against the
+reference column — that would need a NAL-aware comparison, not a string diff, and is out of scope.
+
+`benchmarks/run_nars_reasoning_eval.py` is the CLI runner:
+
+```bash
+cd benchmarks
+python run_nars_reasoning_eval.py --backend nl2narsese --limit 50            # first 50 rows
+python run_nars_reasoning_eval.py --backend nl2narsese --start 50 --limit 150  # continue from row 50
+python run_nars_reasoning_eval.py --backend english_nal --limit 50           # original vendored backend
+```
+
+Each sentence costs a few seconds (Stanford Parser/NER Java subprocess startup, not amortized across
+sentences the way WordNet's one-time load is) — a full 200-row run takes on the order of hours, not
+minutes. Results (per-sentence `sentence`/`driftscript`/`narsese`/`passed`, per-row `reference_narsese`,
+and a `summary` with counts and timing) land in `artifacts/nal_nlp_output/nars_reasoning_v01_<backend>_results_rows<start>-<end>_<timestamp>.json`
+(gitignored, like every other `artifacts/` output). On the full 200-row test set, the `nl2narsese` backend
+translates 1891/1943 sentences (97.3%) and fully translates 169/200 rows (84.5%); `benchmarks/english-nal_evaluation.ipynb`
+runs the same style of evaluation notebook-interactively against the original `english_nal_bridge.py`
+backend (lower coverage — see its own 42/49 `DEFAULT_SENTENCES` figure above — since it still hangs on the
+7 sentence shapes `nl2narsese` fixes).
