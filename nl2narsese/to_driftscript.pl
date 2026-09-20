@@ -87,5 +87,44 @@ judgment_to_json(judgment(implication(Antecedent, Consequent), [F, C]), Json) :-
     relation_to_json(Consequent, CJ),
     format(atom(Json), '{"antecedent":~w,"consequent":~w,"freq":~w,"conf":~w}', [AJ, CJ, F, C]).
 
+% tag_as_question(+Json, -Tagged)
+% Splices "question":true into an already-rendered judgment object. Every
+% judgment_to_json/2 clause ends its output with '}', so dropping the last
+% character and re-closing is enough - and avoids threading the flag through
+% both judgment_to_json/2 clauses' format strings.
+tag_as_question(Json, Tagged) :-
+    sub_atom(Json, 0, _, 1, Body),
+    format(atom(Tagged), '~w,"question":true}', [Body]).
+
+% When the sentence was interrogative, its *main* judgment is a question rather
+% than a belief, and only that one is marked. A sentence can also produce
+% supporting judgments - translation/words_to_terms.pl's instance/4 asserts one
+% per determined noun while the terms are still being built - and those are
+% facts the query refers to, not things being asked. They are asserted before
+% the main judgment is collected, so the main judgment is the last of the list.
+% translation/sentences_to_judgments.pl's copular/4 gained a leading clause for
+% predicate-position disjunction ("X is A or B[, but not both]") that produces
+% disjunction(Subject, PredicateA, PredicateB, Exclusive) instead of the ordinary
+% inheritance(S, P) - one subject, two predicates, plus whether "but not both" was
+% present. Encoded with dedicated "predicate_a"/"predicate_b"/"exclusive" keys,
+% the same way the antecedent/consequent judgment above gets its own keys, so the
+% Python side can tell the three shapes apart on sight; see bridge.py's
+% judgment_to_driftscript() for the `(or ...)` / `(and (or ...) (not (and ...)))`
+% compilation this feeds. Exclusive is the bare atom true/false, which happens to
+% already be valid JSON.
+judgment_to_json(judgment(disjunction(S, PA, PB, Exclusive), [F, C]), Json) :-
+    arg_to_json(S, SJ),
+    arg_to_json(PA, PAJ),
+    arg_to_json(PB, PBJ),
+    format(atom(Json), '{"subject":~w,"predicate_a":~w,"predicate_b":~w,"exclusive":~w,"freq":~w,"conf":~w}',
+           [SJ, PAJ, PBJ, Exclusive, F, C]).
+
+judgments_to_json_lines(Judgments) :-
+    interrogative,
+    append(Supporting, [Main], Judgments), !,
+    forall(member(J, Supporting), (judgment_to_json(J, Json), format("~w~n", [Json]))),
+    judgment_to_json(Main, MainJson),
+    tag_as_question(MainJson, Tagged),
+    format("~w~n", [Tagged]).
 judgments_to_json_lines(Judgments) :-
     forall(member(J, Judgments), (judgment_to_json(J, Json), format("~w~n", [Json]))).

@@ -1,0 +1,199 @@
+# DOMAIN ONTOLOGY AND PREDICATE DEFINITIONS
+# Target Formalism: Non-Axiomatic Logic (NAL Levels 1-7)
+# Constraint: DO NOT hallucinate terms outside this dictionary.
+
+entities:
+  term:
+    description: "A word that represents an arbitrary concept or object in the domain."
+    narsese_syntax: "bananas"
+    driftscript_syntax: "\"bananas\""
+
+  independent-variable:
+    description: "A placeholder for an arbitrary term. (note: the term in the syntax is not necessarily associated with a term of the same name)"
+    narsese_syntax: "$term"
+    driftscript_syntax: "$term"
+    synonyms: ["it", "they", "those"]
+
+  dependent-variable:
+    description: "A placeholder for an arbitrary term that depends on further context. (note: the term in the syntax is not necessarily associated with a term of the same name)"
+    narsese_syntax: "#term"
+    driftscript_syntax: "#term"
+
+  query-variable:
+    description: "A placeholder for an arbitrary term that is answered with a constant term in the context of a query. (note: the term in the syntax is not necessarily associated with a term of the same name)"
+    narsese_syntax: "?term"
+    driftscript_syntax: "?term"
+    
+  copula:
+    description: "A symbol that connects two terms in a statement, indicating a relationship or property."
+    narsese_syntax: "term1 --> term2"
+    driftscript_syntax: "(inherit \"term1\" \"term2\")"
+  
+  statement:
+    description: "A combination of terms, variables, copulas, and/or conjunctions. Statements are wrapped in angle brackets in Narsese, and parentheses in DriftScript."
+    narsese_syntax: ["<term1>", "<term1 --> term2>", "<(*, term1, term2) --> term3>"]
+    driftscript_syntax: ["(\"term1\")", "(inherit \"term1\" \"term2\")", "(inherit (product \"term1\" \"term2\") \"term3\")"]
+
+  sentence:
+    description: "A combination of statements and punctuation, and optionally a tense."
+    narsese_syntax: ["<statement1>.", "<statement3>?"]
+    driftscript_syntax: ["(believe (statement1))", "(ask (statement3))"]
+
+  judgement:
+    description: "A sentence that expresses a belief."
+    narsese_syntax: "<statement1>."
+    driftscript_syntax: "(believe (statement1))"
+
+  question:
+    description: "A sentence that queries the truth-value of a statement or query-variable."
+    narsese_syntax: "<statement1>?"
+    driftscript_syntax: "(ask (statement1))"
+
+copulas:
+  inheritance:
+    description: "Indicates that the subject term is a subset or instance of the predicate term."
+    narsese_syntax: "-->"
+    driftscript_syntax: "(inherit \"term1\" \"term2\")"
+
+  similarity:
+    description: "Indicates that the subject term is similar to the predicate term."
+    narsese_syntax: "<->"
+    driftscript_syntax: "(similar \"term1\" \"term2\")"
+
+  implication:
+    description: "Indicates that if the subject term is true, then the predicate term is also true."
+    narsese_syntax: "==>"
+    driftscript_syntax: "(imply \"term1\" \"term2\")"
+
+  equivalence:
+    description: "Indicates that the subject term and the predicate term are logically equivalent."
+    narsese_syntax: "<=>"
+    driftscript_syntax: "(equiv \"term1\" \"term2\")"
+
+  instance:
+    description: "Indicates that the subject term is an instance of the predicate term."
+    narsese_syntax: "{--"
+    driftscript_syntax: "(instance \"term1\" \"term2\")"
+
+  property:
+    description: "Indicates that the subject term has a certain property."
+    narsese_syntax: "--]"
+    driftscript_syntax: "(inherit [\"term1\"] \"term2\")"
+
+  instance-property:
+    description: "Indicates that the subject term is both an instance of a class and has a certain property."
+    narsese_syntax: "{-]"
+    driftscript_syntax: "<->"
+
+  predictive-implication:
+    description: "Indicates that the subject term predicts the predicate term."
+    narsese_syntax: "=/>"
+    driftscript_syntax: "<==>"
+
+  retrospective-implication:
+    description: "Indicates that the subject term is implied by the predicate term."
+    narsese_syntax: "=\\>"
+    driftscript_syntax: "<==>"
+    
+  concurrent-implication:
+    description: "Indicates that the subject term and the predicate term imply each other concurrently."
+    narsese_syntax: "=|>"
+    driftscript_syntax: "<==>"
+
+  predictive-equivalence:
+    description: "Indicates that the subject term and the predicate term are equivalent in a predictive sense."
+    narsese_syntax: "</>"
+    driftscript_syntax: "<==>"
+
+  concurrent-equivalence:
+    description: "Indicates that the subject term and the predicate term are equivalent in a concurrent sense."
+    narsese_syntax: "<|>"
+    driftscript_syntax: "<==>"
+
+term-connectors:
+  extensional-set:
+    description: "A set of terms that are considered together as a group."
+    narsese_syntax: "{term1, term2, term3}"
+    driftscript_syntax: "(ext-set \"term1\" \"term2\" \"term3\")"
+
+  intensional-set:
+    description: "A set of terms that share a common property or characteristic."
+    narsese_syntax: "[term1, term2, term3]"
+    driftscript_syntax: "(int-set \"term1\" \"term2\" \"term3\")"
+
+  extensional-intersection:
+    arity: 2
+    description: "An intersection of extensional sets, containing terms common to all sets."
+    narsese_syntax: "(&, term1, term2)"
+    driftscript_syntax: "(ext-inter \"term1\" \"term2\" \"term3\")"
+
+  intensional-intersection:
+    arity: 2
+    description: "An intersection of intensional sets, containing terms common to all sets."
+    narsese_syntax: "(|, term1, term2)"
+    driftscript_syntax: "(int-inter \"term1\" \"term2\")"
+
+  extensional-difference:
+    arity: 2
+    description: "A difference of extensional sets, containing terms in the first set but not in the second."
+    narsese_syntax: "(-, term1, term2)"
+    driftscript_syntax: "(ext-diff \"term1\" \"term2\")"
+
+  intensional-difference:
+    arity: 2
+    description: "A difference of intensional sets, containing terms in the first set but not in the second."
+    narsese_syntax: "(~, term1, term2)"
+    driftscript_syntax: "(int-diff \"term1\" \"term2\")"
+
+  product:
+    arity: "2+"
+    description: "A product of terms, representing a combination or pairing of the terms."
+    narsese_syntax: "(*, term1, term2)"
+    driftscript_syntax: "(product \"term1\" \"term2\")"
+
+  xor:
+    arity: 2
+    description: "A logical XOR operation between two terms, indicating that exactly one of the terms is true."
+    narsese_syntax: "<A ==> (−⁣− B)>., <B ==> (−⁣− A)>., <A ==> C>., <B ==> C>."
+    driftscript_syntax: "(xor \"term1\" \"term2\")"
+
+statement-conjunctions:
+  negation:
+      arity: 1
+      description: "A logical NOT operation on a statement."
+      narsese_syntax: "(-- <statement>)"
+      driftscript_syntax: "(not (statement))"
+
+  conjunction:
+    arity: 2
+    description: "A logical AND operation between two statements."
+    narsese_syntax: "(<statement1> && <statement2>)"
+    driftscript_syntax: "(and (statement1) (statement2))"
+
+  disjunction:
+    arity: 2
+    description: "A logical OR operation between two statements."
+    narsese_syntax: "(<statement1> || <statement2>)"
+    driftscript_syntax: "(or (statement1) (statement2))"
+
+  sequential:
+    arity: "2-3"
+    description: "A logical SEQUENTIAL operation between two or three statements, indicating that the first statement occurs before the second and the second before the third if present."
+    narsese_syntax: ["(<statement1> &/ <statement2>)", "(<statement1> &/ <statement2> &/ <statement3>)"]
+    driftscript_syntax: ["(seq (statement1) (statement2))", "(seq (statement1) (statement2) (statement3))"]
+
+tense:
+  past:
+    description: "Indicates that the statement occurred in the past."
+    narsese_syntax: "<statement> :\\:"
+    driftscript_syntax: "(statement) :past"
+
+  present:
+    description: "Indicates that the statement is occurring in the present."
+    narsese_syntax: "<statement> :|:"
+    driftscript_syntax: "(statement) :now"
+
+  future:
+    description: "Indicates that the statement will occur in the future."
+    narsese_syntax: "<statement> :/:"
+    driftscript_syntax: "(statement) :future"

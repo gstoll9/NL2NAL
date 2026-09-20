@@ -1,0 +1,2070 @@
+user:
+Translate the following text into Driftscript:
+Jasiah values creativity. Anyone who loves drawings and values creativity is artistic. Jones loves drawings. Jasiah loves drawings.
+
+assistant:
+(believe (inherit (ext-set "Jasiah") "values_creativity"))
+(believe (imply (and (inherit $1 "loves_drawings") (inherit $1 "values_creativity")) (inherit $1 "artistic")))
+(believe (inherit (ext-set "Jones") "loves_drawings"))
+(believe (inherit (ext-set "Jasiah") "loves_drawings"))
+
+user:
+Translate the following question into Driftscript:
+Jasiah is not innovative.
+
+assistant:
+(ask (not (inherit (ext-set "Jasiah") "innovative")))
+
+user:
+Translate the following text into Driftscript:
+Ben either grows Ribier grapes or produces exquisite wines (or both). Zaid does not grow Ribier grapes. Zaid either grows Ribier grapes or produces exquisite wines (or both).
+
+assistant:
+(believe (imply (not (inherit (ext-set "Ben") "grows_Ribier_grapes")) (inherit (ext-set "Ben") "produces_exquisite_wines")))
+(believe (imply (not (inherit (ext-set "Ben") "produces_exquisite_wines")) (inherit (ext-set "Ben") "grows_Ribier_grapes")))
+(believe (not (inherit (ext-set "Zaid") "grows_Ribier_grapes")))
+(believe (imply (not (inherit (ext-set "Zaid") "grows_Ribier_grapes")) (inherit (ext-set "Zaid") "produces_exquisite_wines")))
+(believe (imply (not (inherit (ext-set "Zaid") "produces_exquisite_wines")) (inherit (ext-set "Zaid") "grows_Ribier_grapes")))
+
+user:
+Translate the following question into Driftscript:
+Zaid produces exquisite wines.
+
+assistant:
+(ask (inherit (ext-set "Zaid") "produces_exquisite_wines"))
+
+user:
+Translate the following text into Driftscript:
+Brooklyn is creative. If Brooklyn designs unique pieces or showcases her work publicly, then she can achieve fame. Brooklyn is ambitious. If Brooklyn is ambitious, then she displays her talent and achieves fame. If Brooklyn is creative, then she can either achieve fame or influence others, but not both.
+
+assistant:
+(believe (inherit (ext-set "Brooklyn") "creative"))
+(believe (imply (inherit (ext-set "Brooklyn") "design_unique_pieces") (inherit (ext-set "Brooklyn") "achieve_fame")))
+(believe (imply (inherit (ext-set "Brooklyn") "showcase_work_publicly") (inherit (ext-set "Brooklyn") "achieve_fame")))
+(believe (inherit (ext-set "Brooklyn") "ambitious"))
+(believe (imply (inherit (ext-set "Brooklyn") "ambitious") (inherit (ext-set "Brooklyn") "display_talent")))
+(believe (imply (inherit (ext-set "Brooklyn") "ambitious") (inherit (ext-set "Brooklyn") "achieve_fame")))
+(believe (imply (inherit (ext-set "Brooklyn") "achieve_fame") (not (inherit (ext-set "Brooklyn") "influence_others"))))
+(believe (imply (inherit (ext-set "Brooklyn") "influence_others") (not (inherit (ext-set "Brooklyn") "achieve_fame"))))
+(believe (imply (inherit (ext-set "Brooklyn") "creative") (inherit (ext-set "Brooklyn") "achieve_fame")))
+(believe (imply (inherit (ext-set "Brooklyn") "creative") (inherit (ext-set "Brooklyn") "influence_others")))
+
+user:
+Translate the following question into Driftscript:
+Brooklyn does not influence others.
+
+assistant:
+(ask (not (inherit (ext-set "Brooklyn") "influence_others")))
+
+user:
+Translate the following text into Driftscript:
+Charles shows affection to an animal. If Charles shows affection to an animal, then he has a pet. For every human, either they have a pet or they do not have a pet, but not both.
+
+assistant:
+(believe (inherit (ext-set "Charles") "shows_affection"))
+(believe (imply (inherit (ext-set "Charles") "shows_affection") (inherit (ext-set "Charles") "has_a_pet")))
+(believe (imply (inherit $1 "has_a_pet") (not (inherit $1 "does_not_have_a_pet"))))
+(believe (imply (inherit $1 "does_not_have_a_pet") (not (inherit $1 "has_a_pet"))))
+
+user:
+Translate the following question into Driftscript:
+Charles does not have a pet.
+
+assistant:
+(ask (inherit (ext-set "Charles") "does_not_have_a_pet"))
+
+user:
+Translate the following text into Driftscript:
+Cakes digs often. Cakes does not jump high. Cakes is playful. Any cat that claws deeply or runs wildly can destroy a garden. If Cakes is playful, then he either destroys the garden or damages property, but not both. Kye steals food. If Miley is playful, then he either destroys the garden or damages property, but not both. Miley does not jump high. Any cat that digs often or jumps high can destroy the garden.
+
+assistant:
+(believe (inherit (ext-set "Cakes") "digs_often"))
+(believe (not (inherit (ext-set "Cakes") "jumps_high")))
+(believe (inherit (ext-set "Cakes") "is_playful"))
+(believe (imply (inherit $1 "claws_deep") (inherit $1 "destroys_garden")))
+(believe (imply (inherit $1 "runs_wildly") (inherit $1 "destroys_garden")))
+(believe (imply (inherit (ext-set "Cakes") "destroys_garden") (not (inherit (ext-set "Cakes") "damages_property"))))
+(believe (imply (inherit (ext-set "Cakes") "damages_property") (not (inherit (ext-set "Cakes") "destroys_garden"))))
+(believe (imply (inherit (ext-set "Cakes") "is_playful") (inherit (ext-set "Cakes") "destroys_garden")))
+(believe (imply (inherit (ext-set "Cakes") "is_playful") (inherit (ext-set "Cakes") "damages_property")))
+(believe (inherit (ext-set "Kye") "steals_food"))
+(believe (imply (inherit (ext-set "Miley") "destroys_garden") (not (inherit (ext-set "Miley") "damages_property"))))
+(believe (imply (inherit (ext-set "Miley") "damages_property") (not (inherit (ext-set "Miley") "destroys_garden"))))
+(believe (imply (inherit (ext-set "Miley") "is_playful") (inherit (ext-set "Miley") "destroys_garden")))
+(believe (imply (inherit (ext-set "Miley") "is_playful") (inherit (ext-set "Miley") "damages_property")))
+(believe (not (inherit (ext-set "Miley") "jumps_high")))
+(believe (imply (inherit $1 "digs_often") (inherit $1 "destroys_garden")))
+(believe (imply (inherit $1 "jumps_high") (inherit $1 "destroys_garden")))
+
+user:
+Translate the following question into Driftscript:
+If Cakes steals food or damages property, then he denies responsibility.
+
+assistant:
+(ask (imply (inherit (ext-set "Cakes") "steals_food") (inherit (ext-set "Cakes") "denies_responsibility")))
+
+user:
+Translate the following text into Driftscript:
+Tommy has a thick fleece. For all sheep, if they have a thick fleece, then they can stay warm.
+
+assistant:
+(believe (inherit (ext-set "Tommy") "have_thick_fleece"))
+(believe (imply (inherit $1 "have_thick_fleece") (inherit $1 "stay_warm")))
+
+user:
+Translate the following question into Driftscript:
+Tommy can stay warm.
+
+assistant:
+(ask (inherit (ext-set "Tommy") "stay_warm"))
+
+user:
+Translate the following text into Driftscript:
+Dr. Harry does not make innovative discoveries. Dr. Kaylee does not receive accolades. If Dr. Kaylee publishes breakthrough research, then she is a renowned virologist. If Dr. Kaylee contributes to her field, then she either receives accolades or is a renowned virologist (or both). Kaylee contributes to her field. Dr. Kaylee does not make innovative discoveries. For all scientists, if someone is a renowned virologist, then they either make innovative discoveries or save countless lives (or both).
+
+assistant:
+(believe (not (inherit (ext-set "Harry") "make_innovative_discoveries")))
+(believe (not (inherit (ext-set "Kaylee") "receive_accolades")))
+(believe (imply (inherit (ext-set "Kaylee") "publish_breakthrough_research") (inherit (ext-set "Kaylee") "renowned_virologist")))
+(believe (imply (inherit (ext-set "Kaylee") "contribute_to_field") (inherit (ext-set "Kaylee") "receive_accolades")))
+(believe (imply (inherit (ext-set "Kaylee") "contribute_to_field") (inherit (ext-set "Kaylee") "renowned_virologist")))
+(believe (inherit (ext-set "Kaylee") "contribute_to_field"))
+(believe (not (inherit (ext-set "Kaylee") "make_innovative_discoveries")))
+(believe (imply (inherit $1 "renowned_virologist") (inherit $1 "make_innovative_discoveries")))
+(believe (imply (inherit $1 "renowned_virologist") (inherit $1 "save_countless_lives")))
+
+user:
+Translate the following question into Driftscript:
+Dr. Kaylee saves countless lives.
+
+assistant:
+(ask (inherit (ext-set "Kaylee") "save_countless_lives"))
+
+user:
+Translate the following text into Driftscript:
+Madisyn is experienced. Madisyn is not disciplined. Madisyn loves risk or is adventurous. If Madisyn is experienced, then she is either disciplined or adventurous (but not both).
+
+assistant:
+(believe (inherit (ext-set "Madisyn") "is_experienced"))
+(believe (not (inherit (ext-set "Madisyn") "is_disciplined")))
+(believe (imply (not (inherit (ext-set "Madisyn") "loves_risk")) (inherit (ext-set "Madisyn") "adventurous")))
+(believe (imply (not (inherit (ext-set "Madisyn") "adventurous")) (inherit (ext-set "Madisyn") "loves_risk")))
+(believe (imply (inherit (ext-set "Madisyn") "is_disciplined") (not (inherit (ext-set "Madisyn") "adventurous"))))
+(believe (imply (inherit (ext-set "Madisyn") "adventurous") (not (inherit (ext-set "Madisyn") "is_disciplined"))))
+(believe (imply (inherit (ext-set "Madisyn") "is_experienced") (inherit (ext-set "Madisyn") "is_disciplined")))
+(believe (imply (inherit (ext-set "Madisyn") "is_experienced") (inherit (ext-set "Madisyn") "adventurous")))
+
+user:
+Translate the following question into Driftscript:
+Madisyn is not dedicated.
+
+assistant:
+(ask (not (inherit (ext-set "Madisyn") "dedicated")))
+
+user:
+Translate the following text into Driftscript:
+Mae is monolingual. Mae is not multilingual. If Mae is either multilingual or monolingual (but not both), then she is culturally sensitive. Kendra is monolingual.
+
+assistant:
+(believe (inherit (ext-set "Mae") "monolingual"))
+(believe (not (inherit (ext-set "Mae") "multilingual")))
+(believe (imply (inherit (ext-set "Mae") "multilingual") (not (inherit (ext-set "Mae") "monolingual"))))
+(believe (imply (inherit (ext-set "Mae") "monolingual") (not (inherit (ext-set "Mae") "multilingual"))))
+(believe (imply (inherit (ext-set "Mae") "multilingual") (inherit (ext-set "Mae") "culturally_sensitive")))
+(believe (imply (inherit (ext-set "Mae") "monolingual") (inherit (ext-set "Mae") "culturally_sensitive")))
+(believe (inherit (ext-set "Kendra") "monolingual"))
+
+user:
+Translate the following question into Driftscript:
+Mae is culturally sensitive.
+
+assistant:
+(ask (inherit (ext-set "Mae") "culturally_sensitive"))
+
+user:
+Translate the following text into Driftscript:
+Samara is not a respected gamer. Felix is a popular online gamer. If Felix is a popular online gamer, then he is a skilled streamer. Samara is a popular online gamer.
+
+assistant:
+(believe (not (inherit (ext-set "Samara") "respected_gamer")))
+(believe (inherit (ext-set "Felix") "popular_online"))
+(believe (imply (inherit (ext-set "Felix") "popular_online") (inherit (ext-set "Felix") "skilled_streamer")))
+(believe (inherit (ext-set "Samara") "popular_online"))
+
+user:
+Translate the following question into Driftscript:
+Felix is not a knowledgeable guide.
+
+assistant:
+(ask (not (inherit (ext-set "Felix") "knowledgeable_guide")))
+
+user:
+Translate the following text into Driftscript:
+If Asaiah participates in an internship, then he can either develop discipline or build a career network, but not both. If Marcus participates in an internship, then he can either develop discipline or build a career network, but not both. Asaiah participates in an internship. Marcus builds a career network. Marcus participates in an internship.
+
+assistant:
+(believe (imply (inherit (ext-set "Asaiah") "develop_discipline") (not (inherit (ext-set "Asaiah") "build_career_network"))))
+(believe (imply (inherit (ext-set "Asaiah") "build_career_network") (not (inherit (ext-set "Asaiah") "develop_discipline"))))
+(believe (imply (inherit (ext-set "Asaiah") "participate_in_internship") (inherit (ext-set "Asaiah") "develop_discipline")))
+(believe (imply (inherit (ext-set "Asaiah") "participate_in_internship") (inherit (ext-set "Asaiah") "build_career_network")))
+(believe (imply (inherit (ext-set "Marcus") "develop_discipline") (not (inherit (ext-set "Marcus") "build_career_network"))))
+(believe (imply (inherit (ext-set "Marcus") "build_career_network") (not (inherit (ext-set "Marcus") "develop_discipline"))))
+(believe (imply (inherit (ext-set "Marcus") "participate_in_internship") (inherit (ext-set "Marcus") "develop_discipline")))
+(believe (imply (inherit (ext-set "Marcus") "participate_in_internship") (inherit (ext-set "Marcus") "build_career_network")))
+(believe (inherit (ext-set "Asaiah") "participate_in_internship"))
+(believe (inherit (ext-set "Marcus") "build_career_network"))
+(believe (inherit (ext-set "Marcus") "participate_in_internship"))
+
+user:
+Translate the following question into Driftscript:
+Marcus becomes a pilot.
+
+assistant:
+(ask (inherit (ext-set "Marcus") "become_pilot"))
+
+user:
+Translate the following text into Driftscript:
+Ariel enjoys experimenting or bakes with love.
+
+assistant:
+(believe (imply (not (inherit (ext-set "Ariel") "enjoys_experimenting")) (inherit (ext-set "Ariel") "bake_with_love")))
+(believe (imply (not (inherit (ext-set "Ariel") "bake_with_love")) (inherit (ext-set "Ariel") "enjoys_experimenting")))
+
+user:
+Translate the following question into Driftscript:
+If Ariel is a good baker, then she either creates unique flavors or bakes with love (or both).
+
+assistant:
+(ask (imply (inherit (ext-set "Ariel") "good_baker") (inherit (ext-set "Ariel") "create_unique_flavors")))
+
+user:
+Translate the following text into Driftscript:
+If Rohan documents real life, then he is either a dedicated photographer or someone who captures perfection, but not both. If Joey is a dedicated photographer, then he values authenticity and earns critical acclaim. Rohan documents real life. Rohan captures perfection. If Corey documents real life, then he is either a dedicated photographer or someone who captures perfection, but not both. Corey documents real life. Corey does not earn critical acclaim.
+
+assistant:
+(believe (imply (inherit (ext-set "Rohan") "dedicated_photographer") (not (inherit (ext-set "Rohan") "capture_perfection"))))
+(believe (imply (inherit (ext-set "Rohan") "capture_perfection") (not (inherit (ext-set "Rohan") "dedicated_photographer"))))
+(believe (imply (inherit (ext-set "Rohan") "document_real_life") (inherit (ext-set "Rohan") "dedicated_photographer")))
+(believe (imply (inherit (ext-set "Rohan") "document_real_life") (inherit (ext-set "Rohan") "capture_perfection")))
+(believe (imply (inherit (ext-set "Joey") "dedicated_photographer") (inherit (ext-set "Joey") "value_authenticity")))
+(believe (imply (inherit (ext-set "Joey") "dedicated_photographer") (inherit (ext-set "Joey") "earn_critical_acclaim")))
+(believe (inherit (ext-set "Rohan") "document_real_life"))
+(believe (inherit (ext-set "Rohan") "capture_perfection"))
+(believe (imply (inherit (ext-set "Corey") "dedicated_photographer") (not (inherit (ext-set "Corey") "capture_perfection"))))
+(believe (imply (inherit (ext-set "Corey") "capture_perfection") (not (inherit (ext-set "Corey") "dedicated_photographer"))))
+(believe (imply (inherit (ext-set "Corey") "document_real_life") (inherit (ext-set "Corey") "dedicated_photographer")))
+(believe (imply (inherit (ext-set "Corey") "document_real_life") (inherit (ext-set "Corey") "capture_perfection")))
+(believe (inherit (ext-set "Corey") "document_real_life"))
+(believe (not (inherit (ext-set "Corey") "earn_critical_acclaim")))
+
+user:
+Translate the following question into Driftscript:
+Rohan does not value authenticity.
+
+assistant:
+(ask (not (inherit (ext-set "Rohan") "value_authenticity")))
+
+user:
+Translate the following text into Driftscript:
+Huxley does not have efficient work habits. Alex follows a structured approach. Alex develops solutions or has innovative ideas. Everyone either follows a structured approach or has innovative ideas, but not both is not a must.
+
+assistant:
+(believe (not (inherit (ext-set "Huxley") "have_efficient_work_habits")))
+(believe (inherit (ext-set "Alex") "follow_structured_approach"))
+(believe (imply (not (inherit (ext-set "Alex") "develops_solutions")) (inherit (ext-set "Alex") "have_innovative_ideas")))
+(believe (imply (not (inherit (ext-set "Alex") "have_innovative_ideas")) (inherit (ext-set "Alex") "develops_solutions")))
+(believe (imply (inherit $1 "follow_structured_approach") (not (inherit $1 "have_innovative_ideas"))))
+(believe (imply (inherit $1 "have_innovative_ideas") (not (inherit $1 "follow_structured_approach"))))
+
+user:
+Translate the following question into Driftscript:
+Alex will achieve success.
+
+assistant:
+(ask (inherit (ext-set "Alex") "achieve_success"))
+
+user:
+Translate the following text into Driftscript:
+Avayah masters one field. Either Avayah is a specialist or a generalist, but not both. Either Elodie is a specialist or a generalist, but not both. Anyone who has depth knowledge or masters one field is a specialist.
+
+assistant:
+(believe (inherit (ext-set "Avayah") "masters_one_field"))
+(believe (imply (inherit (ext-set "Avayah") "a_specialist") (not (inherit (ext-set "Avayah") "a_generalist"))))
+(believe (imply (inherit (ext-set "Avayah") "a_generalist") (not (inherit (ext-set "Avayah") "a_specialist"))))
+(believe (imply (inherit (ext-set "Elodie") "a_specialist") (not (inherit (ext-set "Elodie") "a_generalist"))))
+(believe (imply (inherit (ext-set "Elodie") "a_generalist") (not (inherit (ext-set "Elodie") "a_specialist"))))
+(believe (imply (inherit $1 "has_depth_knowledge") (inherit $1 "a_specialist")))
+(believe (imply (inherit $1 "masters_one_field") (inherit $1 "a_specialist")))
+
+user:
+Translate the following question into Driftscript:
+Avayah is a generalist.
+
+assistant:
+(ask (inherit (ext-set "Avayah") "a_generalist"))
+
+user:
+Translate the following text into Driftscript:
+Kennedi takes care of his skin. Anyone who receives proper treatment or takes care of their skin can have good skin health. Luca takes care of his skin. Luca does not receive proper treatment. For every human, either they have good skin health or bad skin health, but not both.
+
+assistant:
+(believe (inherit (ext-set "Kennedi") "takes_care_of_skin"))
+(believe (imply (inherit $1 "receives_proper_treatment") (inherit $1 "has_good_skin_health")))
+(believe (imply (inherit $1 "takes_care_of_skin") (inherit $1 "has_good_skin_health")))
+(believe (inherit (ext-set "Luca") "takes_care_of_skin"))
+(believe (not (inherit (ext-set "Luca") "receives_proper_treatment")))
+(believe (imply (inherit $1 "has_good_skin_health") (not (inherit $1 "has_bad_skin_health"))))
+(believe (imply (inherit $1 "has_bad_skin_health") (not (inherit $1 "has_good_skin_health"))))
+
+user:
+Translate the following question into Driftscript:
+Dr. Luca's patients do not have bad skin health.
+
+assistant:
+(ask (not (inherit (ext-set "Luca") "has_bad_skin_health")))
+
+user:
+Translate the following text into Driftscript:
+Bambi does not like grasses. Every deer either likes grasses or is curious about humans (or both).
+
+assistant:
+(believe (not (inherit (ext-set "Bambi") "likes_grasses")))
+(believe (imply (not (inherit $1 "likes_grasses")) (inherit $1 "curious_about_humans")))
+(believe (imply (not (inherit $1 "curious_about_humans")) (inherit $1 "likes_grasses")))
+
+user:
+Translate the following question into Driftscript:
+Bambi is not curious about humans.
+
+assistant:
+(ask (not (inherit (ext-set "Bambi") "curious_about_humans")))
+
+user:
+Translate the following text into Driftscript:
+Dr. Joziah does not explore remote coastlines. If Dr. Liv pursues an environmental career, then she either works on sustainability projects or studies marine algae (or both). Joziah researches seaweeds.
+
+assistant:
+(believe (not (inherit (ext-set "Joziah") "explore_remote_coastlines")))
+(believe (imply (inherit (ext-set "Liv") "pursue_environmental_career") (inherit (ext-set "Liv") "work_on_sustainability_projects")))
+(believe (imply (inherit (ext-set "Liv") "pursue_environmental_career") (inherit (ext-set "Liv") "study_marine_algae")))
+(believe (inherit (ext-set "Joziah") "research_seaweeds"))
+
+user:
+Translate the following question into Driftscript:
+If Dr. Liv studies marine algae or explores remote coastlines (or both), then she contributes to marine conservation.
+
+assistant:
+(ask (imply (inherit (ext-set "Liv") "study_marine_algae") (inherit (ext-set "Liv") "contribute_to_marine_conservation")))
+
+user:
+Translate the following text into Driftscript:
+Maleah hosts events. Rhys does not build bridges between different groups. Everyone who hosts events either nurtures communities or is sociable (or both). If Noel is sociable, then he either builds bridges between different groups or fosters a sense of inclusion, but not both. Rhys hosts events. If Rhys is sociable, then he either builds bridges between different groups or fosters a sense of inclusion, but not both. Rhys does not nurture communities.
+
+assistant:
+(believe (inherit (ext-set "Maleah") "hosts_events"))
+(believe (not (inherit (ext-set "Rhys") "builds_bridges")))
+(believe (imply (inherit $1 "hosts_events") (inherit $1 "nurtures_communities")))
+(believe (imply (inherit $1 "hosts_events") (inherit $1 "sociable")))
+(believe (imply (inherit (ext-set "Noel") "builds_bridges") (not (inherit (ext-set "Noel") "fosters_inclusion"))))
+(believe (imply (inherit (ext-set "Noel") "fosters_inclusion") (not (inherit (ext-set "Noel") "builds_bridges"))))
+(believe (imply (inherit (ext-set "Noel") "sociable") (inherit (ext-set "Noel") "builds_bridges")))
+(believe (imply (inherit (ext-set "Noel") "sociable") (inherit (ext-set "Noel") "fosters_inclusion")))
+(believe (inherit (ext-set "Rhys") "hosts_events"))
+(believe (imply (inherit (ext-set "Rhys") "builds_bridges") (not (inherit (ext-set "Rhys") "fosters_inclusion"))))
+(believe (imply (inherit (ext-set "Rhys") "fosters_inclusion") (not (inherit (ext-set "Rhys") "builds_bridges"))))
+(believe (imply (inherit (ext-set "Rhys") "sociable") (inherit (ext-set "Rhys") "builds_bridges")))
+(believe (imply (inherit (ext-set "Rhys") "sociable") (inherit (ext-set "Rhys") "fosters_inclusion")))
+(believe (not (inherit (ext-set "Rhys") "nurtures_communities")))
+
+user:
+Translate the following question into Driftscript:
+Rhys does not foster a sense of inclusion.
+
+assistant:
+(ask (not (inherit (ext-set "Rhys") "fosters_inclusion")))
+
+user:
+Translate the following text into Driftscript:
+If Vincenzo is either old-fashioned or romantic (but not both), then he is charismatic. Vincenzo is not romantic. Adelaide is old-fashioned. Vincenzo is old-fashioned. If Adelaide is either old-fashioned or romantic (but not both), then he is charismatic.
+
+assistant:
+(believe (imply (inherit (ext-set "Vincenzo") "old_fashioned") (not (inherit (ext-set "Vincenzo") "romantic"))))
+(believe (imply (inherit (ext-set "Vincenzo") "romantic") (not (inherit (ext-set "Vincenzo") "old_fashioned"))))
+(believe (imply (inherit (ext-set "Vincenzo") "old_fashioned") (inherit (ext-set "Vincenzo") "charismatic")))
+(believe (imply (inherit (ext-set "Vincenzo") "romantic") (inherit (ext-set "Vincenzo") "charismatic")))
+(believe (not (inherit (ext-set "Vincenzo") "romantic")))
+(believe (inherit (ext-set "Adelaide") "old_fashioned"))
+(believe (inherit (ext-set "Vincenzo") "old_fashioned"))
+(believe (imply (inherit (ext-set "Adelaide") "old_fashioned") (not (inherit (ext-set "Adelaide") "romantic"))))
+(believe (imply (inherit (ext-set "Adelaide") "romantic") (not (inherit (ext-set "Adelaide") "old_fashioned"))))
+(believe (imply (inherit (ext-set "Adelaide") "old_fashioned") (inherit (ext-set "Adelaide") "charismatic")))
+(believe (imply (inherit (ext-set "Adelaide") "romantic") (inherit (ext-set "Adelaide") "charismatic")))
+
+user:
+Translate the following question into Driftscript:
+Vincenzo is charismatic.
+
+assistant:
+(ask (inherit (ext-set "Vincenzo") "charismatic"))
+
+user:
+Translate the following text into Driftscript:
+Samuel either respects nature or honors traditions (or both). Samuel lives simply. Samuel is an elder. Gabriela either respects nature or honors traditions (or both). Alyssa is an elder. If Samuel is an elder, then he either respects nature or lives simply, but not both.
+
+assistant:
+(believe (imply (not (inherit (ext-set "Samuel") "respects_nature")) (inherit (ext-set "Samuel") "honors_traditions")))
+(believe (imply (not (inherit (ext-set "Samuel") "honors_traditions")) (inherit (ext-set "Samuel") "respects_nature")))
+(believe (inherit (ext-set "Samuel") "lives_simply"))
+(believe (inherit (ext-set "Samuel") "is_elder"))
+(believe (imply (not (inherit (ext-set "Gabriela") "respects_nature")) (inherit (ext-set "Gabriela") "honors_traditions")))
+(believe (imply (not (inherit (ext-set "Gabriela") "honors_traditions")) (inherit (ext-set "Gabriela") "respects_nature")))
+(believe (inherit (ext-set "Alyssa") "is_elder"))
+(believe (imply (inherit (ext-set "Samuel") "respects_nature") (not (inherit (ext-set "Samuel") "lives_simply"))))
+(believe (imply (inherit (ext-set "Samuel") "lives_simply") (not (inherit (ext-set "Samuel") "respects_nature"))))
+(believe (imply (inherit (ext-set "Samuel") "is_elder") (inherit (ext-set "Samuel") "respects_nature")))
+(believe (imply (inherit (ext-set "Samuel") "is_elder") (inherit (ext-set "Samuel") "lives_simply")))
+
+user:
+Translate the following question into Driftscript:
+Samuel honors traditions.
+
+assistant:
+(ask (inherit (ext-set "Samuel") "honors_traditions"))
+
+user:
+Translate the following text into Driftscript:
+Loretta does not develop new medications. Kenji prioritizes patient safety. If Ben develops new medications or discovers potential side effects, then he advocates for stricter regulations. For Kenji, either he prioritizes patient safety or discovers potential side effects, but not necessarily both.
+
+assistant:
+(believe (not (inherit (ext-set "Loretta") "develop_new_medications")))
+(believe (inherit (ext-set "Kenji") "prioritize_patient_safety"))
+(believe (imply (inherit (ext-set "Ben") "develop_new_medications") (inherit (ext-set "Ben") "advocate_for_stricter_regulations")))
+(believe (imply (inherit (ext-set "Ben") "discover_potential_side_effects") (inherit (ext-set "Ben") "advocate_for_stricter_regulations")))
+(believe (imply (inherit (ext-set "Kenji") "prioritize_patient_safety") (not (inherit (ext-set "Kenji") "discover_potential_side_effects"))))
+(believe (imply (inherit (ext-set "Kenji") "discover_potential_side_effects") (not (inherit (ext-set "Kenji") "prioritize_patient_safety"))))
+
+user:
+Translate the following question into Driftscript:
+Kenji advocates for stricter regulations.
+
+assistant:
+(ask (inherit (ext-set "Kenji") "advocate_for_stricter_regulations"))
+
+user:
+Translate the following text into Driftscript:
+If Jakai is physically fit and well-prepared, then he will succeed in climbing. Jakai is physically fit. Jakai is well-prepared. Castiel is physically fit.
+
+assistant:
+(believe (imply (and (inherit (ext-set "Jakai") "physically_fit") (inherit (ext-set "Jakai") "well_prepared")) (inherit (ext-set "Jakai") "succeed_in_climbing")))
+(believe (inherit (ext-set "Jakai") "physically_fit"))
+(believe (inherit (ext-set "Jakai") "well_prepared"))
+(believe (inherit (ext-set "Castiel") "physically_fit"))
+
+user:
+Translate the following question into Driftscript:
+Jakai will succeed in climbing.
+
+assistant:
+(ask (inherit (ext-set "Jakai") "succeed_in_climbing"))
+
+user:
+Translate the following text into Driftscript:
+Damian earns recognition.
+
+assistant:
+(believe (inherit (ext-set "Damian") "earn_recognition"))
+
+user:
+Translate the following question into Driftscript:
+Diego does not create masterpieces.
+
+assistant:
+(ask (not (inherit (ext-set "Diego") "create_masterpieces")))
+
+user:
+Translate the following text into Driftscript:
+Ben donates to charity. Ben does not volunteer his time. If Samir either donates to charity or volunteers his time (but not both), then he contributes to society. If Ben either donates to charity or volunteers his time (but not both), then he contributes to society. Stevie does not volunteer his time.
+
+assistant:
+(believe (inherit (ext-set "Ben") "donate_to_charity"))
+(believe (not (inherit (ext-set "Ben") "volunteer_time")))
+(believe (imply (inherit (ext-set "Samir") "donate_to_charity") (not (inherit (ext-set "Samir") "volunteer_time"))))
+(believe (imply (inherit (ext-set "Samir") "volunteer_time") (not (inherit (ext-set "Samir") "donate_to_charity"))))
+(believe (imply (inherit (ext-set "Samir") "donate_to_charity") (inherit (ext-set "Samir") "contribute_to_society")))
+(believe (imply (inherit (ext-set "Samir") "volunteer_time") (inherit (ext-set "Samir") "contribute_to_society")))
+(believe (imply (inherit (ext-set "Ben") "donate_to_charity") (not (inherit (ext-set "Ben") "volunteer_time"))))
+(believe (imply (inherit (ext-set "Ben") "volunteer_time") (not (inherit (ext-set "Ben") "donate_to_charity"))))
+(believe (imply (inherit (ext-set "Ben") "donate_to_charity") (inherit (ext-set "Ben") "contribute_to_society")))
+(believe (imply (inherit (ext-set "Ben") "volunteer_time") (inherit (ext-set "Ben") "contribute_to_society")))
+(believe (not (inherit (ext-set "Stevie") "volunteer_time")))
+
+user:
+Translate the following question into Driftscript:
+Ben does not prioritize profit.
+
+assistant:
+(ask (not (inherit (ext-set "Ben") "prioritize_profit")))
+
+user:
+Translate the following text into Driftscript:
+Either Chicken is afraid of water or Chicken is comfortable in water, but not both. Chicken either loves swimming or is afraid of water. Either Marcus is afraid of water or Marcus is comfortable in water, but not both. Chicken shuns oceans. Nora does not avoid rivers. Every animal that either avoids rivers or shuns oceans (but not both) is afraid of water. Chicken does not avoid rivers.
+
+assistant:
+(believe (imply (inherit (ext-set "Chicken") "afraid_of_water") (not (inherit (ext-set "Chicken") "comfortable_in_water"))))
+(believe (imply (inherit (ext-set "Chicken") "comfortable_in_water") (not (inherit (ext-set "Chicken") "afraid_of_water"))))
+(believe (imply (not (inherit (ext-set "Chicken") "loves_swimming")) (inherit (ext-set "Chicken") "afraid_of_water")))
+(believe (imply (not (inherit (ext-set "Chicken") "afraid_of_water")) (inherit (ext-set "Chicken") "loves_swimming")))
+(believe (imply (inherit (ext-set "Marcus") "afraid_of_water") (not (inherit (ext-set "Marcus") "comfortable_in_water"))))
+(believe (imply (inherit (ext-set "Marcus") "comfortable_in_water") (not (inherit (ext-set "Marcus") "afraid_of_water"))))
+(believe (inherit (ext-set "Chicken") "shuns_oceans"))
+(believe (not (inherit (ext-set "Nora") "avoids_rivers")))
+(believe (imply (inherit $1 "avoids_rivers") (not (inherit $1 "shuns_oceans"))))
+(believe (imply (inherit $1 "shuns_oceans") (not (inherit $1 "avoids_rivers"))))
+(believe (imply (inherit $1 "avoids_rivers") (inherit $1 "afraid_of_water")))
+(believe (imply (inherit $1 "shuns_oceans") (inherit $1 "afraid_of_water")))
+(believe (not (inherit (ext-set "Chicken") "avoids_rivers")))
+
+user:
+Translate the following question into Driftscript:
+Chicken is comfortable in water.
+
+assistant:
+(ask (inherit (ext-set "Chicken") "comfortable_in_water"))
+
+user:
+Translate the following text into Driftscript:
+Beau is a culinary expert. If Beau is a culinary expert, then he can either own a restaurant or inspire others through his cooking, but not both. Beau inspires others through his cooking.
+
+assistant:
+(believe (inherit (ext-set "Beau") "culinary_expert"))
+(believe (imply (inherit (ext-set "Beau") "own_restaurant") (not (inherit (ext-set "Beau") "inspire_others"))))
+(believe (imply (inherit (ext-set "Beau") "inspire_others") (not (inherit (ext-set "Beau") "own_restaurant"))))
+(believe (imply (inherit (ext-set "Beau") "culinary_expert") (inherit (ext-set "Beau") "own_restaurant")))
+(believe (imply (inherit (ext-set "Beau") "culinary_expert") (inherit (ext-set "Beau") "inspire_others")))
+(believe (inherit (ext-set "Beau") "inspire_others"))
+
+user:
+Translate the following question into Driftscript:
+Beau owns a restaurant.
+
+assistant:
+(ask (inherit (ext-set "Beau") "own_restaurant"))
+
+user:
+Translate the following text into Driftscript:
+If Rebekah is either entrepreneurial or passionate about her community (but not both), then she is influential. Rebekah is philanthropic. If Rebekah is a community leader, then she is either passionate about community or philanthropic, but not both. Rebekah is entrepreneurial. Rebekah is a community leader.
+
+assistant:
+(believe (imply (inherit (ext-set "Rebekah") "entrepreneurial") (not (inherit (ext-set "Rebekah") "passionate_about_community"))))
+(believe (imply (inherit (ext-set "Rebekah") "passionate_about_community") (not (inherit (ext-set "Rebekah") "entrepreneurial"))))
+(believe (imply (inherit (ext-set "Rebekah") "entrepreneurial") (inherit (ext-set "Rebekah") "influential")))
+(believe (imply (inherit (ext-set "Rebekah") "passionate_about_community") (inherit (ext-set "Rebekah") "influential")))
+(believe (inherit (ext-set "Rebekah") "philanthropic"))
+(believe (imply (inherit (ext-set "Rebekah") "passionate_about_community") (not (inherit (ext-set "Rebekah") "philanthropic"))))
+(believe (imply (inherit (ext-set "Rebekah") "philanthropic") (not (inherit (ext-set "Rebekah") "passionate_about_community"))))
+(believe (imply (inherit (ext-set "Rebekah") "community_leader") (inherit (ext-set "Rebekah") "passionate_about_community")))
+(believe (imply (inherit (ext-set "Rebekah") "community_leader") (inherit (ext-set "Rebekah") "philanthropic")))
+(believe (inherit (ext-set "Rebekah") "entrepreneurial"))
+(believe (inherit (ext-set "Rebekah") "community_leader"))
+
+user:
+Translate the following question into Driftscript:
+Rebekah is influential.
+
+assistant:
+(ask (inherit (ext-set "Rebekah") "influential"))
+
+user:
+Translate the following text into Driftscript:
+Either Louis is artistically talented or artistically challenged, but not both. Louis is artistically talented.
+
+assistant:
+(believe (imply (inherit (ext-set "Louis") "artistically_talented") (not (inherit (ext-set "Louis") "artistically_challenged"))))
+(believe (imply (inherit (ext-set "Louis") "artistically_challenged") (not (inherit (ext-set "Louis") "artistically_talented"))))
+(believe (inherit (ext-set "Louis") "artistically_talented"))
+
+user:
+Translate the following question into Driftscript:
+Louis is not artistically challenged.
+
+assistant:
+(ask (not (inherit (ext-set "Louis") "artistically_challenged")))
+
+user:
+Translate the following text into Driftscript:
+If Desmond either classifies plant species or explores ecosystems (but not both), then he is a renowned botanist. If Desmond studies Isoetales, then he is either renowned or publishes research papers, but not both. Desmond studies Isoetales. Desmond publishes research papers.
+
+assistant:
+(believe (imply (inherit (ext-set "Desmond") "classify_plant_species") (not (inherit (ext-set "Desmond") "explore_ecosystems"))))
+(believe (imply (inherit (ext-set "Desmond") "explore_ecosystems") (not (inherit (ext-set "Desmond") "classify_plant_species"))))
+(believe (imply (inherit (ext-set "Desmond") "classify_plant_species") (inherit (ext-set "Desmond") "renowned_botanist")))
+(believe (imply (inherit (ext-set "Desmond") "explore_ecosystems") (inherit (ext-set "Desmond") "renowned_botanist")))
+(believe (imply (inherit (ext-set "Desmond") "renowned_botanist") (not (inherit (ext-set "Desmond") "publish_research_papers"))))
+(believe (imply (inherit (ext-set "Desmond") "publish_research_papers") (not (inherit (ext-set "Desmond") "renowned_botanist"))))
+(believe (imply (inherit (ext-set "Desmond") "study_isetales") (inherit (ext-set "Desmond") "renowned_botanist")))
+(believe (imply (inherit (ext-set "Desmond") "study_isetales") (inherit (ext-set "Desmond") "publish_research_papers")))
+(believe (inherit (ext-set "Desmond") "study_isetales"))
+(believe (inherit (ext-set "Desmond") "publish_research_papers"))
+
+user:
+Translate the following question into Driftscript:
+Desmond contributes to conservation efforts.
+
+assistant:
+(ask (inherit (ext-set "Desmond") "contribute_to_conservation"))
+
+user:
+Translate the following text into Driftscript:
+Jason has published on mythology. Jason does not specialize in artifacts. Virginia has published on mythology. If Jason has published on mythology, then he is either an expert on Isis or specializes in artifacts (but not both).
+
+assistant:
+(believe (inherit (ext-set "Jason") "published_on_mythology"))
+(believe (not (inherit (ext-set "Jason") "specializes_in_artifacts")))
+(believe (inherit (ext-set "Virginia") "published_on_mythology"))
+(believe (imply (inherit (ext-set "Jason") "specializes_in_artifacts") (not (inherit (ext-set "Jason") "expert_on_Isis"))))
+(believe (imply (inherit (ext-set "Jason") "expert_on_Isis") (not (inherit (ext-set "Jason") "specializes_in_artifacts"))))
+(believe (imply (inherit (ext-set "Jason") "published_on_mythology") (inherit (ext-set "Jason") "specializes_in_artifacts")))
+(believe (imply (inherit (ext-set "Jason") "published_on_mythology") (inherit (ext-set "Jason") "expert_on_Isis")))
+
+user:
+Translate the following question into Driftscript:
+Jason is not a respected archaeologist.
+
+assistant:
+(ask (not (inherit (ext-set "Jason") "respected_archaeologist")))
+
+user:
+Translate the following text into Driftscript:
+If Dominic lives in the rainforest, then he protects the environment and earns respect. Dominic protects the environment.
+
+assistant:
+(believe (imply (inherit (ext-set "Dominic") "live_in_rainforest") (inherit (ext-set "Dominic") "protect_environment")))
+(believe (imply (inherit (ext-set "Dominic") "live_in_rainforest") (inherit (ext-set "Dominic") "earn_respect")))
+(believe (inherit (ext-set "Dominic") "protect_environment"))
+
+user:
+Translate the following question into Driftscript:
+Anakin does not earn respect.
+
+assistant:
+(ask (not (inherit (ext-set "Anakin") "earn_respect")))
+
+user:
+Translate the following text into Driftscript:
+Houston is highly agile. Houston has good endurance. Wes is highly agile. If Lochlan has good endurance or is highly agile, then he can win competitions. If Houston has good endurance or is highly agile, then he can win competitions. Wes is not well trained.
+
+assistant:
+(believe (inherit (ext-set "Houston") "is_highly_agile"))
+(believe (inherit (ext-set "Houston") "has_good_endurance"))
+(believe (inherit (ext-set "Wes") "is_highly_agile"))
+(believe (imply (inherit (ext-set "Lochlan") "has_good_endurance") (inherit (ext-set "Lochlan") "win_competitions")))
+(believe (imply (inherit (ext-set "Lochlan") "is_highly_agile") (inherit (ext-set "Lochlan") "win_competitions")))
+(believe (imply (inherit (ext-set "Houston") "has_good_endurance") (inherit (ext-set "Houston") "win_competitions")))
+(believe (imply (inherit (ext-set "Houston") "is_highly_agile") (inherit (ext-set "Houston") "win_competitions")))
+(believe (not (inherit (ext-set "Wes") "well_trained")))
+
+user:
+Translate the following question into Driftscript:
+Houston does not strengthen his bond with his owner.
+
+assistant:
+(ask (not (inherit (ext-set "Houston") "strengthen_bond_with_owner")))
+
+user:
+Translate the following text into Driftscript:
+Maximiliano appreciates tradition.
+
+assistant:
+(believe (inherit (ext-set "Maximiliano") "appreciates_tradition"))
+
+user:
+Translate the following question into Driftscript:
+Hank does not value hospitality.
+
+assistant:
+(ask (not (inherit (ext-set "Hank") "value_hospitality")))
+
+user:
+Translate the following text into Driftscript:
+Brynlee copes with emotional trauma. Brynlee does not endure physical pain. If Brynlee survives extreme hardship, then she can either share her life's story or inspire others, but not both. If Brynlee either endures physical pain or copes with emotional trauma (but not both), then she can survive extreme hardship. If Rhea either endures physical pain or copes with emotional trauma (but not both), then she can survive extreme hardship. Brynlee inspires others.
+
+assistant:
+(believe (inherit (ext-set "Brynlee") "cope_with_emotional_trauma"))
+(believe (not (inherit (ext-set "Brynlee") "endure_physical_pain")))
+(believe (imply (inherit (ext-set "Brynlee") "share_lifes_story") (not (inherit (ext-set "Brynlee") "inspire_others"))))
+(believe (imply (inherit (ext-set "Brynlee") "inspire_others") (not (inherit (ext-set "Brynlee") "share_lifes_story"))))
+(believe (imply (inherit (ext-set "Brynlee") "survive_extreme_hardship") (inherit (ext-set "Brynlee") "share_lifes_story")))
+(believe (imply (inherit (ext-set "Brynlee") "survive_extreme_hardship") (inherit (ext-set "Brynlee") "inspire_others")))
+(believe (imply (inherit (ext-set "Brynlee") "endure_physical_pain") (not (inherit (ext-set "Brynlee") "cope_with_emotional_trauma"))))
+(believe (imply (inherit (ext-set "Brynlee") "cope_with_emotional_trauma") (not (inherit (ext-set "Brynlee") "endure_physical_pain"))))
+(believe (imply (inherit (ext-set "Brynlee") "endure_physical_pain") (inherit (ext-set "Brynlee") "survive_extreme_hardship")))
+(believe (imply (inherit (ext-set "Brynlee") "cope_with_emotional_trauma") (inherit (ext-set "Brynlee") "survive_extreme_hardship")))
+(believe (imply (inherit (ext-set "Rhea") "endure_physical_pain") (not (inherit (ext-set "Rhea") "cope_with_emotional_trauma"))))
+(believe (imply (inherit (ext-set "Rhea") "cope_with_emotional_trauma") (not (inherit (ext-set "Rhea") "endure_physical_pain"))))
+(believe (imply (inherit (ext-set "Rhea") "endure_physical_pain") (inherit (ext-set "Rhea") "survive_extreme_hardship")))
+(believe (imply (inherit (ext-set "Rhea") "cope_with_emotional_trauma") (inherit (ext-set "Rhea") "survive_extreme_hardship")))
+(believe (inherit (ext-set "Brynlee") "inspire_others"))
+
+user:
+Translate the following question into Driftscript:
+Brynlee shares her life's story.
+
+assistant:
+(ask (inherit (ext-set "Brynlee") "share_lifes_story"))
+
+user:
+Translate the following text into Driftscript:
+Miguel masters cooking techniques. All individuals who master cooking techniques and own a restaurant serve delicious food. Miguel is a skilled cook. If Miguel is a skilled cook, then he is either a restaurant owner or a celebrity chef, but not both.
+
+assistant:
+(believe (inherit (ext-set "Miguel") "master_techniques"))
+(believe (imply (inherit $1 "master_techniques") (inherit $1 "own_restaurant")))
+(believe (imply (inherit $1 "master_techniques") (inherit $1 "serve_delicious_food")))
+(believe (inherit (ext-set "Miguel") "skilled_cook"))
+(believe (imply (inherit (ext-set "Miguel") "own_restaurant") (not (inherit (ext-set "Miguel") "celebrity_chef"))))
+(believe (imply (inherit (ext-set "Miguel") "celebrity_chef") (not (inherit (ext-set "Miguel") "own_restaurant"))))
+(believe (imply (inherit (ext-set "Miguel") "skilled_cook") (inherit (ext-set "Miguel") "own_restaurant")))
+(believe (imply (inherit (ext-set "Miguel") "skilled_cook") (inherit (ext-set "Miguel") "celebrity_chef")))
+
+user:
+Translate the following question into Driftscript:
+Miguel is not a celebrity chef.
+
+assistant:
+(ask (not (inherit (ext-set "Miguel") "celebrity_chef")))
+
+user:
+Translate the following text into Driftscript:
+Bodhi leads the factory. If Bodhi leads the factory, then he can either increase profit or preserve traditions, but not both. Bodhi preserves traditions.
+
+assistant:
+(believe (inherit (ext-set "Bodhi") "lead_factory"))
+(believe (imply (inherit (ext-set "Bodhi") "increase_profit") (not (inherit (ext-set "Bodhi") "preserve_traditions"))))
+(believe (imply (inherit (ext-set "Bodhi") "preserve_traditions") (not (inherit (ext-set "Bodhi") "increase_profit"))))
+(believe (imply (inherit (ext-set "Bodhi") "lead_factory") (inherit (ext-set "Bodhi") "increase_profit")))
+(believe (imply (inherit (ext-set "Bodhi") "lead_factory") (inherit (ext-set "Bodhi") "preserve_traditions")))
+(believe (inherit (ext-set "Bodhi") "preserve_traditions"))
+
+user:
+Translate the following question into Driftscript:
+Bodhi increases profit.
+
+assistant:
+(ask (inherit (ext-set "Bodhi") "increase_profit"))
+
+user:
+Translate the following text into Driftscript:
+If Eliam is a skilled craftsman, then she either focuses on creating masterpieces or appreciates the small details, but not both. Gabrielle focuses on creating masterpieces. Yael focuses on creating masterpieces. Yael is a skilled craftsman. If Yael is a skilled craftsman, then she either focuses on creating masterpieces or appreciates the small details, but not both.
+
+assistant:
+(believe (imply (inherit (ext-set "Eliam") "create_masterpieces") (not (inherit (ext-set "Eliam") "appreciate_details"))))
+(believe (imply (inherit (ext-set "Eliam") "appreciate_details") (not (inherit (ext-set "Eliam") "create_masterpieces"))))
+(believe (imply (inherit (ext-set "Eliam") "skilled_craftsman") (inherit (ext-set "Eliam") "create_masterpieces")))
+(believe (imply (inherit (ext-set "Eliam") "skilled_craftsman") (inherit (ext-set "Eliam") "appreciate_details")))
+(believe (inherit (ext-set "Gabrielle") "create_masterpieces"))
+(believe (inherit (ext-set "Yael") "create_masterpieces"))
+(believe (inherit (ext-set "Yael") "skilled_craftsman"))
+(believe (imply (inherit (ext-set "Yael") "create_masterpieces") (not (inherit (ext-set "Yael") "appreciate_details"))))
+(believe (imply (inherit (ext-set "Yael") "appreciate_details") (not (inherit (ext-set "Yael") "create_masterpieces"))))
+(believe (imply (inherit (ext-set "Yael") "skilled_craftsman") (inherit (ext-set "Yael") "create_masterpieces")))
+(believe (imply (inherit (ext-set "Yael") "skilled_craftsman") (inherit (ext-set "Yael") "appreciate_details")))
+
+user:
+Translate the following question into Driftscript:
+Yael does not appreciate the small details.
+
+assistant:
+(ask (not (inherit (ext-set "Yael") "appreciate_details")))
+
+user:
+Translate the following text into Driftscript:
+Arturo does not lead dance workshops. If Arturo either choreographs ballet or leads dance workshops (but not both), then he teaches traditional dance. Arturo choreographs ballet.
+
+assistant:
+(believe (not (inherit (ext-set "Arturo") "lead_dance_workshops")))
+(believe (imply (inherit (ext-set "Arturo") "choreograph_ballet") (not (inherit (ext-set "Arturo") "lead_dance_workshops"))))
+(believe (imply (inherit (ext-set "Arturo") "lead_dance_workshops") (not (inherit (ext-set "Arturo") "choreograph_ballet"))))
+(believe (imply (inherit (ext-set "Arturo") "choreograph_ballet") (inherit (ext-set "Arturo") "teach_traditional_dance")))
+(believe (imply (inherit (ext-set "Arturo") "lead_dance_workshops") (inherit (ext-set "Arturo") "teach_traditional_dance")))
+(believe (inherit (ext-set "Arturo") "choreograph_ballet"))
+
+user:
+Translate the following question into Driftscript:
+Arturo is a master of flamenco and either performs radyera or teaches traditional dance (or both).
+
+assistant:
+(ask (inherit (ext-set "Arturo") "master_of_flamenco"))
+
+user:
+Translate the following text into Driftscript:
+Harlan does not embrace change. If Ariel either embraces change or explores taboos (but not both), then he is open-minded. Harlan is either open-minded or close-minded, but not both. If Harlan values freedom, then he is open-minded. If Harlan either embraces change or explores taboos (but not both), then he is open-minded. Harlan explores taboos. Taytum is either open-minded or close-minded, but not both.
+
+assistant:
+(believe (not (inherit (ext-set "Harlan") "embraces_change")))
+(believe (imply (inherit (ext-set "Ariel") "embraces_change") (not (inherit (ext-set "Ariel") "explores_taboos"))))
+(believe (imply (inherit (ext-set "Ariel") "explores_taboos") (not (inherit (ext-set "Ariel") "embraces_change"))))
+(believe (imply (inherit (ext-set "Ariel") "embraces_change") (inherit (ext-set "Ariel") "open_minded")))
+(believe (imply (inherit (ext-set "Ariel") "explores_taboos") (inherit (ext-set "Ariel") "open_minded")))
+(believe (imply (inherit (ext-set "Harlan") "open_minded") (not (inherit (ext-set "Harlan") "close_minded"))))
+(believe (imply (inherit (ext-set "Harlan") "close_minded") (not (inherit (ext-set "Harlan") "open_minded"))))
+(believe (imply (inherit (ext-set "Harlan") "values_freedom") (inherit (ext-set "Harlan") "open_minded")))
+(believe (imply (inherit (ext-set "Harlan") "embraces_change") (not (inherit (ext-set "Harlan") "explores_taboos"))))
+(believe (imply (inherit (ext-set "Harlan") "explores_taboos") (not (inherit (ext-set "Harlan") "embraces_change"))))
+(believe (imply (inherit (ext-set "Harlan") "embraces_change") (inherit (ext-set "Harlan") "open_minded")))
+(believe (imply (inherit (ext-set "Harlan") "explores_taboos") (inherit (ext-set "Harlan") "open_minded")))
+(believe (inherit (ext-set "Harlan") "explores_taboos"))
+(believe (imply (inherit (ext-set "Taytum") "open_minded") (not (inherit (ext-set "Taytum") "close_minded"))))
+(believe (imply (inherit (ext-set "Taytum") "close_minded") (not (inherit (ext-set "Taytum") "open_minded"))))
+
+user:
+Translate the following question into Driftscript:
+Harlan is not close-minded.
+
+assistant:
+(ask (not (inherit (ext-set "Harlan") "close_minded")))
+
+user:
+Translate the following text into Driftscript:
+Emmett pays attention to details. If Emmett either works diligently or pays attention to details (but not both), then he is meticulous. Emmett does not work diligently. Jasiah is meticulous or dedicated to research (or both).
+
+assistant:
+(believe (inherit (ext-set "Emmett") "pays_attention_to_details"))
+(believe (imply (inherit (ext-set "Emmett") "works_diligently") (not (inherit (ext-set "Emmett") "pays_attention_to_details"))))
+(believe (imply (inherit (ext-set "Emmett") "pays_attention_to_details") (not (inherit (ext-set "Emmett") "works_diligently"))))
+(believe (imply (inherit (ext-set "Emmett") "works_diligently") (inherit (ext-set "Emmett") "meticulous")))
+(believe (imply (inherit (ext-set "Emmett") "pays_attention_to_details") (inherit (ext-set "Emmett") "meticulous")))
+(believe (not (inherit (ext-set "Emmett") "works_diligently")))
+(believe (imply (not (inherit (ext-set "Jasiah") "meticulous")) (inherit (ext-set "Jasiah") "dedicated_to_research")))
+(believe (imply (not (inherit (ext-set "Jasiah") "dedicated_to_research")) (inherit (ext-set "Jasiah") "meticulous")))
+
+user:
+Translate the following question into Driftscript:
+Emmett is dedicated to research.
+
+assistant:
+(ask (inherit (ext-set "Emmett") "dedicated_to_research"))
+
+user:
+Translate the following text into Driftscript:
+Callen either enhances safety standards or reduces costs, but not both. If Callen is innovative, then he can either improve efficiency or reduce costs, but not both. Callen is innovative. Payton is innovative. Celia either enhances safety standards or reduces costs, but not both. If Celia is innovative, then he can either improve efficiency or reduce costs, but not both. Callen does not enhance safety standards.
+
+assistant:
+(believe (imply (inherit (ext-set "Callen") "enhance_safety_standards") (not (inherit (ext-set "Callen") "reduce_costs"))))
+(believe (imply (inherit (ext-set "Callen") "reduce_costs") (not (inherit (ext-set "Callen") "enhance_safety_standards"))))
+(believe (imply (inherit (ext-set "Callen") "improve_efficiency") (not (inherit (ext-set "Callen") "reduce_costs"))))
+(believe (imply (inherit (ext-set "Callen") "reduce_costs") (not (inherit (ext-set "Callen") "improve_efficiency"))))
+(believe (imply (inherit (ext-set "Callen") "innovative") (inherit (ext-set "Callen") "improve_efficiency")))
+(believe (imply (inherit (ext-set "Callen") "innovative") (inherit (ext-set "Callen") "reduce_costs")))
+(believe (inherit (ext-set "Callen") "innovative"))
+(believe (inherit (ext-set "Payton") "is_innovative"))
+(believe (imply (inherit (ext-set "Celia") "enhance_safety_standards") (not (inherit (ext-set "Celia") "reduce_costs"))))
+(believe (imply (inherit (ext-set "Celia") "reduce_costs") (not (inherit (ext-set "Celia") "enhance_safety_standards"))))
+(believe (imply (inherit (ext-set "Celia") "improve_efficiency") (not (inherit (ext-set "Celia") "reduce_costs"))))
+(believe (imply (inherit (ext-set "Celia") "reduce_costs") (not (inherit (ext-set "Celia") "improve_efficiency"))))
+(believe (imply (inherit (ext-set "Celia") "innovative") (inherit (ext-set "Celia") "improve_efficiency")))
+(believe (imply (inherit (ext-set "Celia") "innovative") (inherit (ext-set "Celia") "reduce_costs")))
+(believe (not (inherit (ext-set "Callen") "enhance_safety_standards")))
+
+user:
+Translate the following question into Driftscript:
+Callen does not improve efficiency.
+
+assistant:
+(ask (not (inherit (ext-set "Callen") "improve_efficiency")))
+
+user:
+Translate the following text into Driftscript:
+If Reign has passion, then he either creates street art or pursues his dreams.
+
+assistant:
+(believe (imply (inherit (ext-set "Reign") "has_passion") (inherit (ext-set "Reign") "create_street_art")))
+(believe (imply (inherit (ext-set "Reign") "has_passion") (inherit (ext-set "Reign") "pursue_dreams")))
+
+user:
+Translate the following question into Driftscript:
+If Reign creates street art and promotes social justice, then he inspires others.
+
+assistant:
+(ask (imply (and (inherit (ext-set "Reign") "create_street_art") (inherit (ext-set "Reign") "promote_social_justice")) (inherit (ext-set "Reign") "inspire_others")))
+
+user:
+Translate the following text into Driftscript:
+Everett studies complex systems. If Everett studies complex systems and has innovative thinking, then he will make groundbreaking discoveries. Ashlynn has innovative thinking. Everett has innovative thinking.
+
+assistant:
+(believe (inherit (ext-set "Everett") "study_complex_systems"))
+(believe (imply (and (inherit (ext-set "Everett") "study_complex_systems") (inherit (ext-set "Everett") "have_innovative_thinking")) (inherit (ext-set "Everett") "make_groundbreaking_discoveries")))
+(believe (inherit (ext-set "Ashlynn") "have_innovative_thinking"))
+(believe (inherit (ext-set "Everett") "have_innovative_thinking"))
+
+user:
+Translate the following question into Driftscript:
+Everett makes groundbreaking discoveries.
+
+assistant:
+(ask (inherit (ext-set "Everett") "make_groundbreaking_discoveries"))
+
+user:
+Translate the following text into Driftscript:
+If Dr. Robin Taylor has strong curiosity, then she collaborates with others and contributes to scientific progress. Robin collaborates with others. Robin has strong curiosity. Anyone who publishes breakthrough papers contributes to scientific progress.
+
+assistant:
+(believe (imply (inherit (ext-set "Robin") "has_strong_curiosity") (inherit (ext-set "Robin") "collaborates_with_others")))
+(believe (imply (inherit (ext-set "Robin") "has_strong_curiosity") (inherit (ext-set "Robin") "contributes_to_scientific_progress")))
+(believe (inherit (ext-set "Robin") "collaborates_with_others"))
+(believe (inherit (ext-set "Robin") "has_strong_curiosity"))
+(believe (imply (inherit $1 "publishes_breakthrough_papers") (inherit $1 "contributes_to_scientific_progress")))
+
+user:
+Translate the following question into Driftscript:
+Dr. Robin Taylor has a passion for discovery and contributes to scientific progress.
+
+assistant:
+(ask (inherit (ext-set "Robin") "has_a_passion_for_discovery"))
+
+user:
+Translate the following text into Driftscript:
+If Brynn is inactive, then she will either find contentment or inspire others, but not both. If Brynn either sleeps a lot or lacks energy (but not both), then she is inactive. Brynn sleeps a lot. Brynn does not lack energy. Brynn inspires others. For all cats, if they relax frequently and avoid exercise, then they are inactive.
+
+assistant:
+(believe (imply (inherit (ext-set "Brynn") "find_contentment") (not (inherit (ext-set "Brynn") "inspire_others"))))
+(believe (imply (inherit (ext-set "Brynn") "inspire_others") (not (inherit (ext-set "Brynn") "find_contentment"))))
+(believe (imply (inherit (ext-set "Brynn") "inactive") (inherit (ext-set "Brynn") "find_contentment")))
+(believe (imply (inherit (ext-set "Brynn") "inactive") (inherit (ext-set "Brynn") "inspire_others")))
+(believe (imply (inherit (ext-set "Brynn") "sleeps_alot") (not (inherit (ext-set "Brynn") "lacks_energy"))))
+(believe (imply (inherit (ext-set "Brynn") "lacks_energy") (not (inherit (ext-set "Brynn") "sleeps_alot"))))
+(believe (imply (inherit (ext-set "Brynn") "sleeps_alot") (inherit (ext-set "Brynn") "inactive")))
+(believe (imply (inherit (ext-set "Brynn") "lacks_energy") (inherit (ext-set "Brynn") "inactive")))
+(believe (inherit (ext-set "Brynn") "sleeps_alot"))
+(believe (not (inherit (ext-set "Brynn") "lacks_energy")))
+(believe (inherit (ext-set "Brynn") "inspire_others"))
+(believe (imply (and (inherit $1 "relaxes_frequently") (inherit $1 "avoids_exercise")) (inherit $1 "inactive")))
+
+user:
+Translate the following question into Driftscript:
+Brynn finds contentment.
+
+assistant:
+(ask (inherit (ext-set "Brynn") "find_contentment"))
+
+user:
+Translate the following text into Driftscript:
+Babes masters her crafting skills. Colt does not have attention to detail.
+
+assistant:
+(believe (inherit (ext-set "Babes") "master_crafting_skills"))
+(believe (not (inherit (ext-set "Colt") "has_attention_to_detail")))
+
+user:
+Translate the following question into Driftscript:
+Alina is a creative artist, masters her glassblowing skills, and produces unique wind chimes.
+
+assistant:
+(ask (inherit (ext-set "Alina") "creative_artist"))
+
+user:
+Translate the following text into Driftscript:
+Anika receives CPR. Muppet receives CPR. Muppet either rebuilds health or strengthens the bond with Emma. Muppet does not rebuild health. If Muppet receives CPR, then he will either survive accidents or strengthen his bond with Emma, but not both. If Anika receives CPR, then he will either survive accidents or strengthen his bond with Emma, but not both.
+
+assistant:
+(believe (inherit (ext-set "Anika") "receive_CPR"))
+(believe (inherit (ext-set "Muppet") "receive_CPR"))
+(believe (imply (not (inherit (ext-set "Muppet") "rebuild_health")) (inherit (ext-set "Muppet") "strengthen_owner_bond")))
+(believe (imply (not (inherit (ext-set "Muppet") "strengthen_owner_bond")) (inherit (ext-set "Muppet") "rebuild_health")))
+(believe (not (inherit (ext-set "Muppet") "rebuild_health")))
+(believe (imply (inherit (ext-set "Muppet") "survive_accidents") (not (inherit (ext-set "Muppet") "strengthen_owner_bond"))))
+(believe (imply (inherit (ext-set "Muppet") "strengthen_owner_bond") (not (inherit (ext-set "Muppet") "survive_accidents"))))
+(believe (imply (inherit (ext-set "Muppet") "receive_CPR") (inherit (ext-set "Muppet") "survive_accidents")))
+(believe (imply (inherit (ext-set "Muppet") "receive_CPR") (inherit (ext-set "Muppet") "strengthen_owner_bond")))
+(believe (imply (inherit (ext-set "Anika") "survive_accidents") (not (inherit (ext-set "Anika") "strengthen_owner_bond"))))
+(believe (imply (inherit (ext-set "Anika") "strengthen_owner_bond") (not (inherit (ext-set "Anika") "survive_accidents"))))
+(believe (imply (inherit (ext-set "Anika") "receive_CPR") (inherit (ext-set "Anika") "survive_accidents")))
+(believe (imply (inherit (ext-set "Anika") "receive_CPR") (inherit (ext-set "Anika") "strengthen_owner_bond")))
+
+user:
+Translate the following question into Driftscript:
+Muppet does not survive accidents.
+
+assistant:
+(ask (not (inherit (ext-set "Muppet") "survive_accidents")))
+
+user:
+Translate the following text into Driftscript:
+Jolene speaks a single language. Jolene does not speak multiple languages. If Jolene either speaks multiple languages or speaks a single language (but not both), then she understands reduplication.
+
+assistant:
+(believe (inherit (ext-set "Jolene") "speaks_a_single_language"))
+(believe (not (inherit (ext-set "Jolene") "speaks_multiple_languages")))
+(believe (imply (inherit (ext-set "Jolene") "speaks_multiple_languages") (not (inherit (ext-set "Jolene") "speaks_a_single_language"))))
+(believe (imply (inherit (ext-set "Jolene") "speaks_a_single_language") (not (inherit (ext-set "Jolene") "speaks_multiple_languages"))))
+(believe (imply (inherit (ext-set "Jolene") "speaks_multiple_languages") (inherit (ext-set "Jolene") "understands_reduplication")))
+(believe (imply (inherit (ext-set "Jolene") "speaks_a_single_language") (inherit (ext-set "Jolene") "understands_reduplication")))
+
+user:
+Translate the following question into Driftscript:
+Jolene understands reduplication.
+
+assistant:
+(ask (inherit (ext-set "Jolene") "understands_reduplication"))
+
+user:
+Translate the following text into Driftscript:
+Rome visits coffee farms. If Rome either visits coffee farms or meets local roasters (but not both), then he explores coffee origins. Rome helps local communities or supports sustainable practices. Rome does not meet local roasters. Rome does not help local communities.
+
+assistant:
+(believe (inherit (ext-set "Rome") "visits_coffee_farms"))
+(believe (imply (inherit (ext-set "Rome") "visits_coffee_farms") (not (inherit (ext-set "Rome") "meets_local_roasters"))))
+(believe (imply (inherit (ext-set "Rome") "meets_local_roasters") (not (inherit (ext-set "Rome") "visits_coffee_farms"))))
+(believe (imply (inherit (ext-set "Rome") "visits_coffee_farms") (inherit (ext-set "Rome") "explore_coffee_origins")))
+(believe (imply (inherit (ext-set "Rome") "meets_local_roasters") (inherit (ext-set "Rome") "explore_coffee_origins")))
+(believe (imply (not (inherit (ext-set "Rome") "helps_local_communities")) (inherit (ext-set "Rome") "support_sustainable_practices")))
+(believe (imply (not (inherit (ext-set "Rome") "support_sustainable_practices")) (inherit (ext-set "Rome") "helps_local_communities")))
+(believe (not (inherit (ext-set "Rome") "meets_local_roasters")))
+(believe (not (inherit (ext-set "Rome") "helps_local_communities")))
+
+user:
+Translate the following question into Driftscript:
+Rome loves coffee and either explores coffee origins or supports sustainable practices (or both).
+
+assistant:
+(ask (inherit (ext-set "Rome") "loves_coffee"))
+
+user:
+Translate the following text into Driftscript:
+Vivienne investigates corruption. If Vivienne investigates corruption, then she can either bring about change or receive public acclaim, but not both. Vivienne exposes the truth. Vivienne writes scathing articles. Anyone who tells a story well or speaks truth boldly can receive public acclaim. If Vivienne writes scathing articles or exposes the truth, then she can receive public acclaim. Charleigh writes scathing articles.
+
+assistant:
+(believe (inherit (ext-set "Vivienne") "investigate_corruption"))
+(believe (imply (inherit (ext-set "Vivienne") "bring_about_change") (not (inherit (ext-set "Vivienne") "receive_public_acclaim"))))
+(believe (imply (inherit (ext-set "Vivienne") "receive_public_acclaim") (not (inherit (ext-set "Vivienne") "bring_about_change"))))
+(believe (imply (inherit (ext-set "Vivienne") "investigate_corruption") (inherit (ext-set "Vivienne") "bring_about_change")))
+(believe (imply (inherit (ext-set "Vivienne") "investigate_corruption") (inherit (ext-set "Vivienne") "receive_public_acclaim")))
+(believe (inherit (ext-set "Vivienne") "expose_truth"))
+(believe (inherit (ext-set "Vivienne") "write_scathing_articles"))
+(believe (imply (inherit $1 "tell_story_well") (inherit $1 "receive_public_acclaim")))
+(believe (imply (inherit $1 "speak_truth_boldly") (inherit $1 "receive_public_acclaim")))
+(believe (imply (inherit (ext-set "Vivienne") "write_scathing_articles") (inherit (ext-set "Vivienne") "receive_public_acclaim")))
+(believe (imply (inherit (ext-set "Vivienne") "expose_truth") (inherit (ext-set "Vivienne") "receive_public_acclaim")))
+(believe (inherit (ext-set "Charleigh") "write_scathing_articles"))
+
+user:
+Translate the following question into Driftscript:
+Vivienne brings about change.
+
+assistant:
+(ask (inherit (ext-set "Vivienne") "bring_about_change"))
+
+user:
+Translate the following text into Driftscript:
+Ryann forges unbreakable bonds. If Ryann roams free and forges unbreakable bonds, then he is a legendary dragon. Ryann roams free. If Ryann is a legendary dragon, then he possesses great courage and leaves a lasting legacy.
+
+assistant:
+(believe (inherit (ext-set "Ryann") "forge_unbreakable_bonds"))
+(believe (imply (inherit (ext-set "Ryann") "roam_free") (inherit (ext-set "Ryann") "forge_unbreakable_bonds")))
+(believe (imply (inherit (ext-set "Ryann") "roam_free") (inherit (ext-set "Ryann") "legendary")))
+(believe (inherit (ext-set "Ryann") "roam_free"))
+(believe (imply (inherit (ext-set "Ryann") "legendary") (inherit (ext-set "Ryann") "possess_great_courage")))
+(believe (imply (inherit (ext-set "Ryann") "legendary") (inherit (ext-set "Ryann") "leave_lasting_legacy")))
+
+user:
+Translate the following question into Driftscript:
+Ryann possesses great courage.
+
+assistant:
+(ask (inherit (ext-set "Ryann") "possess_great_courage"))
+
+user:
+Translate the following text into Driftscript:
+Philip practices sustainable agriculture.
+
+assistant:
+(believe (inherit (ext-set "Philip") "practices_sustainable_agriculture"))
+
+user:
+Translate the following question into Driftscript:
+Finnegan does not respect nature.
+
+assistant:
+(ask (not (inherit (ext-set "Finnegan") "respects_nature")))
+
+user:
+Translate the following text into Driftscript:
+Elisha either explores tree canopies or studies the underbrush, but not both. Elisha explores tree canopies.
+
+assistant:
+(believe (imply (inherit (ext-set "Elisha") "explore_tree_canopies") (not (inherit (ext-set "Elisha") "study_underbrush"))))
+(believe (imply (inherit (ext-set "Elisha") "study_underbrush") (not (inherit (ext-set "Elisha") "explore_tree_canopies"))))
+(believe (inherit (ext-set "Elisha") "explore_tree_canopies"))
+
+user:
+Translate the following question into Driftscript:
+Elisha discovers hidden species.
+
+assistant:
+(ask (inherit (ext-set "Elisha") "discover_hidden_species"))
+
+user:
+Translate the following text into Driftscript:
+If Estelle either creates masterpieces or exhibits work (but not both), then she is an artist. If Estelle sketches regularly, then she is an artist. Zyaire exhibits work. Estelle exhibits work. Estelle does not create masterpieces. If Daisy either creates masterpieces or exhibits work (but not both), then she is an artist. Estelle is either an artist or a non-artist, but not both.
+
+assistant:
+(believe (imply (inherit (ext-set "Estelle") "creates_masterpieces") (not (inherit (ext-set "Estelle") "exhibits_work"))))
+(believe (imply (inherit (ext-set "Estelle") "exhibits_work") (not (inherit (ext-set "Estelle") "creates_masterpieces"))))
+(believe (imply (inherit (ext-set "Estelle") "creates_masterpieces") (inherit (ext-set "Estelle") "artist")))
+(believe (imply (inherit (ext-set "Estelle") "exhibits_work") (inherit (ext-set "Estelle") "artist")))
+(believe (imply (inherit (ext-set "Estelle") "sketches_regularly") (inherit (ext-set "Estelle") "artist")))
+(believe (inherit (ext-set "Zyaire") "exhibits_work"))
+(believe (inherit (ext-set "Estelle") "exhibits_work"))
+(believe (not (inherit (ext-set "Estelle") "creates_masterpieces")))
+(believe (imply (inherit (ext-set "Daisy") "creates_masterpieces") (not (inherit (ext-set "Daisy") "exhibits_work"))))
+(believe (imply (inherit (ext-set "Daisy") "exhibits_work") (not (inherit (ext-set "Daisy") "creates_masterpieces"))))
+(believe (imply (inherit (ext-set "Daisy") "creates_masterpieces") (inherit (ext-set "Daisy") "artist")))
+(believe (imply (inherit (ext-set "Daisy") "exhibits_work") (inherit (ext-set "Daisy") "artist")))
+(believe (imply (inherit (ext-set "Estelle") "artist") (not (inherit (ext-set "Estelle") "non_artist"))))
+(believe (imply (inherit (ext-set "Estelle") "non_artist") (not (inherit (ext-set "Estelle") "artist"))))
+
+user:
+Translate the following question into Driftscript:
+Estelle is not a non-artist.
+
+assistant:
+(ask (not (inherit (ext-set "Estelle") "non_artist")))
+
+user:
+Translate the following text into Driftscript:
+If Tiffany requires surgery, then she faces challenges and has a disability. Tiffany is not physically active. Tiffany is either physically active or has a disability, but not both. For every human, either they have a disability or they are able-bodied, but not both.
+
+assistant:
+(believe (imply (inherit (ext-set "Tiffany") "requires_surgery") (inherit (ext-set "Tiffany") "faces_challenges")))
+(believe (imply (inherit (ext-set "Tiffany") "requires_surgery") (inherit (ext-set "Tiffany") "has_a_disability")))
+(believe (not (inherit (ext-set "Tiffany") "is_physically_active")))
+(believe (imply (inherit (ext-set "Tiffany") "is_physically_active") (not (inherit (ext-set "Tiffany") "has_a_disability"))))
+(believe (imply (inherit (ext-set "Tiffany") "has_a_disability") (not (inherit (ext-set "Tiffany") "is_physically_active"))))
+(believe (imply (inherit $1 "has_a_disability") (not (inherit $1 "is_able_bodied"))))
+(believe (imply (inherit $1 "is_able_bodied") (not (inherit $1 "has_a_disability"))))
+
+user:
+Translate the following question into Driftscript:
+Tiffany is able-bodied.
+
+assistant:
+(ask (inherit (ext-set "Tiffany") "is_able_bodied"))
+
+user:
+Translate the following text into Driftscript:
+For every human, either they are multilingual or monolingual, but not both. Anakin is multilingual.
+
+assistant:
+(believe (imply (inherit $1 "multilingual") (not (inherit $1 "monolingual"))))
+(believe (imply (inherit $1 "monolingual") (not (inherit $1 "multilingual"))))
+(believe (inherit (ext-set "Anakin") "multilingual"))
+
+user:
+Translate the following question into Driftscript:
+Anakin is not monolingual.
+
+assistant:
+(ask (not (inherit (ext-set "Anakin") "monolingual")))
+
+user:
+Translate the following text into Driftscript:
+For Santino, either he grows exotic fruits or he learns traditional skills, but not both. Santino does not learn traditional skills.
+
+assistant:
+(believe (imply (inherit (ext-set "Santino") "learns_traditional_skills") (not (inherit (ext-set "Santino") "grow_exotic_fruits"))))
+(believe (imply (inherit (ext-set "Santino") "grow_exotic_fruits") (not (inherit (ext-set "Santino") "learns_traditional_skills"))))
+(believe (not (inherit (ext-set "Santino") "learns_traditional_skills")))
+
+user:
+Translate the following question into Driftscript:
+If Santino grows exotic fruits, then he can either start a successful business or promote sustainable practices, but not both.
+
+assistant:
+(ask (imply (inherit (ext-set "Santino") "start_successful_business") (not (inherit (ext-set "Santino") "promote_sustainable_practices"))))
+
+user:
+Translate the following text into Driftscript:
+Natalie either has a weakness or is resilient, but not both. Natalie is resilient or fearless (or both). Natalie has a weakness.
+
+assistant:
+(believe (imply (inherit (ext-set "Natalie") "has_weakness") (not (inherit (ext-set "Natalie") "resilient"))))
+(believe (imply (inherit (ext-set "Natalie") "resilient") (not (inherit (ext-set "Natalie") "has_weakness"))))
+(believe (imply (not (inherit (ext-set "Natalie") "resilient")) (inherit (ext-set "Natalie") "fearless")))
+(believe (imply (not (inherit (ext-set "Natalie") "fearless")) (inherit (ext-set "Natalie") "resilient")))
+(believe (inherit (ext-set "Natalie") "has_weakness"))
+
+user:
+Translate the following question into Driftscript:
+Natalie is fearless.
+
+assistant:
+(ask (inherit (ext-set "Natalie") "fearless"))
+
+user:
+Translate the following text into Driftscript:
+Owen does not value history. Everly values history or appreciates cultural heritage. Hassan values history or appreciates cultural heritage. If Hassan appreciates cultural heritage or is skilled in traditional techniques, then he creates timeless masterpieces. Hassan does not value history.
+
+assistant:
+(believe (not (inherit (ext-set "Owen") "values_history")))
+(believe (imply (not (inherit (ext-set "Everly") "values_history")) (inherit (ext-set "Everly") "appreciate_cultural_heritage")))
+(believe (imply (not (inherit (ext-set "Everly") "appreciate_cultural_heritage")) (inherit (ext-set "Everly") "values_history")))
+(believe (imply (not (inherit (ext-set "Hassan") "values_history")) (inherit (ext-set "Hassan") "appreciate_cultural_heritage")))
+(believe (imply (not (inherit (ext-set "Hassan") "appreciate_cultural_heritage")) (inherit (ext-set "Hassan") "values_history")))
+(believe (imply (inherit (ext-set "Hassan") "appreciate_cultural_heritage") (inherit (ext-set "Hassan") "create_timeless_masterpieces")))
+(believe (imply (inherit (ext-set "Hassan") "skilled_in_traditional_techniques") (inherit (ext-set "Hassan") "create_timeless_masterpieces")))
+(believe (not (inherit (ext-set "Hassan") "values_history")))
+
+user:
+Translate the following question into Driftscript:
+Hassan creates timeless masterpieces.
+
+assistant:
+(ask (inherit (ext-set "Hassan") "create_timeless_masterpieces"))
+
+user:
+Translate the following text into Driftscript:
+Wyatt does not study environmental science. For all humans, if they are dedicated to solving the water crisis or specialize in desalination technologies (or both), then they help provide clean drinking water. Baylee specializes in desalination technologies. Wyatt specializes in desalination technologies.
+
+assistant:
+(believe (not (inherit (ext-set "Wyatt") "study_environmental_science")))
+(believe (imply (inherit $1 "dedicated_to_water_crisis") (inherit $1 "provide_clean_drinking_water")))
+(believe (imply (inherit $1 "specialize_in_desalination_technologies") (inherit $1 "provide_clean_drinking_water")))
+(believe (inherit (ext-set "Baylee") "specialize_in_desalination_technologies"))
+(believe (inherit (ext-set "Wyatt") "specialize_in_desalination_technologies"))
+
+user:
+Translate the following question into Driftscript:
+Baylee helps to provide clean drinking water.
+
+assistant:
+(ask (inherit (ext-set "Baylee") "provide_clean_drinking_water"))
+
+user:
+Translate the following text into Driftscript:
+Either Jasiah appreciates art or is indifferent to art, but not both. Anyone who values creativity and respects skill will appreciate art. Jasiah respects skill. Jasiah values creativity. Ryleigh respects skill.
+
+assistant:
+(believe (imply (inherit (ext-set "Jasiah") "appreciates_art") (not (inherit (ext-set "Jasiah") "indifferent_to_art"))))
+(believe (imply (inherit (ext-set "Jasiah") "indifferent_to_art") (not (inherit (ext-set "Jasiah") "appreciates_art"))))
+(believe (imply (and (inherit $1 "values_creativity") (inherit $1 "respects_skill")) (inherit $1 "appreciates_art")))
+(believe (inherit (ext-set "Jasiah") "respects_skill"))
+(believe (inherit (ext-set "Jasiah") "values_creativity"))
+(believe (inherit (ext-set "Ryleigh") "respects_skill"))
+
+user:
+Translate the following question into Driftscript:
+Jasiah is not indifferent to art.
+
+assistant:
+(ask (not (inherit (ext-set "Jasiah") "indifferent_to_art")))
+
+user:
+Translate the following text into Driftscript:
+Clay expresses himself. Axl does not nourish his creativity. Clay builds confidence. If Clay expresses himself, then he can either build confidence or inspire others, but not both.
+
+assistant:
+(believe (inherit (ext-set "Clay") "expresses_themself"))
+(believe (not (inherit (ext-set "Axl") "nourishes_creativity")))
+(believe (inherit (ext-set "Clay") "builds_confidence"))
+(believe (imply (inherit (ext-set "Clay") "builds_confidence") (not (inherit (ext-set "Clay") "inspires_others"))))
+(believe (imply (inherit (ext-set "Clay") "inspires_others") (not (inherit (ext-set "Clay") "builds_confidence"))))
+(believe (imply (inherit (ext-set "Clay") "expresses_themself") (inherit (ext-set "Clay") "builds_confidence")))
+(believe (imply (inherit (ext-set "Clay") "expresses_themself") (inherit (ext-set "Clay") "inspires_others")))
+
+user:
+Translate the following question into Driftscript:
+Clay does not produce acclaimed art.
+
+assistant:
+(ask (not (inherit (ext-set "Clay") "produces_acclaimed_art")))
+
+user:
+Translate the following text into Driftscript:
+If Zaylee is confident, then she is either self-accepting or body-positive, but not both. Aleah is confident. If Mack is confident, then she is either self-accepting or body-positive, but not both. Zaylee is either critical of stereotypes or body-positive, but not both. Zaylee is critical of stereotypes. Zaylee is confident.
+
+assistant:
+(believe (imply (inherit (ext-set "Zaylee") "self_accepting") (not (inherit (ext-set "Zaylee") "body_positive"))))
+(believe (imply (inherit (ext-set "Zaylee") "body_positive") (not (inherit (ext-set "Zaylee") "self_accepting"))))
+(believe (imply (inherit (ext-set "Zaylee") "confident") (inherit (ext-set "Zaylee") "self_accepting")))
+(believe (imply (inherit (ext-set "Zaylee") "confident") (inherit (ext-set "Zaylee") "body_positive")))
+(believe (inherit (ext-set "Aleah") "confident"))
+(believe (imply (inherit (ext-set "Mack") "self_accepting") (not (inherit (ext-set "Mack") "body_positive"))))
+(believe (imply (inherit (ext-set "Mack") "body_positive") (not (inherit (ext-set "Mack") "self_accepting"))))
+(believe (imply (inherit (ext-set "Mack") "confident") (inherit (ext-set "Mack") "self_accepting")))
+(believe (imply (inherit (ext-set "Mack") "confident") (inherit (ext-set "Mack") "body_positive")))
+(believe (imply (inherit (ext-set "Zaylee") "critical_of_stereotypes") (not (inherit (ext-set "Zaylee") "body_positive"))))
+(believe (imply (inherit (ext-set "Zaylee") "body_positive") (not (inherit (ext-set "Zaylee") "critical_of_stereotypes"))))
+(believe (inherit (ext-set "Zaylee") "critical_of_stereotypes"))
+(believe (inherit (ext-set "Zaylee") "confident"))
+
+user:
+Translate the following question into Driftscript:
+Zaylee is self-accepting.
+
+assistant:
+(ask (inherit (ext-set "Zaylee") "self_accepting"))
+
+user:
+Translate the following text into Driftscript:
+Azriel does not know the troposphere. Every bird either knows the troposphere or reveres Joziah (or both). Every bird either knows the troposphere or reveres Azriel (or both).
+
+assistant:
+(believe (not (inherit (ext-set "Azriel") "know_the_troposphere")))
+(believe (imply (not (inherit (ext-set "Joziah") "know_the_troposphere")) (inherit (ext-set "Joziah") "revere_Joziah")))
+(believe (imply (not (inherit (ext-set "Joziah") "revere_Joziah")) (inherit (ext-set "Joziah") "know_the_troposphere")))
+(believe (imply (not (inherit (ext-set "Azriel") "know_the_troposphere")) (inherit (ext-set "Azriel") "revere_Azriel")))
+(believe (imply (not (inherit (ext-set "Azriel") "revere_Azriel")) (inherit (ext-set "Azriel") "know_the_troposphere")))
+
+user:
+Translate the following question into Driftscript:
+Every bird reveres Azriel.
+
+assistant:
+(ask (inherit (ext-set "Azriel") "revere_Azriel"))
+
+user:
+Translate the following text into Driftscript:
+Mateo lies often. Cakes lies often. If Cakes is dishonest, then he is either manipulative or isolated (or both). Cakes is not manipulative. Any snake that often breaks promises or lies often is dishonest.
+
+assistant:
+(believe (inherit (ext-set "Mateo") "lies_often"))
+(believe (inherit (ext-set "Cakes") "lies_often"))
+(believe (imply (inherit (ext-set "Cakes") "dishonest") (inherit (ext-set "Cakes") "manipulative")))
+(believe (imply (inherit (ext-set "Cakes") "dishonest") (inherit (ext-set "Cakes") "isolated")))
+(believe (not (inherit (ext-set "Cakes") "manipulative")))
+(believe (imply (inherit $1 "breaks_promises") (inherit $1 "dishonest")))
+(believe (imply (inherit $1 "lies_often") (inherit $1 "dishonest")))
+
+user:
+Translate the following question into Driftscript:
+Cakes is isolated.
+
+assistant:
+(ask (inherit (ext-set "Cakes") "isolated"))
+
+user:
+Translate the following text into Driftscript:
+Nolan is visionary. Nolan creates iconic landmarks. Levi is visionary. If Nolan is visionary, then he can either create iconic landmarks or leave lasting legacies, but not both.
+
+assistant:
+(believe (inherit (ext-set "Nolan") "visionary"))
+(believe (inherit (ext-set "Nolan") "create_iconic_landmarks"))
+(believe (inherit (ext-set "Levi") "visionary"))
+(believe (imply (inherit (ext-set "Nolan") "create_iconic_landmarks") (not (inherit (ext-set "Nolan") "leave_lasting_legacies"))))
+(believe (imply (inherit (ext-set "Nolan") "leave_lasting_legacies") (not (inherit (ext-set "Nolan") "create_iconic_landmarks"))))
+(believe (imply (inherit (ext-set "Nolan") "visionary") (inherit (ext-set "Nolan") "create_iconic_landmarks")))
+(believe (imply (inherit (ext-set "Nolan") "visionary") (inherit (ext-set "Nolan") "leave_lasting_legacies")))
+
+user:
+Translate the following question into Driftscript:
+Nolan does not leave lasting legacies.
+
+assistant:
+(ask (not (inherit (ext-set "Nolan") "leave_lasting_legacies")))
+
+user:
+Translate the following text into Driftscript:
+If Ryland is passionate about wine, then he can either produce high-quality wine or preserve family tradition, but not both. Ocean does not produce high-quality wine. Ryland is passionate about wine. Ryland does not produce high-quality wine.
+
+assistant:
+(believe (imply (inherit (ext-set "Ryland") "produce_high_quality_wine") (not (inherit (ext-set "Ryland") "preserve_family_tradition"))))
+(believe (imply (inherit (ext-set "Ryland") "preserve_family_tradition") (not (inherit (ext-set "Ryland") "produce_high_quality_wine"))))
+(believe (imply (inherit (ext-set "Ryland") "passionate_about_wine") (inherit (ext-set "Ryland") "produce_high_quality_wine")))
+(believe (imply (inherit (ext-set "Ryland") "passionate_about_wine") (inherit (ext-set "Ryland") "preserve_family_tradition")))
+(believe (not (inherit (ext-set "Ocean") "produce_high_quality_wine")))
+(believe (inherit (ext-set "Ryland") "passionate_about_wine"))
+(believe (not (inherit (ext-set "Ryland") "produce_high_quality_wine")))
+
+user:
+Translate the following question into Driftscript:
+Ryland preserves the family tradition.
+
+assistant:
+(ask (inherit (ext-set "Ryland") "preserve_family_tradition"))
+
+user:
+Translate the following text into Driftscript:
+Chanel is a skilled skier.
+
+assistant:
+(believe (inherit (ext-set "Chanel") "skilled_skier"))
+
+user:
+Translate the following question into Driftscript:
+Madisyn does not compete internationally.
+
+assistant:
+(ask (not (inherit (ext-set "Madisyn") "compete_internationally")))
+
+user:
+Translate the following text into Driftscript:
+Mae appreciates local customs. Mae either speaks more than one language or values cultural diversity (or both). Mae lives abroad. If Mae lives abroad, then she either speaks more than one language or appreciates local customs (but not both).
+
+assistant:
+(believe (inherit (ext-set "Mae") "appreciate_local_customs"))
+(believe (imply (not (inherit (ext-set "Mae") "speak_more_than_one_language")) (inherit (ext-set "Mae") "value_cultural_diversity")))
+(believe (imply (not (inherit (ext-set "Mae") "value_cultural_diversity")) (inherit (ext-set "Mae") "speak_more_than_one_language")))
+(believe (inherit (ext-set "Mae") "lives_abroad"))
+(believe (imply (inherit (ext-set "Mae") "speak_more_than_one_language") (not (inherit (ext-set "Mae") "appreciate_local_customs"))))
+(believe (imply (inherit (ext-set "Mae") "appreciate_local_customs") (not (inherit (ext-set "Mae") "speak_more_than_one_language"))))
+(believe (imply (inherit (ext-set "Mae") "lives_abroad") (inherit (ext-set "Mae") "speak_more_than_one_language")))
+(believe (imply (inherit (ext-set "Mae") "lives_abroad") (inherit (ext-set "Mae") "appreciate_local_customs")))
+
+user:
+Translate the following question into Driftscript:
+Mae values cultural diversity.
+
+assistant:
+(ask (inherit (ext-set "Mae") "value_cultural_diversity"))
+
+user:
+Translate the following text into Driftscript:
+If Zayden studies electricity, then he can either cure diseases or advance scientific knowledge, but not both. Zayden cures diseases. Zayden studies electricity. If Kiaan studies electricity, then he can either cure diseases or advance scientific knowledge, but not both. Kiaan cures diseases.
+
+assistant:
+(believe (imply (inherit (ext-set "Zayden") "cure_diseases") (not (inherit (ext-set "Zayden") "advance_scientific_knowledge"))))
+(believe (imply (inherit (ext-set "Zayden") "advance_scientific_knowledge") (not (inherit (ext-set "Zayden") "cure_diseases"))))
+(believe (imply (inherit (ext-set "Zayden") "study_electricity") (inherit (ext-set "Zayden") "cure_diseases")))
+(believe (imply (inherit (ext-set "Zayden") "study_electricity") (inherit (ext-set "Zayden") "advance_scientific_knowledge")))
+(believe (inherit (ext-set "Zayden") "cure_diseases"))
+(believe (inherit (ext-set "Zayden") "study_electricity"))
+(believe (imply (inherit (ext-set "Kiaan") "cure_diseases") (not (inherit (ext-set "Kiaan") "advance_scientific_knowledge"))))
+(believe (imply (inherit (ext-set "Kiaan") "advance_scientific_knowledge") (not (inherit (ext-set "Kiaan") "cure_diseases"))))
+(believe (imply (inherit (ext-set "Kiaan") "study_electricity") (inherit (ext-set "Kiaan") "cure_diseases")))
+(believe (imply (inherit (ext-set "Kiaan") "study_electricity") (inherit (ext-set "Kiaan") "advance_scientific_knowledge")))
+(believe (inherit (ext-set "Kiaan") "cure_diseases"))
+
+user:
+Translate the following question into Driftscript:
+Zayden does not advance scientific knowledge.
+
+assistant:
+(ask (not (inherit (ext-set "Zayden") "advance_scientific_knowledge")))
+
+user:
+Translate the following text into Driftscript:
+Lilith is either an experienced warrior or an inexperienced warrior, but not both. Lilith is either a skilled fighter or an experienced warrior. Lilith is not a skilled fighter. If Lilith either wins battles or leads soldiers (but not both), then she is an experienced warrior.
+
+assistant:
+(believe (imply (inherit (ext-set "Lilith") "experienced_warrior") (not (inherit (ext-set "Lilith") "inexperienced_warrior"))))
+(believe (imply (inherit (ext-set "Lilith") "inexperienced_warrior") (not (inherit (ext-set "Lilith") "experienced_warrior"))))
+(believe (imply (not (inherit (ext-set "Lilith") "skilled_fighter")) (inherit (ext-set "Lilith") "experienced_warrior")))
+(believe (imply (not (inherit (ext-set "Lilith") "experienced_warrior")) (inherit (ext-set "Lilith") "skilled_fighter")))
+(believe (not (inherit (ext-set "Lilith") "skilled_fighter")))
+(believe (imply (inherit (ext-set "Lilith") "wins_battles") (not (inherit (ext-set "Lilith") "leads_soldiers"))))
+(believe (imply (inherit (ext-set "Lilith") "leads_soldiers") (not (inherit (ext-set "Lilith") "wins_battles"))))
+(believe (imply (inherit (ext-set "Lilith") "wins_battles") (inherit (ext-set "Lilith") "experienced_warrior")))
+(believe (imply (inherit (ext-set "Lilith") "leads_soldiers") (inherit (ext-set "Lilith") "experienced_warrior")))
+
+user:
+Translate the following question into Driftscript:
+Lilith is not an inexperienced warrior.
+
+assistant:
+(ask (not (inherit (ext-set "Lilith") "inexperienced_warrior")))
+
+user:
+Translate the following text into Driftscript:
+Adriana is rare. If Adriana is rare, then it has either medicinal properties or ecological importance, but not both. Promise is rare. Promise has ecological importance. If Promise is rare, then it has either medicinal properties or ecological importance, but not both.
+
+assistant:
+(believe (inherit (ext-set "Adriana") "rare"))
+(believe (imply (inherit (ext-set "Adriana") "medicinal_properties") (not (inherit (ext-set "Adriana") "ecological_importance"))))
+(believe (imply (inherit (ext-set "Adriana") "ecological_importance") (not (inherit (ext-set "Adriana") "medicinal_properties"))))
+(believe (imply (inherit (ext-set "Adriana") "rare") (inherit (ext-set "Adriana") "medicinal_properties")))
+(believe (imply (inherit (ext-set "Adriana") "rare") (inherit (ext-set "Adriana") "ecological_importance")))
+(believe (inherit (ext-set "Promise") "rare"))
+(believe (inherit (ext-set "Promise") "ecological_importance"))
+(believe (imply (inherit (ext-set "Promise") "medicinal_properties") (not (inherit (ext-set "Promise") "ecological_importance"))))
+(believe (imply (inherit (ext-set "Promise") "ecological_importance") (not (inherit (ext-set "Promise") "medicinal_properties"))))
+(believe (imply (inherit (ext-set "Promise") "rare") (inherit (ext-set "Promise") "medicinal_properties")))
+(believe (imply (inherit (ext-set "Promise") "rare") (inherit (ext-set "Promise") "ecological_importance")))
+
+user:
+Translate the following question into Driftscript:
+Promise has medicinal properties.
+
+assistant:
+(ask (inherit (ext-set "Promise") "medicinal_properties"))
+
+user:
+Translate the following text into Driftscript:
+For Molly, either she hosts community events or she spreads holiday cheer, but it's not necessary to do both. Molly hosts community events.
+
+assistant:
+(believe (imply (inherit (ext-set "Molly") "host_community_events") (not (inherit (ext-set "Molly") "spread_holiday_cheer"))))
+(believe (imply (inherit (ext-set "Molly") "spread_holiday_cheer") (not (inherit (ext-set "Molly") "host_community_events"))))
+(believe (inherit (ext-set "Molly") "host_community_events"))
+
+user:
+Translate the following question into Driftscript:
+If Molly is kind to children, then she either volunteers at a charity or spreads holiday cheer (or both).
+
+assistant:
+(ask (imply (inherit (ext-set "Molly") "kind_to_children") (inherit (ext-set "Molly") "volunteer_at_charity")))
+
+user:
+Translate the following text into Driftscript:
+Mario either enjoys city life or is outdoorsy. Dior either enjoys city life or is outdoorsy. Mario either loves cities or is outdoorsy. Mario is either an outdoorsy person or an indoor person, but not both. Mario does not enjoy city life.
+
+assistant:
+(believe (imply (not (inherit (ext-set "Mario") "enjoys_city_life")) (inherit (ext-set "Mario") "outdoorsy")))
+(believe (imply (not (inherit (ext-set "Mario") "outdoorsy")) (inherit (ext-set "Mario") "enjoys_city_life")))
+(believe (imply (not (inherit (ext-set "Dior") "enjoys_city_life")) (inherit (ext-set "Dior") "outdoorsy")))
+(believe (imply (not (inherit (ext-set "Dior") "outdoorsy")) (inherit (ext-set "Dior") "enjoys_city_life")))
+(believe (imply (not (inherit (ext-set "Mario") "loves_cities")) (inherit (ext-set "Mario") "outdoorsy")))
+(believe (imply (not (inherit (ext-set "Mario") "outdoorsy")) (inherit (ext-set "Mario") "loves_cities")))
+(believe (imply (inherit (ext-set "Mario") "outdoorsy") (not (inherit (ext-set "Mario") "indoor_person"))))
+(believe (imply (inherit (ext-set "Mario") "indoor_person") (not (inherit (ext-set "Mario") "outdoorsy"))))
+(believe (not (inherit (ext-set "Mario") "enjoys_city_life")))
+
+user:
+Translate the following question into Driftscript:
+Mario is an indoor person.
+
+assistant:
+(ask (inherit (ext-set "Mario") "indoor_person"))
+
+user:
+Translate the following text into Driftscript:
+Calvin wears glasses. Cassian wears glasses. If Kiya is an ophthalmologist, then he either wears glasses or has good vision, but not both. Either Cassian has good vision or he has poor vision, but not both. Cassian is an ophthalmologist. Either Ameer has good vision or he has poor vision, but not both. If Cassian takes care of his eyes and eats healthy food, then he has good vision. If Cassian is an ophthalmologist, then he either wears glasses or has good vision, but not both.
+
+assistant:
+(believe (inherit (ext-set "Calvin") "wears_glasses"))
+(believe (inherit (ext-set "Cassian") "wears_glasses"))
+(believe (imply (inherit (ext-set "Kiya") "wears_glasses") (not (inherit (ext-set "Kiya") "has_good_vision"))))
+(believe (imply (inherit (ext-set "Kiya") "has_good_vision") (not (inherit (ext-set "Kiya") "wears_glasses"))))
+(believe (imply (inherit (ext-set "Kiya") "is_ophthalmologist") (inherit (ext-set "Kiya") "wears_glasses")))
+(believe (imply (inherit (ext-set "Kiya") "is_ophthalmologist") (inherit (ext-set "Kiya") "has_good_vision")))
+(believe (imply (inherit (ext-set "Cassian") "has_good_vision") (not (inherit (ext-set "Cassian") "has_poor_vision"))))
+(believe (imply (inherit (ext-set "Cassian") "has_poor_vision") (not (inherit (ext-set "Cassian") "has_good_vision"))))
+(believe (inherit (ext-set "Cassian") "is_ophthalmologist"))
+(believe (imply (inherit (ext-set "Ameer") "has_good_vision") (not (inherit (ext-set "Ameer") "has_poor_vision"))))
+(believe (imply (inherit (ext-set "Ameer") "has_poor_vision") (not (inherit (ext-set "Ameer") "has_good_vision"))))
+(believe (imply (and (inherit (ext-set "Cassian") "takes_care_of_eyes") (inherit (ext-set "Cassian") "eats_healthy_food")) (inherit (ext-set "Cassian") "has_good_vision")))
+(believe (imply (inherit (ext-set "Cassian") "wears_glasses") (not (inherit (ext-set "Cassian") "has_good_vision"))))
+(believe (imply (inherit (ext-set "Cassian") "has_good_vision") (not (inherit (ext-set "Cassian") "wears_glasses"))))
+(believe (imply (inherit (ext-set "Cassian") "is_ophthalmologist") (inherit (ext-set "Cassian") "wears_glasses")))
+(believe (imply (inherit (ext-set "Cassian") "is_ophthalmologist") (inherit (ext-set "Cassian") "has_good_vision")))
+
+user:
+Translate the following question into Driftscript:
+Cassian has poor vision.
+
+assistant:
+(ask (inherit (ext-set "Cassian") "has_poor_vision"))
+
+user:
+Translate the following text into Driftscript:
+Adam has compassion or provides good care (or both). Adam is philanthropic. If Adam is medically trained, then he either has good bedside manner or has compassion (but not both). If Adam is philanthropic, then he is either compassionate or empathetic (but not both). Adam is empathetic.
+
+assistant:
+(believe (imply (not (inherit (ext-set "Adam") "has_compassion")) (inherit (ext-set "Adam") "provides_good_care")))
+(believe (imply (not (inherit (ext-set "Adam") "provides_good_care")) (inherit (ext-set "Adam") "has_compassion")))
+(believe (inherit (ext-set "Adam") "is_philanthropic"))
+(believe (imply (inherit (ext-set "Adam") "has_good_bedside_manner") (not (inherit (ext-set "Adam") "has_compassion"))))
+(believe (imply (inherit (ext-set "Adam") "has_compassion") (not (inherit (ext-set "Adam") "has_good_bedside_manner"))))
+(believe (imply (inherit (ext-set "Adam") "is_medically_trained") (inherit (ext-set "Adam") "has_good_bedside_manner")))
+(believe (imply (inherit (ext-set "Adam") "is_medically_trained") (inherit (ext-set "Adam") "has_compassion")))
+(believe (imply (inherit (ext-set "Adam") "has_compassion") (not (inherit (ext-set "Adam") "is_empathetic"))))
+(believe (imply (inherit (ext-set "Adam") "is_empathetic") (not (inherit (ext-set "Adam") "has_compassion"))))
+(believe (imply (inherit (ext-set "Adam") "is_philanthropic") (inherit (ext-set "Adam") "has_compassion")))
+(believe (imply (inherit (ext-set "Adam") "is_philanthropic") (inherit (ext-set "Adam") "is_empathetic")))
+(believe (inherit (ext-set "Adam") "is_empathetic"))
+
+user:
+Translate the following question into Driftscript:
+Adam provides good care.
+
+assistant:
+(ask (inherit (ext-set "Adam") "provides_good_care"))
+
+user:
+Translate the following text into Driftscript:
+Toots is either independent or inspiring (or both). Toots has a curious nature. If Toots is mysterious, then she is both independent and encourages creativity. Toots is either curious or independent, but not necessarily both.
+
+assistant:
+(believe (imply (not (inherit (ext-set "Toots") "independent")) (inherit (ext-set "Toots") "inspiring")))
+(believe (imply (not (inherit (ext-set "Toots") "inspiring")) (inherit (ext-set "Toots") "independent")))
+(believe (inherit (ext-set "Toots") "has_curious_nature"))
+(believe (imply (inherit (ext-set "Toots") "mysterious") (inherit (ext-set "Toots") "independent")))
+(believe (imply (inherit (ext-set "Toots") "mysterious") (inherit (ext-set "Toots") "encourage_creativity")))
+(believe (imply (inherit (ext-set "Toots") "has_curious_nature") (not (inherit (ext-set "Toots") "independent"))))
+(believe (imply (inherit (ext-set "Toots") "independent") (not (inherit (ext-set "Toots") "has_curious_nature"))))
+
+user:
+Translate the following question into Driftscript:
+Toots is inspiring.
+
+assistant:
+(ask (inherit (ext-set "Toots") "inspiring"))
+
+user:
+Translate the following text into Driftscript:
+Legacy does not adopt healthier habits.
+
+assistant:
+(believe (not (inherit (ext-set "Legacy") "adopt_healthier_habits")))
+
+user:
+Translate the following question into Driftscript:
+Ford's cholesterol levels do not lower.
+
+assistant:
+(ask (not (inherit (ext-set "Ford") "lower_cholesterol_levels")))
+
+user:
+Translate the following text into Driftscript:
+Luca feels confident. Jaiden feels confident. If Dr. Jaiden Bianchi's patients have healthy skin, then they either look younger or feel confident, but not both. If Dr. Luca Bianchi's patients have healthy skin, then they either look younger or feel confident, but not both. Dr. Luca Bianchi's patients have healthy skin.
+
+assistant:
+(believe (inherit (ext-set "Luca") "feels_confident"))
+(believe (inherit (ext-set "Jaiden") "feels_confident"))
+(believe (imply (inherit (ext-set "Jaiden") "looks_younger") (not (inherit (ext-set "Jaiden") "feels_confident"))))
+(believe (imply (inherit (ext-set "Jaiden") "feels_confident") (not (inherit (ext-set "Jaiden") "looks_younger"))))
+(believe (imply (inherit (ext-set "Jaiden") "has_healthy_skin") (inherit (ext-set "Jaiden") "looks_younger")))
+(believe (imply (inherit (ext-set "Jaiden") "has_healthy_skin") (inherit (ext-set "Jaiden") "feels_confident")))
+(believe (imply (inherit (ext-set "Luca") "looks_younger") (not (inherit (ext-set "Luca") "feels_confident"))))
+(believe (imply (inherit (ext-set "Luca") "feels_confident") (not (inherit (ext-set "Luca") "looks_younger"))))
+(believe (imply (inherit (ext-set "Luca") "has_healthy_skin") (inherit (ext-set "Luca") "looks_younger")))
+(believe (imply (inherit (ext-set "Luca") "has_healthy_skin") (inherit (ext-set "Luca") "feels_confident")))
+(believe (inherit (ext-set "Luca") "has_healthy_skin"))
+
+user:
+Translate the following question into Driftscript:
+Luca's patients do not look younger.
+
+assistant:
+(ask (not (inherit (ext-set "Luca") "looks_younger")))
+
+user:
+Translate the following text into Driftscript:
+Bambi enjoys apple cider. Zechariah explores the outskirts of the forest. If Zechariah explores the outskirts of the forest, then she either makes friends with humans or develops taste preferences (or both). Bambi explores the outskirts of the forest. If Bambi explores the outskirts of the forest, then she either makes friends with humans or develops taste preferences (or both). If Bambi enjoys apple cider, then she either visits festivals or makes friends with humans, but not both. Bambi does not develop taste preferences. If Zechariah enjoys apple cider, then she either visits festivals or makes friends with humans, but not both. Bambi either roams the forest or makes friends with humans.
+
+assistant:
+(believe (inherit (ext-set "Bambi") "enjoy_apple_cider"))
+(believe (inherit (ext-set "Zechariah") "explore_outskirts"))
+(believe (imply (inherit (ext-set "Zechariah") "explore_outskirts") (inherit (ext-set "Zechariah") "make_friends_with_humans")))
+(believe (imply (inherit (ext-set "Zechariah") "explore_outskirts") (inherit (ext-set "Zechariah") "develop_taste_preferences")))
+(believe (inherit (ext-set "Bambi") "explore_outskirts"))
+(believe (imply (inherit (ext-set "Bambi") "explore_outskirts") (inherit (ext-set "Bambi") "make_friends_with_humans")))
+(believe (imply (inherit (ext-set "Bambi") "explore_outskirts") (inherit (ext-set "Bambi") "develop_taste_preferences")))
+(believe (imply (inherit (ext-set "Bambi") "visit_festivals") (not (inherit (ext-set "Bambi") "make_friends_with_humans"))))
+(believe (imply (inherit (ext-set "Bambi") "make_friends_with_humans") (not (inherit (ext-set "Bambi") "visit_festivals"))))
+(believe (imply (inherit (ext-set "Bambi") "enjoy_apple_cider") (inherit (ext-set "Bambi") "visit_festivals")))
+(believe (imply (inherit (ext-set "Bambi") "enjoy_apple_cider") (inherit (ext-set "Bambi") "make_friends_with_humans")))
+(believe (not (inherit (ext-set "Bambi") "develop_taste_preferences")))
+(believe (imply (inherit (ext-set "Zechariah") "visit_festivals") (not (inherit (ext-set "Zechariah") "make_friends_with_humans"))))
+(believe (imply (inherit (ext-set "Zechariah") "make_friends_with_humans") (not (inherit (ext-set "Zechariah") "visit_festivals"))))
+(believe (imply (inherit (ext-set "Zechariah") "enjoy_apple_cider") (inherit (ext-set "Zechariah") "visit_festivals")))
+(believe (imply (inherit (ext-set "Zechariah") "enjoy_apple_cider") (inherit (ext-set "Zechariah") "make_friends_with_humans")))
+(believe (imply (not (inherit (ext-set "Bambi") "roam_forest")) (inherit (ext-set "Bambi") "make_friends_with_humans")))
+(believe (imply (not (inherit (ext-set "Bambi") "make_friends_with_humans")) (inherit (ext-set "Bambi") "roam_forest")))
+
+user:
+Translate the following question into Driftscript:
+Bambi does not visit festivals.
+
+assistant:
+(ask (not (inherit (ext-set "Bambi") "visit_festivals")))
+
+user:
+Translate the following text into Driftscript:
+Dr. Goldie does not pursue interdisciplinary research. If Dr. Amelie analyzes rock formations, then she either studies plagioclase or pursues interdisciplinary research (or both). Dr. Amelie does not pursue interdisciplinary research. Dr. Amelie makes a groundbreaking discovery. Amelie analyzes rock formations. If Dr. Goldie analyzes rock formations, then she either studies plagioclase or pursues interdisciplinary research (or both). If Dr. Amelie studies plagioclase, then she can either make a groundbreaking discovery or spark innovation, but not both. Melanie analyzes rock formations. Dr. Allan makes a groundbreaking discovery.
+
+assistant:
+(believe (not (inherit (ext-set "Goldie") "pursue_interdisciplinary_research")))
+(believe (imply (inherit (ext-set "Amelie") "analyze_rock_formations") (inherit (ext-set "Amelie") "study_plagioclase")))
+(believe (imply (inherit (ext-set "Amelie") "analyze_rock_formations") (inherit (ext-set "Amelie") "pursue_interdisciplinary_research")))
+(believe (not (inherit (ext-set "Amelie") "pursue_interdisciplinary_research")))
+(believe (inherit (ext-set "Amelie") "make_groundbreaking_discovery"))
+(believe (inherit (ext-set "Amelie") "analyze_rock_formations"))
+(believe (imply (inherit (ext-set "Goldie") "analyze_rock_formations") (inherit (ext-set "Goldie") "study_plagioclase")))
+(believe (imply (inherit (ext-set "Goldie") "analyze_rock_formations") (inherit (ext-set "Goldie") "pursue_interdisciplinary_research")))
+(believe (imply (inherit (ext-set "Amelie") "make_groundbreaking_discovery") (not (inherit (ext-set "Amelie") "spark_innovation"))))
+(believe (imply (inherit (ext-set "Amelie") "spark_innovation") (not (inherit (ext-set "Amelie") "make_groundbreaking_discovery"))))
+(believe (imply (inherit (ext-set "Amelie") "study_plagioclase") (inherit (ext-set "Amelie") "make_groundbreaking_discovery")))
+(believe (imply (inherit (ext-set "Amelie") "study_plagioclase") (inherit (ext-set "Amelie") "spark_innovation")))
+(believe (inherit (ext-set "Melanie") "analyze_rock_formations"))
+(believe (inherit (ext-set "Allan") "make_groundbreaking_discovery"))
+
+user:
+Translate the following question into Driftscript:
+Dr. Amelie sparks innovation.
+
+assistant:
+(ask (inherit (ext-set "Amelie") "spark_innovation"))
+
+user:
+Translate the following text into Driftscript:
+Hudson does not inspire young farmers. Hudson has agromania. If Hudson has agromania, then he can either develop innovative farming techniques or inspire young farmers, but not both.
+
+assistant:
+(believe (not (inherit (ext-set "Hudson") "inspire_young_farmers")))
+(believe (inherit (ext-set "Hudson") "has_agromania"))
+(believe (imply (inherit (ext-set "Hudson") "develop_innovative_techniques") (not (inherit (ext-set "Hudson") "inspire_young_farmers"))))
+(believe (imply (inherit (ext-set "Hudson") "inspire_young_farmers") (not (inherit (ext-set "Hudson") "develop_innovative_techniques"))))
+(believe (imply (inherit (ext-set "Hudson") "has_agromania") (inherit (ext-set "Hudson") "develop_innovative_techniques")))
+(believe (imply (inherit (ext-set "Hudson") "has_agromania") (inherit (ext-set "Hudson") "inspire_young_farmers")))
+
+user:
+Translate the following question into Driftscript:
+Hudson develops innovative farming techniques.
+
+assistant:
+(ask (inherit (ext-set "Hudson") "develop_innovative_techniques"))
+
+user:
+Translate the following text into Driftscript:
+For all humans, if they have a disability or have artistic talent, then they can create art. Aubrey has a disability.
+
+assistant:
+(believe (imply (inherit $1 "has_disability") (inherit $1 "can_create_art")))
+(believe (imply (inherit $1 "has_artistic_talent") (inherit $1 "can_create_art")))
+(believe (inherit (ext-set "Aubrey") "has_disability"))
+
+user:
+Translate the following question into Driftscript:
+Aubrey can create art.
+
+assistant:
+(ask (inherit (ext-set "Aubrey") "can_create_art"))
+
+user:
+Translate the following text into Driftscript:
+If Addilynn rejects modern technology, then she finds solace in traditions. Addilynn does not adapt to societal changes. If Houston rejects modern technology, then she finds solace in traditions. Addilynn either adapts to societal changes or rejects modern technology, but not both. Sweetthang does not adapt to societal changes.
+
+assistant:
+(believe (imply (inherit (ext-set "Addilynn") "reject_modern_technology") (inherit (ext-set "Addilynn") "find_solace_in_traditions")))
+(believe (not (inherit (ext-set "Addilynn") "adapt_to_societal_changes")))
+(believe (imply (inherit (ext-set "Houston") "reject_modern_technology") (inherit (ext-set "Houston") "find_solace_in_traditions")))
+(believe (imply (inherit (ext-set "Addilynn") "adapt_to_societal_changes") (not (inherit (ext-set "Addilynn") "reject_modern_technology"))))
+(believe (imply (inherit (ext-set "Addilynn") "reject_modern_technology") (not (inherit (ext-set "Addilynn") "adapt_to_societal_changes"))))
+(believe (not (inherit (ext-set "Sweetthang") "adapt_to_societal_changes")))
+
+user:
+Translate the following question into Driftscript:
+Addilynn finds solace in traditions.
+
+assistant:
+(ask (inherit (ext-set "Addilynn") "find_solace_in_traditions"))
+
+user:
+Translate the following text into Driftscript:
+If Raul is injured, then he either gives up or perseveres, but not both. If Raul faces adversity, then he either seeks medical attention or gets injured (or both). Pudding suffers an accident. Raul suffers an accident. Raul perseveres. If someone suffers an accident, then they are injured. If Sara is injured, then he either gives up or perseveres, but not both.
+
+assistant:
+(believe (imply (inherit (ext-set "Raul") "give_up") (not (inherit (ext-set "Raul") "persevere"))))
+(believe (imply (inherit (ext-set "Raul") "persevere") (not (inherit (ext-set "Raul") "give_up"))))
+(believe (imply (inherit (ext-set "Raul") "injured") (inherit (ext-set "Raul") "give_up")))
+(believe (imply (inherit (ext-set "Raul") "injured") (inherit (ext-set "Raul") "persevere")))
+(believe (imply (inherit (ext-set "Raul") "face_adversity") (inherit (ext-set "Raul") "seek_medical_attention")))
+(believe (imply (inherit (ext-set "Raul") "face_adversity") (inherit (ext-set "Raul") "injured")))
+(believe (inherit (ext-set "Pudding") "suffer_accident"))
+(believe (inherit (ext-set "Raul") "suffer_accident"))
+(believe (inherit (ext-set "Raul") "persevere"))
+(believe (imply (inherit $1 "suffer_accident") (inherit $1 "injured")))
+(believe (imply (inherit (ext-set "Sara") "give_up") (not (inherit (ext-set "Sara") "persevere"))))
+(believe (imply (inherit (ext-set "Sara") "persevere") (not (inherit (ext-set "Sara") "give_up"))))
+(believe (imply (inherit (ext-set "Sara") "injured") (inherit (ext-set "Sara") "give_up")))
+(believe (imply (inherit (ext-set "Sara") "injured") (inherit (ext-set "Sara") "persevere")))
+
+user:
+Translate the following question into Driftscript:
+Raul gives up.
+
+assistant:
+(ask (inherit (ext-set "Raul") "give_up"))
+
+user:
+Translate the following text into Driftscript:
+If Kenji is inquisitive, then he is either exploring new ideas or conducting research, but not both. Kenji either collects data or conducts research. If Langston is inquisitive, then he is either exploring new ideas or conducting research, but not both. If Andrew conducts research, then he makes new discoveries. Kenji is exploring new ideas. Kenji is inquisitive. Langston is exploring new ideas.
+
+assistant:
+(believe (imply (inherit (ext-set "Kenji") "explore_new_ideas") (not (inherit (ext-set "Kenji") "conduct_research"))))
+(believe (imply (inherit (ext-set "Kenji") "conduct_research") (not (inherit (ext-set "Kenji") "explore_new_ideas"))))
+(believe (imply (inherit (ext-set "Kenji") "is_inquisitive") (inherit (ext-set "Kenji") "explore_new_ideas")))
+(believe (imply (inherit (ext-set "Kenji") "is_inquisitive") (inherit (ext-set "Kenji") "conduct_research")))
+(believe (imply (not (inherit (ext-set "Kenji") "collects_data")) (inherit (ext-set "Kenji") "conduct_research")))
+(believe (imply (not (inherit (ext-set "Kenji") "conduct_research")) (inherit (ext-set "Kenji") "collects_data")))
+(believe (imply (inherit (ext-set "Langston") "explore_new_ideas") (not (inherit (ext-set "Langston") "conduct_research"))))
+(believe (imply (inherit (ext-set "Langston") "conduct_research") (not (inherit (ext-set "Langston") "explore_new_ideas"))))
+(believe (imply (inherit (ext-set "Langston") "is_inquisitive") (inherit (ext-set "Langston") "explore_new_ideas")))
+(believe (imply (inherit (ext-set "Langston") "is_inquisitive") (inherit (ext-set "Langston") "conduct_research")))
+(believe (imply (inherit (ext-set "Andrew") "conduct_research") (inherit (ext-set "Andrew") "make_new_discoveries")))
+(believe (inherit (ext-set "Kenji") "explore_new_ideas"))
+(believe (inherit (ext-set "Kenji") "is_inquisitive"))
+(believe (inherit (ext-set "Langston") "explore_new_ideas"))
+
+user:
+Translate the following question into Driftscript:
+Kenji makes new discoveries.
+
+assistant:
+(ask (inherit (ext-set "Kenji") "make_new_discoveries"))
+
+user:
+Translate the following text into Driftscript:
+Mohammad is not curious. If Sailor plays fiercely, then she has charisma and gets into trouble.
+
+assistant:
+(believe (not (inherit (ext-set "Mohammad") "curious")))
+(believe (imply (inherit (ext-set "Sailor") "play_fiercely") (inherit (ext-set "Sailor") "have_charisma")))
+(believe (imply (inherit (ext-set "Sailor") "play_fiercely") (inherit (ext-set "Sailor") "get_into_trouble")))
+
+user:
+Translate the following question into Driftscript:
+If Sailor gets into trouble and is cute, then she will be forgiven.
+
+assistant:
+(ask (imply (and (inherit (ext-set "Sailor") "get_into_trouble") (inherit (ext-set "Sailor") "be_cute")) (inherit (ext-set "Sailor") "be_forgiven")))
+
+user:
+Translate the following text into Driftscript:
+Lydia experiments with unconventional materials. If Lydia experiments with unconventional materials or explores unique themes, then she creates thought-provoking art. Lydia does not explore unique themes.
+
+assistant:
+(believe (inherit (ext-set "Lydia") "experiment_with_unconventional_materials"))
+(believe (imply (inherit (ext-set "Lydia") "experiment_with_unconventional_materials") (inherit (ext-set "Lydia") "create_thought_prooking_art")))
+(believe (imply (inherit (ext-set "Lydia") "explore_unique_themes") (inherit (ext-set "Lydia") "create_thought_prooking_art")))
+(believe (not (inherit (ext-set "Lydia") "explore_unique_themes")))
+
+user:
+Translate the following question into Driftscript:
+Lydia creates thought-provoking art.
+
+assistant:
+(ask (inherit (ext-set "Lydia") "create_thought_prooking_art"))
+
+user:
+Translate the following text into Driftscript:
+Eli has a passion for ecology. Iris has a passion for ecology. Anyone who has passion for ecology and develops innovative solutions supports environmental causes. Kaiser develops innovative solutions. Iris develops innovative solutions.
+
+assistant:
+(believe (inherit (ext-set "Eli") "has_passion_for_ecology"))
+(believe (inherit (ext-set "Iris") "has_passion_for_ecology"))
+(believe (imply (and (inherit $1 "has_passion_for_ecology") (inherit $1 "develops_innovative_solutions")) (inherit $1 "support_environmental_causes")))
+(believe (inherit (ext-set "Kaiser") "develops_innovative_solutions"))
+(believe (inherit (ext-set "Iris") "develops_innovative_solutions"))
+
+user:
+Translate the following question into Driftscript:
+Iris does not care for wildlife.
+
+assistant:
+(ask (not (inherit (ext-set "Iris") "care_for_wildlife")))
+
+user:
+Translate the following text into Driftscript:
+If Ariah either has vocal cords or speaks fluently (but not both), then she is able to sing. Adalyn has vocal cords. Ariah does not speak fluently. Either Ariah is able to sing or she is unable to sing, but not both. If Ariah has a musical talent, then she is either able to sing or play a musical instrument, but not both. Adalyn does not speak fluently. If Tomas either has vocal cords or speaks fluently (but not both), then she is able to sing. Ariah has vocal cords.
+
+assistant:
+(believe (imply (inherit (ext-set "Ariah") "has_vocal_cords") (not (inherit (ext-set "Ariah") "speaks_fluently"))))
+(believe (imply (inherit (ext-set "Ariah") "speaks_fluently") (not (inherit (ext-set "Ariah") "has_vocal_cords"))))
+(believe (imply (inherit (ext-set "Ariah") "has_vocal_cords") (inherit (ext-set "Ariah") "able_to_sing")))
+(believe (imply (inherit (ext-set "Ariah") "speaks_fluently") (inherit (ext-set "Ariah") "able_to_sing")))
+(believe (inherit (ext-set "Adalyn") "has_vocal_cords"))
+(believe (not (inherit (ext-set "Ariah") "speaks_fluently")))
+(believe (imply (inherit (ext-set "Ariah") "able_to_sing") (not (inherit (ext-set "Ariah") "unable_to_sing"))))
+(believe (imply (inherit (ext-set "Ariah") "unable_to_sing") (not (inherit (ext-set "Ariah") "able_to_sing"))))
+(believe (imply (inherit (ext-set "Ariah") "able_to_sing") (not (inherit (ext-set "Ariah") "plays_a_musical_instrument"))))
+(believe (imply (inherit (ext-set "Ariah") "plays_a_musical_instrument") (not (inherit (ext-set "Ariah") "able_to_sing"))))
+(believe (imply (inherit (ext-set "Ariah") "has_a_musical_talent") (inherit (ext-set "Ariah") "able_to_sing")))
+(believe (imply (inherit (ext-set "Ariah") "has_a_musical_talent") (inherit (ext-set "Ariah") "plays_a_musical_instrument")))
+(believe (not (inherit (ext-set "Adalyn") "speaks_fluently")))
+(believe (imply (inherit (ext-set "Tomas") "has_vocal_cords") (not (inherit (ext-set "Tomas") "speaks_fluently"))))
+(believe (imply (inherit (ext-set "Tomas") "speaks_fluently") (not (inherit (ext-set "Tomas") "has_vocal_cords"))))
+(believe (imply (inherit (ext-set "Tomas") "has_vocal_cords") (inherit (ext-set "Tomas") "able_to_sing")))
+(believe (imply (inherit (ext-set "Tomas") "speaks_fluently") (inherit (ext-set "Tomas") "able_to_sing")))
+(believe (inherit (ext-set "Ariah") "has_vocal_cords"))
+
+user:
+Translate the following question into Driftscript:
+Ariah is not unable to sing.
+
+assistant:
+(ask (not (inherit (ext-set "Ariah") "unable_to_sing")))
+
+user:
+Translate the following text into Driftscript:
+Sky works alone. Sky either works alone or collaborates with artists, but not both. If Sky is open-minded, then she will collaborate with artists.
+
+assistant:
+(believe (inherit (ext-set "Sky") "work_alone"))
+(believe (imply (inherit (ext-set "Sky") "work_alone") (not (inherit (ext-set "Sky") "collaborate_with_artists"))))
+(believe (imply (inherit (ext-set "Sky") "collaborate_with_artists") (not (inherit (ext-set "Sky") "work_alone"))))
+(believe (imply (inherit (ext-set "Sky") "be_open_minded") (inherit (ext-set "Sky") "collaborate_with_artists")))
+
+user:
+Translate the following question into Driftscript:
+Sky develops a unique style.
+
+assistant:
+(ask (inherit (ext-set "Sky") "develop_unique_style"))
+
+user:
+Translate the following text into Driftscript:
+Aviana does not think creatively. Aviana is a genius. Sabrina does not think creatively. If Aviana is a genius, then she will produce innovative work and gain global recognition. Greyson experiments rigorously. Aviana experiments rigorously. If Aviana either thinks creatively or experiments rigorously (but not both), then she produces innovative work.
+
+assistant:
+(believe (not (inherit (ext-set "Aviana") "thinks_creatively")))
+(believe (inherit (ext-set "Aviana") "genius"))
+(believe (not (inherit (ext-set "Sabrina") "thinks_creatively")))
+(believe (imply (inherit (ext-set "Aviana") "genius") (inherit (ext-set "Aviana") "produce_innovative_work")))
+(believe (imply (inherit (ext-set "Aviana") "genius") (inherit (ext-set "Aviana") "gain_global_recognition")))
+(believe (inherit (ext-set "Greyson") "experiments_rigorously"))
+(believe (inherit (ext-set "Aviana") "experiments_rigorously"))
+(believe (imply (inherit (ext-set "Aviana") "thinks_creatively") (not (inherit (ext-set "Aviana") "experiments_rigorously"))))
+(believe (imply (inherit (ext-set "Aviana") "experiments_rigorously") (not (inherit (ext-set "Aviana") "thinks_creatively"))))
+(believe (imply (inherit (ext-set "Aviana") "thinks_creatively") (inherit (ext-set "Aviana") "produce_innovative_work")))
+(believe (imply (inherit (ext-set "Aviana") "experiments_rigorously") (inherit (ext-set "Aviana") "produce_innovative_work")))
+
+user:
+Translate the following question into Driftscript:
+Aviana gains global recognition.
+
+assistant:
+(ask (inherit (ext-set "Aviana") "gain_global_recognition"))
+
+user:
+Translate the following text into Driftscript:
+Louis is either a struggling artist or an established artist, but not both. If Diamond experiments with media, then he either gains recognition or is a struggling artist (or both). Rylan experiments with media. Jaden does not gain recognition. If Louis experiments with media, then he either gains recognition or is a struggling artist (or both). Louis experiments with media. Louis does not gain recognition. Louis creates masterpieces or is a struggling artist (or both).
+
+assistant:
+(believe (imply (inherit (ext-set "Louis") "struggling_artist") (not (inherit (ext-set "Louis") "established_artist"))))
+(believe (imply (inherit (ext-set "Louis") "established_artist") (not (inherit (ext-set "Louis") "struggling_artist"))))
+(believe (imply (inherit (ext-set "Diamond") "experiment_with_media") (inherit (ext-set "Diamond") "gain_recognition")))
+(believe (imply (inherit (ext-set "Diamond") "experiment_with_media") (inherit (ext-set "Diamond") "struggling_artist")))
+(believe (inherit (ext-set "Rylan") "experiment_with_media"))
+(believe (not (inherit (ext-set "Jaden") "gain_recognition")))
+(believe (imply (inherit (ext-set "Louis") "experiment_with_media") (inherit (ext-set "Louis") "gain_recognition")))
+(believe (imply (inherit (ext-set "Louis") "experiment_with_media") (inherit (ext-set "Louis") "struggling_artist")))
+(believe (inherit (ext-set "Louis") "experiment_with_media"))
+(believe (not (inherit (ext-set "Louis") "gain_recognition")))
+(believe (imply (not (inherit (ext-set "Louis") "creates_masterpieces")) (inherit (ext-set "Louis") "struggling_artist")))
+(believe (imply (not (inherit (ext-set "Louis") "struggling_artist")) (inherit (ext-set "Louis") "creates_masterpieces")))
+
+user:
+Translate the following question into Driftscript:
+Louis is not an established artist.
+
+assistant:
+(ask (not (inherit (ext-set "Louis") "established_artist")))
+
+user:
+Translate the following text into Driftscript:
+If Langston maintains his cover, then he gathers intelligence and is trained for the mission. Langston receives the signal. Langston maintains his cover. Langston gathers intelligence. For all humans, if they receive the signal and are trained for the mission, then they will take action.
+
+assistant:
+(believe (imply (inherit (ext-set "Langston") "maintain_cover") (inherit (ext-set "Langston") "gather_intelligence")))
+(believe (imply (inherit (ext-set "Langston") "maintain_cover") (inherit (ext-set "Langston") "trained_for_mission")))
+(believe (inherit (ext-set "Langston") "receive_the_signal"))
+(believe (inherit (ext-set "Langston") "maintain_cover"))
+(believe (inherit (ext-set "Langston") "gather_intelligence"))
+(believe (imply (and (inherit $1 "receive_the_signal") (inherit $1 "trained_for_mission")) (inherit $1 "take_action")))
+
+user:
+Translate the following question into Driftscript:
+Langston will take action.
+
+assistant:
+(ask (inherit (ext-set "Langston") "take_action"))
+
+user:
+Translate the following text into Driftscript:
+Alden has conducting experience. Barrett has conducting experience. If Barrett studies classical music or has conducting experience, then he becomes a renowned conductor.
+
+assistant:
+(believe (inherit (ext-set "Alden") "have_conducting_experience"))
+(believe (inherit (ext-set "Barrett") "have_conducting_experience"))
+(believe (imply (inherit (ext-set "Barrett") "study_classical_music") (inherit (ext-set "Barrett") "become_a_renowned_conductor")))
+(believe (imply (inherit (ext-set "Barrett") "have_conducting_experience") (inherit (ext-set "Barrett") "become_a_renowned_conductor")))
+
+user:
+Translate the following question into Driftscript:
+Barrett becomes a renowned conductor.
+
+assistant:
+(ask (inherit (ext-set "Barrett") "become_a_renowned_conductor"))
+
+user:
+Translate the following text into Driftscript:
+For all cats, if a cat survived a fire, then it either has luck or found safe shelter (or both). Munchkin survived a fire. Munchkin does not have luck.
+
+assistant:
+(believe (imply (inherit $1 "survived_fire") (inherit $1 "has_luck")))
+(believe (imply (inherit $1 "survived_fire") (inherit $1 "found_safe_shelter")))
+(believe (inherit (ext-set "Munchkin") "survived_fire"))
+(believe (not (inherit (ext-set "Munchkin") "has_luck")))
+
+user:
+Translate the following question into Driftscript:
+Munchkin found safe shelter.
+
+assistant:
+(ask (inherit (ext-set "Munchkin") "found_safe_shelter"))
+
+user:
+Translate the following text into Driftscript:
+If Lian is innovative, then she can either create unique recipes or achieve culinary success, but not both. Wallace does not develop signature dishes. Lian does not develop signature dishes. If Lian runs a restaurant, then she is either innovative or wins cooking awards, but not both. Wallace is a passionate chef. Lian is a passionate chef. Every passionate chef either develops signature dishes or is innovative (or both). Lian achieves culinary success. Chaya achieves culinary success.
+
+assistant:
+(believe (imply (inherit (ext-set "Lian") "create_unique_recipes") (not (inherit (ext-set "Lian") "achieve_culinary_success"))))
+(believe (imply (inherit (ext-set "Lian") "achieve_culinary_success") (not (inherit (ext-set "Lian") "create_unique_recipes"))))
+(believe (imply (inherit (ext-set "Lian") "innovative") (inherit (ext-set "Lian") "create_unique_recipes")))
+(believe (imply (inherit (ext-set "Lian") "innovative") (inherit (ext-set "Lian") "achieve_culinary_success")))
+(believe (not (inherit (ext-set "Wallace") "develop_signature_dishes")))
+(believe (not (inherit (ext-set "Lian") "develop_signature_dishes")))
+(believe (imply (inherit (ext-set "Lian") "innovative") (not (inherit (ext-set "Lian") "wins_cooking_awards"))))
+(believe (imply (inherit (ext-set "Lian") "wins_cooking_awards") (not (inherit (ext-set "Lian") "innovative"))))
+(believe (imply (inherit (ext-set "Lian") "runs_restaurant") (inherit (ext-set "Lian") "innovative")))
+(believe (imply (inherit (ext-set "Lian") "runs_restaurant") (inherit (ext-set "Lian") "wins_cooking_awards")))
+(believe (inherit (ext-set "Wallace") "passionate_chef"))
+(believe (inherit (ext-set "Lian") "passionate_chef"))
+(believe (imply (inherit $1 "passionate_chef") (inherit $1 "develop_signature_dishes")))
+(believe (imply (inherit $1 "passionate_chef") (inherit $1 "innovative")))
+(believe (inherit (ext-set "Lian") "achieve_culinary_success"))
+(believe (inherit (ext-set "Chaya") "achieve_culinary_success"))
+
+user:
+Translate the following question into Driftscript:
+Lian creates unique recipes.
+
+assistant:
+(ask (inherit (ext-set "Lian") "create_unique_recipes"))
+
+user:
+Translate the following text into Driftscript:
+For every elephant, either the elephant is domesticated or the elephant is wild, but not both. Anakin is a domesticated elephant.
+
+assistant:
+(believe (imply (inherit $1 "domesticated") (not (inherit $1 "wild"))))
+(believe (imply (inherit $1 "wild") (not (inherit $1 "domesticated"))))
+(believe (inherit (ext-set "Anakin") "domesticated"))
+
+user:
+Translate the following question into Driftscript:
+Anakin is not a wild elephant.
+
+assistant:
+(ask (not (inherit (ext-set "Anakin") "wild")))
+
+user:
+Translate the following text into Driftscript:
+For all humans, if a person is either ambitious or neglectful (but not both), then they are complex. Westyn is neglectful. Westyn is not ambitious.
+
+assistant:
+(believe (imply (inherit $1 "ambitious") (not (inherit $1 "neglectful"))))
+(believe (imply (inherit $1 "neglectful") (not (inherit $1 "ambitious"))))
+(believe (imply (inherit $1 "ambitious") (inherit $1 "complex")))
+(believe (imply (inherit $1 "neglectful") (inherit $1 "complex")))
+(believe (inherit (ext-set "Westyn") "neglectful"))
+(believe (not (inherit (ext-set "Westyn") "ambitious")))
+
+user:
+Translate the following question into Driftscript:
+Westyn is complex.
+
+assistant:
+(ask (inherit (ext-set "Westyn") "complex"))
+

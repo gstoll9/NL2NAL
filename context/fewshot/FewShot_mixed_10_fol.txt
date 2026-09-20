@@ -1,0 +1,235 @@
+user:
+Translate the following text into first-order logic:
+Kendra has strong instincts. Anaya is not camouflaged. Forest lives in the rainforest. Forest has unique characteristics. Kendra does not have venom. If Kendra is intelligent, then he is either agile or has strong instincts, but not both. Forest does not have venom. If Kehlani is a carnivorous snake, then he is either stealthy or camouflaged, but not both. Any snake that has stealth or is agile is adaptable. Forest is not camouflaged. Forest is intelligent. Forest has strong instincts. All snakes with unique characteristics attract scientific attention. Kehlani lives in the rainforest. All snakes either move silently or have stealth. If Forest lives in the rainforest, then he is either carnivorous or venomous, but not both. Kehlani has unique characteristics. Kehlani is intelligent. If Forest is a carnivorous snake, then he is either stealthy or camouflaged, but not both. If Forest is intelligent, then he is either agile or has strong instincts, but not both. If Forest is adaptable, then he can survive in harsh environments and attract scientific attention. If Kehlani is adaptable, then he can survive in harsh environments and attract scientific attention.
+
+assistant:
+has_strong_instincts(Kendra)
+¬is_camouflaged(Anaya)
+lives_in_rainforest(Forest)
+unique_characteristics(Forest)
+¬has_venom(Kendra)
+is_intelligent(Kendra) → (has_strong_instincts(Kendra) ⊕ is_agile(Kendra))
+¬has_venom(Forest)
+is_carnivorous(Kehlani) → (has_stealth(Kehlani) ⊕ is_camouflaged(Kehlani))
+∀x ((has_stealth(x) ∨ is_agile(x)) → adaptable(x))
+¬is_camouflaged(Forest)
+is_intelligent(Forest)
+has_strong_instincts(Forest)
+∀x (unique_characteristics(x) → attract_scientific_attention(x))
+lives_in_rainforest(Kehlani)
+∀x (moves_silently(x) ∨ has_stealth(x))
+lives_in_rainforest(Forest) → (is_carnivorous(Forest) ⊕ has_venom(Forest))
+unique_characteristics(Kehlani)
+is_intelligent(Kehlani)
+is_carnivorous(Forest) → (has_stealth(Forest) ⊕ is_camouflaged(Forest))
+is_intelligent(Forest) → (has_strong_instincts(Forest) ⊕ is_agile(Forest))
+adaptable(Forest) → (survive_in_harsh_environment(Forest) ∧ attract_scientific_attention(Forest))
+adaptable(Kehlani) → (survive_in_harsh_environment(Kehlani) ∧ attract_scientific_attention(Kehlani))
+
+user:
+Translate the following question into first-order logic:
+Forest can survive in harsh environments.
+
+assistant:
+survive_in_harsh_environment(Forest)
+
+user:
+Translate the following text into first-order logic:
+Beckham does not pursue personal interests. For all people, either they pursue personal interests or contribute to science, but it is possible to do both. Anyone who conducts research contributes to science.
+
+assistant:
+¬pursue_personal_interests(Beckham)
+∀x (pursue_personal_interests(x) ⊕ contribute_to_science(x))
+∀x (conduct_research(x) → contribute_to_science(x))
+
+user:
+Translate the following question into first-order logic:
+Beckham does not care for the environment.
+
+assistant:
+¬care_for_environment(Beckham)
+
+user:
+Translate the following text into first-order logic:
+Cyrus analyzes biological systems. If Cyrus analyzes biological systems, then he studies urology. If Cyrus investigates diseases and develops treatments, then he can study urology. Gustavo advances medical knowledge or inspires researchers. If Myles analyzes biological systems, then he studies urology. If Cyrus studies urology, then he can either improve healthcare or inspire researchers, but not both. Memphis analyzes biological systems. Cyrus does not advance medical knowledge. Cyrus advances medical knowledge or inspires researchers.
+
+assistant:
+analyze_biological_systems(Cyrus)
+analyze_biological_systems(Cyrus) → study_urology(Cyrus)
+(investigates_diseases(Cyrus) ∧ develops_treatments(Cyrus)) → study_urology(Cyrus)
+advance_medical_knowledge(Gustavo) ∨ inspire_researchers(Gustavo)
+analyze_biological_systems(Myles) → study_urology(Myles)
+study_urology(Cyrus) → (improve_healthcare(Cyrus) ⊕ inspire_researchers(Cyrus))
+analyze_biological_systems(Memphis)
+¬advance_medical_knowledge(Cyrus)
+advance_medical_knowledge(Cyrus) ∨ inspire_researchers(Cyrus)
+
+user:
+Translate the following question into first-order logic:
+Cyrus improves healthcare.
+
+assistant:
+improve_healthcare(Cyrus)
+
+user:
+Translate the following text into first-order logic:
+If Dr. Kobe studies marine ecosystems and contributes to conservation efforts, then she becomes a leading expert. Sparkles does not contribute to conservation efforts.
+
+assistant:
+(study_marine_ecosystems(Kobe) ∧ contribute_to_conservation_efforts(Kobe)) → become_a_leading_expert(Kobe)
+¬contribute_to_conservation_efforts(Sparkles)
+
+user:
+Translate the following question into first-order logic:
+Dr. Payton does not become a leading expert.
+
+assistant:
+¬become_a_leading_expert(Payton)
+
+user:
+Translate the following text into first-order logic:
+If Sloan either obeys commands or performs tricks (but not both), then he is domesticated. Every horse that participates in parades either executes maneuvers or responds to cues. Saeedi is not fast. Saeedi is trained. For every horse, it is either domesticated or wild, but not both. If Saeedi either obeys commands or performs tricks (but not both), then he is domesticated. If Saeedi has strength, then he is either fast or roams free, but not both. Dilan participates in parades. Saeedi either follows training or performs tricks. Saeedi does not execute maneuvers. If Saeedi has beauty, then he has a lovely gait and performs tricks. Dilan is not fast. Saeedi participates in parades. If Saeedi either listens carefully or reacts quickly (but not both), then he follows training. Dilan does not execute maneuvers. Fiona either roams free or follows training, but not both. If Dilan has strength, then he is either fast or roams free, but not both. Saeedi has strength. Sloan is trained. Saeedi either roams free or follows training, but not both. If Saeedi is trained, then he either obeys commands or responds to cues (but not both).
+
+assistant:
+(obeys_commands(Sloan) ⊕ performs_tricks(Sloan)) → domesticated(Sloan)
+∀x (participates_parades(x) → (executes_maneuvers(x) ∨ responds_to_cues(x)))
+¬has_speed(Saeedi)
+is_trained(Saeedi)
+∀x (domesticated(x) ⊕ wild(x))
+(obeys_commands(Saeedi) ⊕ performs_tricks(Saeedi)) → domesticated(Saeedi)
+has_strength(Saeedi) → (has_speed(Saeedi) ⊕ roams_free(Saeedi))
+participates_parades(Dilan)
+follows_training(Saeedi) ∨ performs_tricks(Saeedi)
+¬executes_maneuvers(Saeedi)
+has_beauty(Saeedi) → (has_lovely_gait(Saeedi) ∧ performs_tricks(Saeedi))
+¬has_speed(Dilan)
+participates_parades(Saeedi)
+(listens_carefully(Saeedi) ⊕ reacts_quickly(Saeedi)) → follows_training(Saeedi)
+¬executes_maneuvers(Dilan)
+roams_free(Fiona) ⊕ follows_training(Fiona)
+has_strength(Dilan) → (has_speed(Dilan) ⊕ roams_free(Dilan))
+has_strength(Saeedi)
+is_trained(Sloan)
+roams_free(Saeedi) ⊕ follows_training(Saeedi)
+is_trained(Saeedi) → (obeys_commands(Saeedi) ⊕ responds_to_cues(Saeedi))
+
+user:
+Translate the following question into first-order logic:
+Saeedi is a wild horse.
+
+assistant:
+wild(Saeedi)
+
+user:
+Translate the following text into first-order logic:
+Queenie either has an adverse effect on her environment or is beneficial to her host, but not both. Queenie has an adverse effect on her environment. Queenie is either beneficial to her host or harmful to her host, but not both.
+
+assistant:
+has_adverse_effect(Queenie) ⊕ beneficial_to_host(Queenie)
+has_adverse_effect(Queenie)
+beneficial_to_host(Queenie) ⊕ harmful_to_host(Queenie)
+
+user:
+Translate the following question into first-order logic:
+Queenie is harmful to her host.
+
+assistant:
+harmful_to_host(Queenie)
+
+user:
+Translate the following text into first-order logic:
+Anyone who strives for success has ambition. If Matias has experienced failure, then he refuses to quit and is determined. If Matias is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Kyler is not able to overcome obstacles. Matias is not able to overcome obstacles. Matias does not analyze errors. Everyone who has ambition sets goals. If Matias faces challenges, then he believes in himself and stays motivated. Matias pursues success or has ambition. Anyone who tracks progress or identifies weaknesses can set goals. All individuals who seek improvement build confidence and strive for success. Everyone who faces setbacks either learns from mistakes or works hard (or both). If Matias either learns from mistakes or analyzes errors (but not both), then he is able to overcome obstacles. If someone works hard and believes in themselves, then they strive for success. Everyone who sets goals is determined. Kyler faces setbacks. Matias faces setbacks. Everyone gains experience or learns from mistakes. Matias is a professional athlete. Matias stays disciplined. If Valentin is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Matias either seeks feedback or believes in himself, but not both.
+
+assistant:
+∀x (strives_success(x) → has_ambition(x))
+experienced_failure(Matias) → (refuses_to_quit(Matias) ∧ determined(Matias))
+professional_athlete(Matias) → (seeks_feedback(Matias) ⊕ stays_disciplined(Matias))
+¬overcomes_obstacles(Kyler)
+¬overcomes_obstacles(Matias)
+¬analyzes_errors(Matias)
+∀x (has_ambition(x) → sets_goals(x))
+faces_challenges(Matias) → (believes_inself(Matias) ∧ stays_motivated(Matias))
+pursues_success(Matias) ∨ has_ambition(Matias)
+∀x ((tracks_progress(x) ∨ identifies_weaknesses(x)) → sets_goals(x))
+∀x (seeks_improvement(x) → (builds_confidence(x) ∧ strives_success(x)))
+∀x (faces_setbacks(x) → (learns_from_mistakes(x) ∨ works_hard(x)))
+(learns_from_mistakes(Matias) ⊕ analyzes_errors(Matias)) → overcomes_obstacles(Matias)
+∀x ((works_hard(x) ∧ believes_inself(x)) → strives_success(x))
+∀x (sets_goals(x) → determined(x))
+faces_setbacks(Kyler)
+faces_setbacks(Matias)
+∀x (gains_experience(x) ∨ learns_from_mistakes(x))
+professional_athlete(Matias)
+stays_disciplined(Matias)
+professional_athlete(Valentin) → (seeks_feedback(Valentin) ⊕ stays_disciplined(Valentin))
+seeks_feedback(Matias) ⊕ believes_inself(Matias)
+
+user:
+Translate the following question into first-order logic:
+Matias is resilient.
+
+assistant:
+resilient(Matias)
+
+user:
+Translate the following text into first-order logic:
+Delilah can solve puzzles. If Delilah is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. If Delilah can solve puzzles, then she is able to think analytically and is a network administrator. If Anders is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. For every human, they are either a cybersecurity expert or a non-cybersecurity expert, but not both. Delilah either follows procedures or is a problem solver, but not both. Delilah does not follow procedures. If Delilah has technical skills, then she is either a network administrator or advises on security (or both). If Delilah is highly intelligent and can handle pressure, then she is a cybersecurity expert.
+
+assistant:
+solve_puzzles(Delilah)
+problem_solver(Delilah) → (network_administrator(Delilah) ⊕ cybersecurity_expert(Delilah))
+solve_puzzles(Delilah) → (think_analytically(Delilah) ∧ network_administrator(Delilah))
+problem_solver(Anders) → (network_administrator(Anders) ⊕ cybersecurity_expert(Anders))
+∀x (cybersecurity_expert(x) ⊕ non_cybersecurity_expert(x))
+follows_procedures(Delilah) ⊕ problem_solver(Delilah)
+¬follows_procedures(Delilah)
+has_technical_skills(Delilah) → (network_administrator(Delilah) ∨ advises_on_security(Delilah))
+highly_intelligent(Delilah) → (handle_pressure(Delilah) ∧ cybersecurity_expert(Delilah))
+
+user:
+Translate the following question into first-order logic:
+Delilah is not a non-cybersecurity expert.
+
+assistant:
+¬non_cybersecurity_expert(Delilah)
+
+user:
+Translate the following text into first-order logic:
+Samara is not a respected gamer. Felix is a popular online gamer. If Felix is a popular online gamer, then he is a skilled streamer. Samara is a popular online gamer.
+
+assistant:
+¬respected_gamer(Samara)
+popular_online(Felix)
+popular_online(Felix) → skilled_streamer(Felix)
+popular_online(Samara)
+
+user:
+Translate the following question into first-order logic:
+Felix is not a knowledgeable guide.
+
+assistant:
+¬knowledgeable_guide(Felix)
+
+user:
+Translate the following text into first-order logic:
+Anyone who dedicates themselves to research and overcomes challenges can be successful. Brandon finds inner peace. Brandon either achieves his goals or is successful. If Brandon is successful, then he either prioritizes self-care or maintains a work-life balance (or both). Everyone appreciates life or values happiness. Brandon does not achieve his goals. Zara does not achieve his goals. If Brandon values happiness, then he either practices mindfulness or prioritizes self-care (but not both). Anyone who finds inner peace values happiness. Brandon practices mindfulness.
+
+assistant:
+∀x ((dedicates_to_research(x) ∧ overcomes_challenges(x)) → successful(x))
+finds_inner_peace(Brandon)
+achieves_goals(Brandon) ∨ successful(Brandon)
+successful(Brandon) → (prioritize_self_care(Brandon) ∨ maintain_work_life_balance(Brandon))
+∀x (appreciates_life(x) ∨ values_happiness(x))
+¬achieves_goals(Brandon)
+¬achieves_goals(Zara)
+values_happiness(Brandon) → (practices_mindfulness(Brandon) ⊕ prioritize_self_care(Brandon))
+∀x (finds_inner_peace(x) → values_happiness(x))
+practices_mindfulness(Brandon)
+
+user:
+Translate the following question into first-order logic:
+Brandon maintains a work-life balance.
+
+assistant:
+maintain_work_life_balance(Brandon)
+

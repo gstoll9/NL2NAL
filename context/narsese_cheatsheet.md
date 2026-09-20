@@ -7,35 +7,13 @@ The object-level categorical language of NAL is Narsese, which represents knowle
 
 NAL-1 establishes the fundamental categorical language of the system, using basic subject-predicate statements.
 
-* **Overview:** The primary relation is the **inheritance** copula, which indicates that a subject term is a specialization of a predicate term.
-
-
-* **Truth-Values:** NAL-1 transitions from binary logic to multi-valued judgments, using a two-factor truth-value $\langle f, c \rangle$ representing *frequency* (proportion of positive evidence) and *confidence* (stability of the belief based on future evidential horizon).
-
+* **Overview:** The primary relation is the **inheritance** copula, which indicates that a subject term is a specialization of a predicate term. ("is a")
 
 * **Notation:**
-* Inheritance: $S \rightarrow P$.
-
-
-* Judgment with Truth-Value: $S \rightarrow P \langle f, c \rangle$.
-
-
-
-
-* **Examples:**
-* **Natural Language:** "Bird is a type of animal".
-
-
-* **Narsese:** $bird \rightarrow animal$.
-
-
-* **Natural Language:** "Penguins are birds" (with frequency 0.75 and confidence 0.80).
-
-
-* **Narsese:** $penguin \rightarrow bird \langle 0.75, 0.80 \rangle$.
-
-
-
+* Inheritance: <S --> P>
+  * **Examples:**
+    * **Natural Language:** "Bird is a type of animal.", **Narsese:** <bird --> animal>.
+    * **Natural Language:** "Penguins are birds.", **Narsese:** <penguin --> bird>.
 
 
 ---
@@ -48,10 +26,10 @@ NAL-2 expands upon the inheritance copula to represent a wider variety of concep
 
 
 * **Notation:**
-* **Similarity:** $S \leftrightarrow P$ (Symmetric inheritance).
+* **Similarity:** <S <-> P> (Symmetric inheritance).
 
 
-* **Instance:** $S \circ\rightarrow P$ (S is an instance of P).
+* **Instance:** <S |-> P> (S is an instance of P).
 
 
 * **Property:** $S \rightarrow\circ P$ (S has the property P).
@@ -184,6 +162,7 @@ NAL-5 elevates the logic to "higher-order" reasoning by allowing a full statemen
 
 * **Notation:**
 * **Implication:** $S1 \Rightarrow S2$ ("If S1, then S2" or "S1 implies S2").
+* Narsese Syntax: 
 
 
 * **Equivalence:** $S1 \Leftrightarrow S2$ (Symmetric implication).

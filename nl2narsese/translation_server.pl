@@ -35,6 +35,9 @@ reset_state :-
     retractall(judgment(_, _)),
     retractall(entities(_)),
     retractall(lemma(_, _)),
+    retractall(interrogative),
+    retractall(quantifier_var(_, _)),
+    retractall(var_counter(_)),
     assertz(judgment(inheritance('thing.n.08', 'entity.n.01'), [1, 0.9])).
 
 % Wall-clock budget (seconds) for create_judgments/1, the pure-logic
@@ -74,8 +77,19 @@ serve :-
     read_line_to_string(user_input, Line),
     ( Line == end_of_file -> true
     ; Line == "" -> true
-    ; ( catch(translate_timed(Line, J), E, (handle_translation_error(E), fail))
-      -> ( judgments_to_json_lines(J), format("###END###~n") )
+    % Exactly one terminator line per sentence, on every path. The recovery goal
+    % used to print its ###ERROR### line and then fail into the branch below,
+    % which printed a second one: the client raises on the first and leaves the
+    % second queued, so the next sentence reads a stale terminator and every
+    % sentence after it is served the previous one's judgments. A single caught
+    % exception desynchronized the rest of the run, attributing one row's
+    % translation to another. Binding a marker instead of failing keeps the
+    % stream in lockstep with the client.
+    ; ( catch(translate_timed(Line, J), E, (handle_translation_error(E), J = error_reported))
+      -> ( J == error_reported
+         -> true                                  % handle_translation_error/1 printed it
+         ;  judgments_to_json_lines(J), format("###END###~n")
+         )
       ;  format("###ERROR### translation failed~n")
       ),
       reset_state,

@@ -1,0 +1,631 @@
+user:
+Translate the following text into first-order logic:
+If Sloan either obeys commands or performs tricks (but not both), then he is domesticated. Every horse that participates in parades either executes maneuvers or responds to cues. Saeedi is not fast. Saeedi is trained. For every horse, it is either domesticated or wild, but not both. If Saeedi either obeys commands or performs tricks (but not both), then he is domesticated. If Saeedi has strength, then he is either fast or roams free, but not both. Dilan participates in parades. Saeedi either follows training or performs tricks. Saeedi does not execute maneuvers. If Saeedi has beauty, then he has a lovely gait and performs tricks. Dilan is not fast. Saeedi participates in parades. If Saeedi either listens carefully or reacts quickly (but not both), then he follows training. Dilan does not execute maneuvers. Fiona either roams free or follows training, but not both. If Dilan has strength, then he is either fast or roams free, but not both. Saeedi has strength. Sloan is trained. Saeedi either roams free or follows training, but not both. If Saeedi is trained, then he either obeys commands or responds to cues (but not both).
+
+assistant:
+(obeys_commands(Sloan) ⊕ performs_tricks(Sloan)) → domesticated(Sloan)
+∀x (participates_parades(x) → (executes_maneuvers(x) ∨ responds_to_cues(x)))
+¬has_speed(Saeedi)
+is_trained(Saeedi)
+∀x (domesticated(x) ⊕ wild(x))
+(obeys_commands(Saeedi) ⊕ performs_tricks(Saeedi)) → domesticated(Saeedi)
+has_strength(Saeedi) → (has_speed(Saeedi) ⊕ roams_free(Saeedi))
+participates_parades(Dilan)
+follows_training(Saeedi) ∨ performs_tricks(Saeedi)
+¬executes_maneuvers(Saeedi)
+has_beauty(Saeedi) → (has_lovely_gait(Saeedi) ∧ performs_tricks(Saeedi))
+¬has_speed(Dilan)
+participates_parades(Saeedi)
+(listens_carefully(Saeedi) ⊕ reacts_quickly(Saeedi)) → follows_training(Saeedi)
+¬executes_maneuvers(Dilan)
+roams_free(Fiona) ⊕ follows_training(Fiona)
+has_strength(Dilan) → (has_speed(Dilan) ⊕ roams_free(Dilan))
+has_strength(Saeedi)
+is_trained(Sloan)
+roams_free(Saeedi) ⊕ follows_training(Saeedi)
+is_trained(Saeedi) → (obeys_commands(Saeedi) ⊕ responds_to_cues(Saeedi))
+
+user:
+Translate the following question into first-order logic:
+Saeedi is a wild horse.
+
+assistant:
+wild(Saeedi)
+
+user:
+Translate the following text into first-order logic:
+Kendra has strong instincts. Anaya is not camouflaged. Forest lives in the rainforest. Forest has unique characteristics. Kendra does not have venom. If Kendra is intelligent, then he is either agile or has strong instincts, but not both. Forest does not have venom. If Kehlani is a carnivorous snake, then he is either stealthy or camouflaged, but not both. Any snake that has stealth or is agile is adaptable. Forest is not camouflaged. Forest is intelligent. Forest has strong instincts. All snakes with unique characteristics attract scientific attention. Kehlani lives in the rainforest. All snakes either move silently or have stealth. If Forest lives in the rainforest, then he is either carnivorous or venomous, but not both. Kehlani has unique characteristics. Kehlani is intelligent. If Forest is a carnivorous snake, then he is either stealthy or camouflaged, but not both. If Forest is intelligent, then he is either agile or has strong instincts, but not both. If Forest is adaptable, then he can survive in harsh environments and attract scientific attention. If Kehlani is adaptable, then he can survive in harsh environments and attract scientific attention.
+
+assistant:
+has_strong_instincts(Kendra)
+¬is_camouflaged(Anaya)
+lives_in_rainforest(Forest)
+unique_characteristics(Forest)
+¬has_venom(Kendra)
+is_intelligent(Kendra) → (has_strong_instincts(Kendra) ⊕ is_agile(Kendra))
+¬has_venom(Forest)
+is_carnivorous(Kehlani) → (has_stealth(Kehlani) ⊕ is_camouflaged(Kehlani))
+∀x ((has_stealth(x) ∨ is_agile(x)) → adaptable(x))
+¬is_camouflaged(Forest)
+is_intelligent(Forest)
+has_strong_instincts(Forest)
+∀x (unique_characteristics(x) → attract_scientific_attention(x))
+lives_in_rainforest(Kehlani)
+∀x (moves_silently(x) ∨ has_stealth(x))
+lives_in_rainforest(Forest) → (is_carnivorous(Forest) ⊕ has_venom(Forest))
+unique_characteristics(Kehlani)
+is_intelligent(Kehlani)
+is_carnivorous(Forest) → (has_stealth(Forest) ⊕ is_camouflaged(Forest))
+is_intelligent(Forest) → (has_strong_instincts(Forest) ⊕ is_agile(Forest))
+adaptable(Forest) → (survive_in_harsh_environment(Forest) ∧ attract_scientific_attention(Forest))
+adaptable(Kehlani) → (survive_in_harsh_environment(Kehlani) ∧ attract_scientific_attention(Kehlani))
+
+user:
+Translate the following question into first-order logic:
+Forest can survive in harsh environments.
+
+assistant:
+survive_in_harsh_environment(Forest)
+
+user:
+Translate the following text into first-order logic:
+Anyone who strives for success has ambition. If Matias has experienced failure, then he refuses to quit and is determined. If Matias is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Kyler is not able to overcome obstacles. Matias is not able to overcome obstacles. Matias does not analyze errors. Everyone who has ambition sets goals. If Matias faces challenges, then he believes in himself and stays motivated. Matias pursues success or has ambition. Anyone who tracks progress or identifies weaknesses can set goals. All individuals who seek improvement build confidence and strive for success. Everyone who faces setbacks either learns from mistakes or works hard (or both). If Matias either learns from mistakes or analyzes errors (but not both), then he is able to overcome obstacles. If someone works hard and believes in themselves, then they strive for success. Everyone who sets goals is determined. Kyler faces setbacks. Matias faces setbacks. Everyone gains experience or learns from mistakes. Matias is a professional athlete. Matias stays disciplined. If Valentin is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Matias either seeks feedback or believes in himself, but not both.
+
+assistant:
+∀x (strives_success(x) → has_ambition(x))
+experienced_failure(Matias) → (refuses_to_quit(Matias) ∧ determined(Matias))
+professional_athlete(Matias) → (seeks_feedback(Matias) ⊕ stays_disciplined(Matias))
+¬overcomes_obstacles(Kyler)
+¬overcomes_obstacles(Matias)
+¬analyzes_errors(Matias)
+∀x (has_ambition(x) → sets_goals(x))
+faces_challenges(Matias) → (believes_inself(Matias) ∧ stays_motivated(Matias))
+pursues_success(Matias) ∨ has_ambition(Matias)
+∀x ((tracks_progress(x) ∨ identifies_weaknesses(x)) → sets_goals(x))
+∀x (seeks_improvement(x) → (builds_confidence(x) ∧ strives_success(x)))
+∀x (faces_setbacks(x) → (learns_from_mistakes(x) ∨ works_hard(x)))
+(learns_from_mistakes(Matias) ⊕ analyzes_errors(Matias)) → overcomes_obstacles(Matias)
+∀x ((works_hard(x) ∧ believes_inself(x)) → strives_success(x))
+∀x (sets_goals(x) → determined(x))
+faces_setbacks(Kyler)
+faces_setbacks(Matias)
+∀x (gains_experience(x) ∨ learns_from_mistakes(x))
+professional_athlete(Matias)
+stays_disciplined(Matias)
+professional_athlete(Valentin) → (seeks_feedback(Valentin) ⊕ stays_disciplined(Valentin))
+seeks_feedback(Matias) ⊕ believes_inself(Matias)
+
+user:
+Translate the following question into first-order logic:
+Matias is resilient.
+
+assistant:
+resilient(Matias)
+
+user:
+Translate the following text into first-order logic:
+Every parasitic organism either manipulates its environment or is adaptable. If Queenie dominates her host, then she either manipulates her environment or responds to stimuli. If Queenie is adaptable, then she either thrives in her host or feeds efficiently, but not both. If Queenie is resilient, then she reproduces rapidly and forms complex relationships. Queenie does not evade detection. Queenie is resilient. Every parasitic organism that reproduces rapidly either evades detection or feeds efficiently (or both). Queenie dominates her host. Queenie responds to stimuli. Queenie forms complex relationships.
+
+assistant:
+∀x (manipulates_environment(x) ∨ is_adaptable(x))
+dominate_host(Queenie) → (manipulates_environment(Queenie) ⊕ respond_to_stimuli(Queenie))
+is_adaptable(Queenie) → (thrive_in_host(Queenie) ⊕ feed_efficiently(Queenie))
+is_resilient(Queenie) → (reproduce_rapidly(Queenie) ∧ form_complex_relationships(Queenie))
+¬evade_detection(Queenie)
+is_resilient(Queenie)
+∀x (reproduce_rapidly(x) → (evade_detection(x) ∨ feed_efficiently(x)))
+dominate_host(Queenie)
+respond_to_stimuli(Queenie)
+form_complex_relationships(Queenie)
+
+user:
+Translate the following question into first-order logic:
+Queenie multiplies rapidly.
+
+assistant:
+multiply_rapidly(Queenie)
+
+user:
+Translate the following text into first-order logic:
+If Rosalyn follows her instincts, then she is a sleuth and tracks down leads. Rosalyn is either transparent or dishonest, but not both. Rosalyn tracks down leads. Rosalyn is an investigator. Anyone who examines documents and conducts interviews will analyze clues. Rosalyn is transparent. Rosalyn gathers evidence. For any person, if they are a sleuth, then they either analyze clues or gather evidence. If Rosalyn is an investigator, then she is either uncovering facts or seeking truth, but not both. Rosalyn either analyzes clues or uncovers facts. If Rosalyn is diligent, then she is either a sleuth or a critical thinker, but not both. Rosalyn follows her instincts.
+
+assistant:
+follows_instincts(Rosalyn) → (is_sleuth(Rosalyn) ∧ tracks_down_leads(Rosalyn))
+is_transparent(Rosalyn) ⊕ dishonest(Rosalyn)
+tracks_down_leads(Rosalyn)
+investigator(Rosalyn)
+∀x ((examines_documents(x) ∧ conducted_interviews(x)) → analyzes_clues(x))
+is_transparent(Rosalyn)
+gathers_evidence(Rosalyn)
+∀x (is_sleuth(x) → (analyzes_clues(x) ⊕ gathers_evidence(x)))
+investigator(Rosalyn) → (uncovering_facts(Rosalyn) ⊕ seeking_truth(Rosalyn))
+analyzes_clues(Rosalyn) ∨ uncovering_facts(Rosalyn)
+is_diligent(Rosalyn) → (is_sleuth(Rosalyn) ⊕ thinks_critically(Rosalyn))
+follows_instincts(Rosalyn)
+
+user:
+Translate the following question into first-order logic:
+Rosalyn is either seeking truth or hiding truth, but not both.
+
+assistant:
+seeking_truth(Rosalyn) ⊕ hiding_truth(Rosalyn)
+
+user:
+Translate the following text into first-order logic:
+Adelina writes poetry. If Adelina excels at art, then she will gain recognition and earn acclaim. If Adelina either provides guidance or offers feedback (but not both), then she is supportive. Elian either shares her experiences or listens to others, but not both. If someone values opinions and respects perspectives, then they listen to others. Adelina has imagination. If Adelina has imagination, then she either thinks outside the box or solves problems creatively, but not both. Adelina is willing to help. Adelina solves problems creatively. If Adelina pursues artistic interests, then she either develops a unique voice or cultivates an original style, but not both. Adelina either shares her experiences or listens to others, but not both. Adelina is innovative. Adelina is not supportive. If Elian either provides guidance or offers feedback (but not both), then she is supportive. Anyone who has experience or is willing to help can provide guidance. If Adelina is innovative, then she either harnesses her creativity or thinks outside the box, but not both. Elian solves problems creatively. If Adelina harnesses her creativity, then she develops a unique voice and gains recognition. If Adelina writes poetry, then she can either gain recognition or inspire others, but not both. For anyone who gathers knowledge and builds connections, they can share their experiences. Everyone who mentors apprentices either provides guidance or shares knowledge (or both). Elian has imagination. Adelina either offers feedback or listens to others, but not both.
+
+assistant:
+write_poetry(Adelina)
+excel_at_art(Adelina) → (gain_recognition(Adelina) ∧ earn_acclaim(Adelina))
+(provide_guidance(Adelina) ⊕ offer_feedback(Adelina)) → is_supportive(Adelina)
+listen_to_others(Elian) ⊕ share_experiences(Elian)
+∀x ((values_opinions(x) ∧ respects_perspectives(x)) → listen_to_others(x))
+has_imagination(Adelina)
+has_imagination(Adelina) → (solve_problems_creatively(Adelina) ⊕ think_outside_box(Adelina))
+is_willing_to_help(Adelina)
+solve_problems_creatively(Adelina)
+pursue_artistic_interests(Adelina) → (develop_unique_voice(Adelina) ⊕ cultivate_original_style(Adelina))
+listen_to_others(Adelina) ⊕ share_experiences(Adelina)
+is_innovative(Adelina)
+¬is_supportive(Adelina)
+(provide_guidance(Elian) ⊕ offer_feedback(Elian)) → is_supportive(Elian)
+∀x ((has_experience(x) ∨ is_willing_to_help(x)) → provide_guidance(x))
+is_innovative(Adelina) → (harness_creativity(Adelina) ⊕ think_outside_box(Adelina))
+solve_problems_creatively(Elian)
+harness_creativity(Adelina) → (develop_unique_voice(Adelina) ∧ gain_recognition(Adelina))
+write_poetry(Adelina) → (gain_recognition(Adelina) ⊕ inspire_others(Adelina))
+∀x ((gathers_knowledge(x) ∧ builds_connections(x)) → share_experiences(x))
+∀x (mentor_apprentices(x) → (provide_guidance(x) ∨ share_knowledge(x)))
+has_imagination(Elian)
+offer_feedback(Adelina) ⊕ listen_to_others(Adelina)
+
+user:
+Translate the following question into first-order logic:
+Adelina does not inspire others.
+
+assistant:
+¬inspire_others(Adelina)
+
+user:
+Translate the following text into first-order logic:
+If Sailor guards his secrets, then he has charisma and creates intrigue. Sailor is not transparent. Anyone who has visible scars or a troubled past has experienced adversity. Sailor does not have charisma. Sailor either creates intrigue or is transparent, but not both. If Sailor builds trust, then he shows vulnerability and guards secrets. For Sailor, he either hides his vulnerability or opens up his emotions, but not both. Sailor tells compelling stories. Sailor either opens up his emotions or guards his secrets, but not both. If Sailor tells compelling stories, then he has experienced adversity or hides vulnerability. For all humans, if they have experienced adversity, then they have emotional depth.
+
+assistant:
+guard_secrets(Sailor) → (have_charisma(Sailor) ∧ create_intrigue(Sailor))
+¬is_transparent(Sailor)
+∀x ((has_visible_scars(x) ∨ has_troubled_past(x)) → has_experienced_adversity(x))
+¬have_charisma(Sailor)
+create_intrigue(Sailor) ⊕ is_transparent(Sailor)
+build_trust(Sailor) → (show_vulnerability(Sailor) ∧ guard_secrets(Sailor))
+hide_vulnerability(Sailor) ⊕ open_up_emotions(Sailor)
+tell_compelling_stories(Sailor)
+open_up_emotions(Sailor) ⊕ guard_secrets(Sailor)
+tell_compelling_stories(Sailor) → (has_experienced_adversity(Sailor) ∨ hide_vulnerability(Sailor))
+∀x (has_experienced_adversity(x) → has_emotional_depth(x))
+
+user:
+Translate the following question into first-order logic:
+Sailor has emotional depth.
+
+assistant:
+has_emotional_depth(Sailor)
+
+user:
+Translate the following text into first-order logic:
+If Aarav has a good memory and listens attentively, then he can speak many languages. If Aarav holds high office, then he is either respected or admired, but not both. For anyone who speaks many languages and understands cultures, they can communicate well. Aarav does not have local knowledge. If Aarav either speaks confidently or listens attentively (but not both), then he is respected. Anyone who has confidence and has wit can be charismatic. Aarav either values honesty or understands cultures, but no one necessarily possesses both qualities. If Aarav is well-traveled, then he either speaks many languages or has local knowledge, but not both. Aarav does not value honesty. If Cuteness is well-traveled, then he either speaks many languages or has local knowledge, but not both. Aarav is well-traveled. Anyone who serves nobly or negotiates effectively is admired. Aarav serves nobly. Aarav holds high office. Anyone who studies history or lives abroad understands cultures.
+
+assistant:
+(has_good_memory(Aarav) ∧ listens_attentively(Aarav)) → speaks_many_languages(Aarav)
+holds_high_office(Aarav) → (respected(Aarav) ⊕ admired(Aarav))
+∀x ((speaks_many_languages(x) ∧ understands_cultures(x)) → communicates_well(x))
+¬has_local_knowledge(Aarav)
+(speaks_confidently(Aarav) ⊕ listens_attentively(Aarav)) → respected(Aarav)
+∀x ((has_confidence(x) ∧ has_wit(x)) → charismatic(x))
+values_honesty(Aarav) ⊕ understands_cultures(Aarav)
+is_well_traveled(Aarav) → (speaks_many_languages(Aarav) ⊕ has_local_knowledge(Aarav))
+¬values_honesty(Aarav)
+is_well_traveled(Cuteness) → (speaks_many_languages(Cuteness) ⊕ has_local_knowledge(Cuteness))
+is_well_traveled(Aarav)
+∀x ((serves_nobly(x) ∨ negotiates_effectively(x)) → admired(x))
+serves_nobly(Aarav)
+holds_high_office(Aarav)
+∀x ((studies_history(x) ∨ lives_abroad(x)) → understands_cultures(x))
+
+user:
+Translate the following question into first-order logic:
+If Aarav is either charismatic or diplomatic (but not both), then he is respected.
+
+assistant:
+(charismatic(Aarav) ⊕ diplomatic(Aarav)) → respected(Aarav)
+
+user:
+Translate the following text into first-order logic:
+Jenna either enjoys solo activities or attends parties. Jenna either has a private space or is socially active, but not both. Jenna does not read books. If Jenna has hobbies, then she either joins clubs or volunteers regularly (but not both). Jenna reads books or attends parties. If someone lives alone and values solitude, then they can have a private space. Jenna either pursues a career or has hobbies, but not both. Everyone who enjoys leisure either travels frequently or has hobbies (or both). Jenna volunteers regularly. Jenna does not pursue a career. If Jenna either attends parties or joins clubs (but not both), then she is socially active.
+
+assistant:
+enjoys_solo_activities(Jenna) ∨ attends_parties(Jenna)
+is_socially_active(Jenna) ⊕ has_private_space(Jenna)
+¬reads_books(Jenna)
+has_hobbies(Jenna) → (joins_clubs(Jenna) ⊕ volunteers_regularly(Jenna))
+reads_books(Jenna) ∨ attends_parties(Jenna)
+∀x ((lives_alone(x) ∧ values_solitude(x)) → has_private_space(x))
+pursues_career(Jenna) ⊕ has_hobbies(Jenna)
+∀x (enjoys_leisure(x) → (travels_frequently(x) ∨ has_hobbies(x)))
+volunteers_regularly(Jenna)
+¬pursues_career(Jenna)
+(attends_parties(Jenna) ⊕ joins_clubs(Jenna)) → is_socially_active(Jenna)
+
+user:
+Translate the following question into first-order logic:
+Jenna cannot focus on her art.
+
+assistant:
+¬can_focus_on_art(Jenna)
+
+user:
+Translate the following text into first-order logic:
+Kaylani does not explore culture. If James lives happily and has good relationships, then he can achieve his life goals. James does not meditate regularly. James has good health. James does not appreciate wildlife. James either engages in sports or reads books. If James sets life goals, then he either reads books or pursues hobbies. For all humans, if someone feels calm and has good health, then they can live happily. James has good relationships. Kaylani does not appreciate wildlife. If James engages in sports, then he either meditates regularly or practices mindfulness, but not both. James does not value knowledge. If James either connects with nature or appreciates wildlife (but not both), then he feels calm. James does not achieve his life goals. James does not explore culture. If a person reads books, then they value knowledge and explore culture. James either practices mindfulness or embarks on long journeys, but not necessarily both.
+
+assistant:
+¬explore_culture(Kaylani)
+(lives_happily(James) ∧ has_good_relationships(James)) → achieves_life_goals(James)
+¬meditate_regularly(James)
+has_good_health(James)
+¬appreciate_wildlife(James)
+engage_in_sport(James) ∨ reads_books(James)
+sets_life_goals(James) → (reads_books(James) ∨ pursue_hobbies(James))
+∀x ((feel_calm(x) ∧ has_good_health(x)) → lives_happily(x))
+has_good_relationships(James)
+¬appreciate_wildlife(Kaylani)
+engage_in_sport(James) → (meditate_regularly(James) ⊕ practice_mindfulness(James))
+¬value_knowledge(James)
+(connect_with_nature(James) ⊕ appreciate_wildlife(James)) → feel_calm(James)
+¬achieves_life_goals(James)
+¬explore_culture(James)
+∀x (reads_books(x) → (value_knowledge(x) ∧ explore_culture(x)))
+practice_mindfulness(James) ⊕ embark_on_long_journeys(James)
+
+user:
+Translate the following question into first-order logic:
+James does not find inner peace.
+
+assistant:
+¬find_inner_peace(James)
+
+user:
+Translate the following text into first-order logic:
+If a fish blends with its environment, then it avoids predators. Tiger does not protect his family. Everything guards his territory or becomes a leader. Tiger explores the reef. Captain does not protect his family. Everything has sharp teeth. Tiger does not hunt alone. Frank guards his territory. Tiger does not avoid predators. Every fish that feels secure either has good reflexes or swims confidently (or both). If Tiger lives in a coral reef, then he either blends with his environment or has camouflage scales (or both). If Tiger explores the reef, then he is either a confident swimmer or hunts alone, but not both. If Frank has sharp teeth and is fearless, then he will protect his family. If Tiger swims quickly, then he darts between rocks and has a unique appearance. If Captain explores the reef, then he is either a confident swimmer or hunts alone, but not both. If Tiger has sharp teeth and is fearless, then he will protect his family. Tiger either has a unique appearance or blends with his environment, but not both. Tiger has sharp teeth. Tiger does not have a strong will. Captain does not avoid predators. Captain does not have a strong will. If Frank earns respect, then he has a unique appearance and a strong will. Captain explores the reef. If Tiger earns respect, then he has a unique appearance and a strong will.
+
+assistant:
+∀x (blends_with_environment(x) → avoids_predators(x))
+¬protects_family(Tiger)
+guards_territory(Everything) ∨ become_leader(Everything)
+explores_reef(Tiger)
+¬protects_family(Captain)
+has_sharp_teeth(Everything)
+¬hunts_alone(Tiger)
+guards_territory(Frank)
+¬avoids_predators(Tiger)
+∀x (feels_secure(x) → (has_good_reflexes(x) ∨ swims_confidently(x)))
+lives_in_coral_reef(Tiger) → (blends_with_environment(Tiger) ∨ has_camouflage_scales(Tiger))
+explores_reef(Tiger) → (hunts_alone(Tiger) ⊕ swims_confidently(Tiger))
+(has_sharp_teeth(Frank) ∧ is_fearless(Frank)) → protects_family(Frank)
+swims_quickly(Tiger) → (darts_between_rocks(Tiger) ∧ has_unique_appearance(Tiger))
+explores_reef(Captain) → (hunts_alone(Captain) ⊕ swims_confidently(Captain))
+(has_sharp_teeth(Tiger) ∧ is_fearless(Tiger)) → protects_family(Tiger)
+has_unique_appearance(Tiger) ⊕ blends_with_environment(Tiger)
+has_sharp_teeth(Tiger)
+¬has_strong_will(Tiger)
+¬avoid_predators(Captain)
+¬has_strong_will(Captain)
+earn_respect(Frank) → (has_unique_appearance(Frank) ∧ has_strong_will(Frank))
+explores_reef(Captain)
+earn_respect(Tiger) → (has_unique_appearance(Tiger) ∧ has_strong_will(Tiger))
+
+user:
+Translate the following question into first-order logic:
+If Tiger defends his home, then he will either earn the respect of others or become a leader, but not both.
+
+assistant:
+defends_home(Tiger) → (earn_respect(Tiger) ⊕ become_leader(Tiger))
+
+user:
+Translate the following text into first-order logic:
+Shelby is a rural resident. If Shelby is self-sufficient, then she lives off the land. For every human, either they are prepared for emergencies or they are unprepared for emergencies, but not both. Shelby does not raise livestock. Pudding does not raise livestock. If Shelby tends to a garden, then she cultivates an orchard. If someone either raises livestock or cultivates an orchard (but not both), then they are a farm owner. If Shelby is a rural resident, then she either grows her own crops or buys from local markets, but not both. If Nalani is a farm owner, then she either grows her own crops or has food storage, but not both. Pudding is a rural resident. Anyone who lives off the land is either prepared for emergencies or has food storage. If Shelby values independence, then she grows her own crops. Shelby either keeps bees or cultivates an orchard (or both). Shelby does not buy from local markets. Shelby tends to a garden. Andres does not buy from local markets. If Shelby is a farm owner, then she either grows her own crops or has food storage, but not both. Shelby is self-sufficient. If Nalani is self-sufficient, then she lives off the land.
+
+assistant:
+is_rural_resident(Shelby)
+self_sufficient(Shelby) → lives_off_the_land(Shelby)
+∀x (prepared_for_emergencies(x) ⊕ unprepared_for_emergencies(x))
+¬raises_livestock(Shelby)
+¬raise_livestock(Pudding)
+tends_to_garden(Shelby) → cultivates_orchard(Shelby)
+∀x ((raises_livestock(x) ⊕ cultivates_orchard(x)) → is_farm_owner(x))
+is_rural_resident(Shelby) → (grows_own_crops(Shelby) ⊕ buys_from_local_markets(Shelby))
+is_farm_owner(Nalani) → (grows_own_crops(Nalani) ⊕ has_food_storage(Nalani))
+is_rural_resident(Pudding)
+∀x (lives_off_the_land(x) → (prepared_for_emergencies(x) ∨ has_food_storage(x)))
+values_independence(Shelby) → grows_own_crops(Shelby)
+keeps_bees(Shelby) ∨ cultivates_orchard(Shelby)
+¬buys_from_local_markets(Shelby)
+tends_to_garden(Shelby)
+¬buys_from_local_markets(Andres)
+is_farm_owner(Shelby) → (grows_own_crops(Shelby) ⊕ has_food_storage(Shelby))
+self_sufficient(Shelby)
+self_sufficient(Nalani) → lives_off_the_land(Nalani)
+
+user:
+Translate the following question into first-order logic:
+Shelby is unprepared for emergencies.
+
+assistant:
+unprepared_for_emergencies(Shelby)
+
+user:
+Translate the following text into first-order logic:
+If Astrid is respected by others, then she makes quick decisions and is strategic. If Astrid is well-trained or shows bravery, then she will win battles. Astrid either pursues peace or engages in battles, but these two paths do not often intersect. Astrid is either a risk-taker and avoids being strategic, or she is strategic and avoids taking risks. If Astrid faces dangers, then she either shows bravery or leads warriors (or both). Jeremiah does not pursue peace. If Jeremiah is well-trained or shows bravery, then she will win battles. Tinsley does not gain victory. If Astrid leads triumphantly, then she has a strong will and engages in battles. Astrid does not gain victory. If Astrid is experienced, then she is either strategic or has combat skills, but not both. Astrid does not avoid risks. Tinsley will not win battles. If Tinsley is well-trained or has combat skills (but not both), then she will gain victory. If someone either wields swords or throws axes (but not both), then they have combat skills. If Astrid is well-trained or has combat skills (but not both), then she will gain victory. Astrid is either fearless or cowardly, but not both. Astrid is either experienced or holds authority. Astrid does not pursue peace. Ana is either fearless or cowardly, but not both. Tinsley does not avoid risks. If Astrid engages in battles, then she either shows bravery or is fearless (or both). Astrid will not win battles. Ana is either experienced or holds authority. Ana either pursues peace or engages in battles, but these two paths do not often intersect. Astrid does not hold authority.
+
+assistant:
+respected_by_others(Astrid) → (makes_quick_decisions(Astrid) ∧ is_strategic(Astrid))
+(is_well_trained(Astrid) ∨ show_bravery(Astrid)) → win_battles(Astrid)
+pursue_peace(Astrid) ⊕ engage_battles(Astrid)
+avoids_risks(Astrid) ⊕ is_strategic(Astrid)
+face_dangers(Astrid) → (show_bravery(Astrid) ∨ lead_warriors(Astrid))
+¬pursue_peace(Jeremiah)
+(is_well_trained(Jeremiah) ∨ show_bravery(Jeremiah)) → win_battles(Jeremiah)
+¬gain_victory(Tinsley)
+leads_triumphantly(Astrid) → (has_strong_will(Astrid) ∧ engage_battles(Astrid))
+¬gain_victory(Astrid)
+is_experienced(Astrid) → (is_strategic(Astrid) ⊕ has_combat_skills(Astrid))
+¬avoids_risks(Astrid)
+¬win_battles(Tinsley)
+(is_well_trained(Tinsley) ⊕ has_combat_skills(Tinsley)) → gain_victory(Tinsley)
+∀x ((wields_swords(x) ⊕ throws_axes(x)) → has_combat_skills(x))
+(is_well_trained(Astrid) ⊕ has_combat_skills(Astrid)) → gain_victory(Astrid)
+fearless(Astrid) ⊕ cowardly(Astrid)
+is_experienced(Astrid) ∨ hold_authority(Astrid)
+¬pursue_peace(Astrid)
+fearless(Ana) ⊕ cowardly(Ana)
+¬avoids_risks(Tinsley)
+engage_battles(Astrid) → (show_bravery(Astrid) ∨ fearless(Astrid))
+¬win_battles(Astrid)
+is_experienced(Ana) ∨ hold_authority(Ana)
+pursue_peace(Ana) ⊕ engage_battles(Ana)
+¬hold_authority(Astrid)
+
+user:
+Translate the following question into first-order logic:
+Astrid is cowardly.
+
+assistant:
+cowardly(Astrid)
+
+user:
+Translate the following text into first-order logic:
+If Luis is determined, then she has found success and earned recognition. Anyone who has traveled widely or raised a family has life experience. Everyone who leads by example either makes a positive impact or is determined (or both). Davian sets goals or is determined. Anyone who achieves their goals or makes a positive impact can find success. Evelyn is a public figure. For any person, if they have faced challenges and learned from mistakes, then they have life experience. If Evelyn is determined, then she has found success and earned recognition. Evelyn does not set goals. Evelyn has raised a family. If Evelyn has overcome adversity, then she has either lived through hardship or found success (but not both). Evelyn sets goals or is determined. Davian does not set goals. Davian is a public figure. If Evelyn has life experience, then she is either a public figure or an author (but not both). Davian has raised a family. Evelyn has overcome adversity.
+
+assistant:
+determined(Luis) → (has_found_success(Luis) ∧ earned_recognition(Luis))
+∀x ((traveled_widely(x) ∨ raised_family(x)) → has_life_experience(x))
+∀x (leads_by_example(x) → (makes_positive_impact(x) ∨ determined(x)))
+sets_goals(Davian) ∨ determined(Davian)
+∀x ((achieved_goals(x) ∨ made_impact(x)) → has_found_success(x))
+is_public_figure(Evelyn)
+∀x ((faced_challenges(x) ∧ learned_from_mistakes(x)) → has_life_experience(x))
+determined(Evelyn) → (has_found_success(Evelyn) ∧ earned_recognition(Evelyn))
+¬sets_goals(Evelyn)
+raised_family(Evelyn)
+has_overcome_adversity(Evelyn) → (lived_through_hardship(Evelyn) ⊕ has_found_success(Evelyn))
+sets_goals(Evelyn) ∨ determined(Evelyn)
+¬set_goals(Davian)
+public_figure(Davian)
+has_life_experience(Evelyn) → (is_public_figure(Evelyn) ⊕ written_a_book(Evelyn))
+raised_family(Davian)
+has_overcome_adversity(Evelyn)
+
+user:
+Translate the following question into first-order logic:
+Evelyn is not inspirational.
+
+assistant:
+¬inspirational(Evelyn)
+
+user:
+Translate the following text into first-order logic:
+Kevin protects marine life or studies the ocean. Vida either explores terrestrial ecosystems or studies the ocean, but not both. Kevin either investigates ecosystems or pursues space research. Kevin conducts research. If Kevin has a backpack or enjoys hiking, then he can explore terrestrial ecosystems. Kevin is a professor. If someone educates students, then they do not necessarily inspire others, and vice versa. If Kevin has passion, then he can either inspire others or develop innovative solutions, but not both. Kevin does not investigate ecosystems. Kevin either explores terrestrial ecosystems or studies the ocean, but not both. If Kevin studies the ocean, then he can either discover new species or inspire others, but not both. If Kevin is a professor, then he either conducts research or educates students, but not both. Kevin either pursues space research or explores terrestrial ecosystems, but not both.
+
+assistant:
+protect_marine_life(Kevin) ∨ study_ocean(Kevin)
+explore_terra(Vida) ⊕ study_ocean(Vida)
+investigate_ecosystems(Kevin) ∨ pursue_space_research(Kevin)
+conduct_research(Kevin)
+(has_backpack(Kevin) ∨ enjoys_hiking(Kevin)) → explore_terra(Kevin)
+is_professor(Kevin)
+∀x (educate_students(x) ⊕ inspire_others(x))
+has_passion(Kevin) → (inspire_others(Kevin) ⊕ develop_innovative_solutions(Kevin))
+¬investigate_ecosystems(Kevin)
+explore_terra(Kevin) ⊕ study_ocean(Kevin)
+study_ocean(Kevin) → (discover_new_species(Kevin) ⊕ inspire_others(Kevin))
+is_professor(Kevin) → (conduct_research(Kevin) ⊕ educate_students(Kevin))
+pursue_space_research(Kevin) ⊕ explore_terra(Kevin)
+
+user:
+Translate the following question into first-order logic:
+Kevin discovers new species.
+
+assistant:
+discover_new_species(Kevin)
+
+user:
+Translate the following text into first-order logic:
+Lambchop pursues personal gain. Lambchop either avoids risks or is courageous, but not both. Lambchop is either courageous or cowardly, but not both. If Jase faces danger, then he either acts selflessly or avoids risks (or both). If Hallie either makes tough calls or supports others (but not both), then he is in a leadership position. Jase is either courageous or cowardly, but not both. If Jase considers others, then he thinks before acting and avoids risks. Buster holds authority. Jase faces danger. Jase either pursues personal gain or puts others first, but not both. Jase holds authority. If Hallie faces danger, then he either acts selflessly or avoids risks (or both). If Jase values discipline and promotes teamwork, then he is in a leadership position. If Jase holds authority, then he either prioritizes his own safety or puts others first, but not both. Jase supports others. If Jase either sacrifices his time or helps others (but not both), then he acts selflessly. Buster does not make tough calls. Buster either pursues personal gain or puts others first, but not both. Jase either avoids risks or is courageous, but not both. If Jase either makes tough calls or supports others (but not both), then he is in a leadership position. If Buster holds authority, then he either prioritizes his own safety or puts others first, but not both. If Lambchop is in a leadership position, then he either acts selflessly or prioritizes his own safety, but not both. Jase pursues personal gain. Buster faces danger. Jase either helps others or prioritizes his own safety. Jase does not make tough calls. If Jase is in a leadership position, then he either acts selflessly or prioritizes his own safety, but not both.
+
+assistant:
+pursues_personal_gain(Lambchop)
+avoids_risks(Lambchop) ⊕ courageous(Lambchop)
+courageous(Lambchop) ⊕ cowardly(Lambchop)
+faces_danger(Jase) → (acts_selflessly(Jase) ∨ avoids_risks(Jase))
+(makes_tough_calls(Hallie) ⊕ supports_others(Hallie)) → is_in_leadership(Hallie)
+courageous(Jase) ⊕ cowardly(Jase)
+considers_others(Jase) → (thinks_before_acting(Jase) ∧ avoids_risks(Jase))
+holds_authority(Buster)
+faces_danger(Jase)
+pursues_personal_gain(Jase) ⊕ puts_others_first(Jase)
+holds_authority(Jase)
+faces_danger(Hallie) → (acts_selflessly(Hallie) ∨ avoids_risks(Hallie))
+(values_discipline(Jase) ∧ promotes_teamwork(Jase)) → is_in_leadership(Jase)
+holds_authority(Jase) → (puts_others_first(Jase) ⊕ prioritizes_safety(Jase))
+supports_others(Jase)
+(sacrifices_time(Jase) ⊕ helps_others(Jase)) → acts_selflessly(Jase)
+¬makes_tough_calls(Buster)
+pursues_personal_gain(Buster) ⊕ puts_others_first(Buster)
+avoids_risks(Jase) ⊕ courageous(Jase)
+(makes_tough_calls(Jase) ⊕ supports_others(Jase)) → is_in_leadership(Jase)
+holds_authority(Buster) → (puts_others_first(Buster) ⊕ prioritizes_safety(Buster))
+is_in_leadership(Lambchop) → (acts_selflessly(Lambchop) ⊕ prioritizes_safety(Lambchop))
+pursues_personal_gain(Jase)
+faces_danger(Buster)
+helps_others(Jase) ∨ prioritizes_safety(Jase)
+¬makes_tough_calls(Jase)
+is_in_leadership(Jase) → (acts_selflessly(Jase) ⊕ prioritizes_safety(Jase))
+
+user:
+Translate the following question into first-order logic:
+Jase is cowardly.
+
+assistant:
+cowardly(Jase)
+
+user:
+Translate the following text into first-order logic:
+Natalie draws from inspiration. If Natalie has creative expression, then she experiments with techniques and produces unique work. Natalie enjoys art or has creative expression. If Natalie appreciates classics, then she is a traditional artist and values originality. If Natalie is inspired by history, then she is either a traditional artist or a free-spirited artist, but not both. Natalie values originality. Natalie either admires masters or appreciates classics. Natalie follows artistic rules. If Natalie has visionary talent, then she is a free-spirited artist or captures the essence of beauty (or both). Anyone who draws from inspiration either has creative expression or innovates their style (or both). If Natalie either explores new colors or pushes boundaries (but not both), then she innovates her style. Natalie is inspired by history. Colby either admires masters or appreciates classics. Anyone who explores colors and experiments with brushstrokes can produce unique work. Natalie does not admire masters. A person either innovates their style or follows artistic rules, but not necessarily both.
+
+assistant:
+draw_from_inspiration(Natalie)
+creative_expression(Natalie) → (experiment_with_techniques(Natalie) ∧ produce_unique_work(Natalie))
+enjoys_art(Natalie) ∨ creative_expression(Natalie)
+appreciate_classics(Natalie) → (traditional_artist(Natalie) ∧ value_originality(Natalie))
+inspired_by_history(Natalie) → (traditional_artist(Natalie) ⊕ free_spirited_artist(Natalie))
+value_originality(Natalie)
+admires_masters(Natalie) ∨ appreciate_classics(Natalie)
+follows_artistic_rules(Natalie)
+has_visionary_talent(Natalie) → (free_spirited_artist(Natalie) ∨ capture_essence_beauty(Natalie))
+∀x (draw_from_inspiration(x) → (creative_expression(x) ∨ innovate_style(x)))
+(explore_new_colors(Natalie) ⊕ push_boundaries(Natalie)) → innovate_style(Natalie)
+inspired_by_history(Natalie)
+admires_masters(Colby) ∨ appreciate_classics(Colby)
+∀x ((explores_colors(x) ∧ experiments_with_brushstrokes(x)) → produce_unique_work(x))
+¬admires_masters(Natalie)
+∀x (follows_artistic_rules(x) ⊕ innovate_style(x))
+
+user:
+Translate the following question into first-order logic:
+Natalie does not gain recognition.
+
+assistant:
+¬gain_recognition(Natalie)
+
+user:
+Translate the following text into first-order logic:
+Devin has thick skin. Anyone who has thick skin can handle criticism. Anyone who respects boundaries or values discretion prioritizes privacy. Promise does not ensure security. Devin either builds trust or handles criticism, but not both. If someone is transparent and follows promises, then they can build trust. Iyla does not keep secrets. If Iyla is reliable, then she either values anonymity or prioritizes privacy (but not both). Iyla values anonymity or respects confidentiality. Iyla does not respect confidentiality. If Khaleesi is reliable, then she either values anonymity or prioritizes privacy (but not both). Khaleesi values anonymity or respects confidentiality. Iyla has thick skin. Devin does not keep secrets. Khaleesi does not respect confidentiality. Iyla either builds trust or handles criticism, but not both. Anyone who protects clients' interests or keeps secrets can build trust. Everyone who guards confidential information either protects clients' interests or is reliable (or both). Iyla guards confidential information.
+
+assistant:
+has_thick_skin(Devin)
+∀x (has_thick_skin(x) → handles_criticism(x))
+∀x ((respects_boundaries(x) ∨ values_discretion(x)) → prioritize_privacy(x))
+¬ensure_security(Promise)
+build_trust(Devin) ⊕ handles_criticism(Devin)
+∀x ((is_transparent(x) ∧ follows_promises(x)) → build_trust(x))
+¬keep_secrets(Iyla)
+is_reliable(Iyla) → (values_anonymity(Iyla) ⊕ prioritize_privacy(Iyla))
+values_anonymity(Iyla) ∨ respects_confidentiality(Iyla)
+¬respects_confidentiality(Iyla)
+is_reliable(Khaleesi) → (values_anonymity(Khaleesi) ⊕ prioritize_privacy(Khaleesi))
+values_anonymity(Khaleesi) ∨ respects_confidentiality(Khaleesi)
+has_thick_skin(Iyla)
+¬keeps_secrets(Devin)
+¬respects_confidentiality(Khaleesi)
+build_trust(Iyla) ⊕ handles_criticism(Iyla)
+∀x ((protect_clients_interests(x) ∨ keep_secrets(x)) → build_trust(x))
+∀x (guard_confidential_info(x) → (protect_clients_interests(x) ∨ is_reliable(x)))
+guard_confidential_info(Iyla)
+
+user:
+Translate the following question into first-order logic:
+Iyla is not trusted.
+
+assistant:
+¬trusted(Iyla)
+
+user:
+Translate the following text into first-order logic:
+Rebekah is either a dedicated researcher or pursues independent projects, but not both. If Rebekah is a well-funded entomologist, then she either has a mentor or makes breakthroughs (but not both). Rebekah specializes in bees. If Rebekah is successful or has experience, then she makes breakthroughs. If Rebekah is curious, then she can solve complex problems and pursue independent projects. Every innovative entomologist either explores remote areas or develops new theories (or both). Rebekah does not explore remote areas. If Rebekah either investigates ecosystems or pursues independent projects (but not both), then she is innovative. Rebekah studies wasps. If Rebekah either makes breakthroughs or publishes papers (but not both), then she advances her field. All entomologists who advance their field are dedicated researchers and inspire others. Rebekah does not publish papers. If Molly either investigates ecosystems or pursues independent projects (but not both), then she is innovative. Rebekah investigates ecosystems. Any entomologist who either collects rare samples or discovers new species can be successful. Rebekah collaborates with colleagues. If Rebekah studies moths, then she either specializes in bees or studies wasps, but not both. Bryce does not develop new theories. If Rebekah either classifies insects or analyzes wing patterns (but not both), then she studies moths. Rebekah does not develop new theories. An entomologist either inspires others or collaborates with colleagues, but not necessarily both. For any entomologist, examining nocturnal behaviors and analyzing camouflage techniques can lead to innovation. If Rebekah either studies butterflies or studies moths (but not both), then she is successful.
+
+assistant:
+dedicated_researcher(Rebekah) ⊕ pursues_independent_projects(Rebekah)
+well_funded(Rebekah) → (has_mentor(Rebekah) ⊕ makes_breakthrough(Rebekah))
+specialize_in_bees(Rebekah)
+(successful(Rebekah) ∨ has_experience(Rebekah)) → makes_breakthrough(Rebekah)
+has_curiosity(Rebekah) → (solve_complex_problems(Rebekah) ∧ pursues_independent_projects(Rebekah))
+∀x (is_innovative(x) → (explores_remote_areas(x) ∨ develops_new_theories(x)))
+¬explores_remote_areas(Rebekah)
+(investigates_ecosystems(Rebekah) ⊕ pursues_independent_projects(Rebekah)) → is_innovative(Rebekah)
+study_wasps(Rebekah)
+(makes_breakthrough(Rebekah) ⊕ publishes_papers(Rebekah)) → advances_field(Rebekah)
+∀x (advances_field(x) → (dedicated_researcher(x) ∧ inspires_others(x)))
+¬publishes_papers(Rebekah)
+(investigates_ecosystems(Molly) ⊕ pursues_independent_projects(Molly)) → is_innovative(Molly)
+investigates_ecosystems(Rebekah)
+∀x ((collect_rare_samples(x) ∨ discover_new_species(x)) → successful(x))
+collaborates_with_colleagues(Rebekah)
+study_moths(Rebekah) → (specialize_in_bees(Rebekah) ⊕ study_wasps(Rebekah))
+¬develop_new_theories(Bryce)
+(classify_insects(Rebekah) ⊕ analyze_wing_patterns(Rebekah)) → study_moths(Rebekah)
+¬develops_new_theories(Rebekah)
+∀x (inspires_others(x) ⊕ collaborates_with_colleagues(x))
+∀x ((examines_nocturnal_behaviors(x) ∧ analyzes_camouflage_techniques(x)) → is_innovative(x))
+(study_butterflies(Rebekah) ⊕ study_moths(Rebekah)) → successful(Rebekah)
+
+user:
+Translate the following question into first-order logic:
+Rebekah does not study butterflies.
+
+assistant:
+¬study_butterflies(Rebekah)
+
+user:
+Translate the following text into first-order logic:
+Iyla does not become an expert. If Iyla excels in experiments, then she will achieve success. Iyla discovers new properties. Eloise conducts experiments. Christian gains recognition or publishes research (or both). Anyone who has an innovative mind or works hard can excel in experiments. Asher does not become an expert. If Iyla conducts experiments, then she either shares her findings or keeps her notes private, but not both. If Iyla pursues her passion, then she either gains recognition or improves people's lives (or both). Iyla conducts experiments. A renowned alchemist excels in experiments. Christian does not achieve success. Iyla does not achieve success. Iyla makes new findings or publishes research. If Asher excels in experiments, then she will achieve success. Asher discovers new properties. If Iyla discovers new properties and shares her findings, then she becomes an expert. Christian does not leave a lasting impact. Christian either publishes her research or keeps her notes private, but not both. Iyla either publishes her research or keeps her notes private, but not both. If Eloise discovers new properties and shares her findings, then she becomes an expert. Iyla gains recognition or publishes research (or both). If Iyla gathers data or analyzes results, then she will share her findings.
+
+assistant:
+¬becomes_expert(Iyla)
+excel_in_experiments(Iyla) → achieve_success(Iyla)
+discovers_new_properties(Iyla)
+conduct_experiments(Eloise)
+gain_recognition(Christian) ∨ publish_research(Christian)
+∀x ((has_innovative_mind(x) ∨ works_hard(x)) → excel_in_experiments(x))
+¬become_expert(Asher)
+conduct_experiments(Iyla) → (share_findings(Iyla) ⊕ keep_private_notes(Iyla))
+pursue_passion(Iyla) → (gain_recognition(Iyla) ∨ improve_people_lives(Iyla))
+conduct_experiments(Iyla)
+∀x (renowned_alchemist(x) → excel_in_experiments(x))
+¬achieves_success(Christian)
+¬achieve_success(Iyla)
+makes_new_findings(Iyla) ∨ publish_research(Iyla)
+excel_in_experiments(Asher) → achieve_success(Asher)
+discovers_new_properties(Asher)
+(discovers_new_properties(Iyla) ∧ share_findings(Iyla)) → becomes_expert(Iyla)
+¬leaves_lasting_impact(Christian)
+publish_research(Christian) ⊕ keep_private_notes(Christian)
+publish_research(Iyla) ⊕ keep_private_notes(Iyla)
+(discovers_new_properties(Eloise) ∧ share_findings(Eloise)) → becomes_expert(Eloise)
+gain_recognition(Iyla) ∨ publish_research(Iyla)
+(gather_data(Iyla) ∨ analyze_results(Iyla)) → share_findings(Iyla)
+
+user:
+Translate the following question into first-order logic:
+Iyla does not develop innovative remedies.
+
+assistant:
+¬develop_innovative_remedies(Iyla)
+

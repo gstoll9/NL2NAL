@@ -205,7 +205,7 @@ class EnglishNalWorker:
         return [judgment_to_driftscript(j) for j in judgments]
 
     def translate_sentence_to_narsese(self, text: str) -> List[str]:
-        from driftscript_pipeline import validate_driftscript
+        from wiki_driftscript_pipeline import validate_driftscript
 
         statements = self.translate_sentence(text)
         if not statements:

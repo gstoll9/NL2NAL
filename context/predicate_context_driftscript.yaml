@@ -1,0 +1,127 @@
+# DOMAIN ONTOLOGY AND PREDICATE DEFINITIONS
+# Target Formalism: Non-Axiomatic Logic (NAL Levels 1-7)
+# Constraint: DO NOT hallucinate terms outside this dictionary.
+#
+# Every entry carries a `narsese_*` and a `driftscript_*` variant; create_context.ipynb
+# keeps only the target language's variant (renamed without the prefix) when it writes
+# predicate_context_{narsese,driftscript}.yaml. Anything added here must come in both.
+# Target language: driftscript
+
+grammar:
+  rules:
+  - Output one complete top-level form per list item. Never put two forms in one item, and never add prose, comments, or blank items.
+  - Every top-level form is `(believe STATEMENT)` for a judgment or `(ask STATEMENT)` for a question. A bare statement such as `(inherit ...)` is not a valid top-level form, and `goal` must not be used.
+  - Every form is a parenthesized S-expression; every `(` must have a matching `)`, and the outermost `believe`/`ask` closes last. Whitespace between tokens is free.
+  - 'Copulas take exactly two arguments: `(inherit S P)`, `(similar S P)`, `(imply A B)`, `(equiv A B)`. The arguments of `imply` and `equiv` must themselves be statements: `(imply (inherit $1 "teacher") (inherit $1 "employed"))`.'
+  - 'Statement connectors: `(and A B)` and `(or A B)` take exactly two statement arguments — nest for more: `(and A (and B C))`. `(not A)` takes exactly one. Any of them may be an argument of `imply`/`equiv`: `(imply (and (inherit $1 "a") (inherit $1 "b")) (inherit $1 "c"))`.'
+  - 'Term connectors: `(product a b)`, `(ext-inter a b)`, `(int-inter a b)`, `(ext-diff a b)`, `(int-diff a b)` take exactly two terms — nest for more: `(product a (product b c))`. `(ext-set a ...)` and `(int-set a ...)` take one or more terms.'
+  - 'A relation between terms is a product inheriting the relation name: `(inherit (product (ext-set "Kobe") (ext-set "Payton")) "mentor")`.'
+  - 'Atomic terms are double-quoted string literals: `"teacher"`, never bare `teacher`. Inside the quotes use only letters, digits, and underscores — no spaces, hyphens, dots, or other punctuation — and at most 31 characters (longer names are silently truncated). Join multi-word concepts with underscores: `"study_marine_ecosystems"`. Drop titles and honorifics: `Dr. Kobe` becomes `(ext-set "Kobe")`.'
+  - 'Named individuals are always one-element extensional sets: `(inherit (ext-set "Kobe") "teacher")`. A property may be an intensional set: `(inherit (ext-set "Kobe") (int-set "tall"))`.'
+  - 'Variables are unquoted: a sigil followed by a number or name. `$1` independent (universal-like: ''for all'', ''anyone who'', ''every''), `#1` dependent (existential-like: ''someone'', ''there is''), `?1` query (an unknown asked about with `ask`). Use the same variable for the same entity throughout one form; at most 9 variables of each kind per form. Variables appear only inside statements: `(believe (imply (inherit $1 "teacher") (inherit $1 "employed")))`.'
+  - Do not attach `:truth F C`, tense keywords (`:now`, `:past`, `:future`), `:dt`, `seq`, or `predict` unless the text is explicitly about timing or degrees of certainty.
+  - 'A question uses the same statement grammar under `ask`: `(ask (inherit (ext-set "Kobe") "teacher"))`, `(ask (not (inherit (ext-set "Kobe") "teacher")))`, `(ask (imply (inherit (ext-set "Kobe") "teacher") (inherit (ext-set "Kobe") "employed")))`, `(ask (inherit ?1 "teacher"))`.'
+
+entities:
+  term:
+    description: A word (constant) or variable that represents an arbitrary concept or object in the knowledge domain.
+    syntax: '"word"'
+  variable:
+    description: 'A placeholder for an arbitrary term. (note: the term in the syntax is not necessarily associated with a term of the same name)'
+    syntax:
+    - $term1
+    - '#term2'
+    - ?term3
+  independent-variable:
+    description: A placeholder for any arbitrary term.
+    syntax: $term
+  dependent-variable:
+    description: A placeholder for an arbitrary term that depends on further context.
+    syntax: '#term'
+  query-variable:
+    description: A placeholder for an arbitrary term that is answered with a constant term in the context of a query.
+    syntax: ?term
+  copula:
+    description: A symbol that connects two terms in a statement, indicating a relationship or property.
+    syntax: (inherit "term1" "term2")
+  statement:
+    description: A combination of terms, variables, copulas, and/or conjunctions. Statements are wrapped in angle brackets in Narsese, and parentheses in DriftScript.
+    syntax:
+    - (inherit $term1 "term2")
+    - '(inherit (product #term1 "term2") "term3")'
+    - (and (inherit ?term1 "term2") (inherit (product "term1" "term2") "term3"))
+  sentence:
+    description: A combination of statements and punctuation, and optionally a tense.
+    syntax:
+    - (believe (statement1))
+    - (ask (statement3))
+  judgement:
+    description: A sentence that expresses a belief.
+    syntax: (believe (statement1))
+  question:
+    description: A sentence that queries the truth-value of a statement or query-variable.
+    syntax: (ask statement1)
+
+copulas:
+  inheritance:
+    description: Indicates that the subject term is a subset or instance of the predicate term.
+    syntax: (inherit "term1" "term2")
+  similarity:
+    description: Indicates that the subject term is similar to the predicate term.
+    syntax: (similar "term1" "term2")
+  implication:
+    description: Indicates that if the subject term is true, then the predicate term is also true.
+    syntax: (imply "term1" "term2")
+  equivalence:
+    description: Indicates that the subject term and the predicate term are logically equivalent.
+    syntax: (equiv "term1" "term2")
+
+term-connectors:
+  extensional-set:
+    arity: 1+
+    description: A set of terms that are considered together as a group.
+    syntax: (ext-set "term1" "term2" ...)
+  intensional-set:
+    arity: 1+
+    description: A set of terms that share a common property or characteristic.
+    syntax: (int-set "term1" "term2" ...)
+  extensional-intersection:
+    arity: 2
+    description: An intersection of extensional sets, containing terms common to both sets.
+    syntax: (ext-inter "term1" "term2")
+  intensional-intersection:
+    arity: 2
+    description: An intersection of intensional sets, containing terms common to all sets.
+    syntax: (int-inter "term1" "term2")
+  extensional-difference:
+    arity: 2
+    description: A difference of extensional sets, containing terms in the first set but not in the second.
+    syntax: (ext-diff "term1" "term2")
+  intensional-difference:
+    arity: 2
+    description: A difference of intensional sets, containing terms in the first set but not in the second.
+    syntax: (int-diff "term1" "term2")
+  product:
+    arity: 2
+    description: A product of terms, representing an ordered pairing of the terms (nest for more than two).
+    syntax: (product "term1" "term2")
+
+statement-conjunctions:
+  negation:
+    arity: 1
+    description: A logical NOT operation on a statement.
+    syntax: (not (statement))
+  conjunction:
+    arity: 2
+    description: A logical AND operation between two statements.
+    syntax: (and (statement1) (statement2))
+  disjunction:
+    arity: 2
+    description: A logical OR operation between two statements.
+    syntax: (or (statement1) (statement2))
+  sequential:
+    arity: 2-3
+    description: A logical SEQUENTIAL operation between two or three statements, indicating that the first statement occurs before the second and the second before the third if present.
+    syntax:
+    - (seq (statement1) (statement2))
+    - (seq (statement1) (statement2) (statement3))

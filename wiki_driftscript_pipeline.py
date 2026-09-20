@@ -68,8 +68,8 @@ def setup_context_cache(topic: str, logic_objects_path: List[str], ttl=1200) -> 
         except Exception as check_err:
             print(f"Existing cache expired or invalid ({check_err}). Recreating a new one...")
             
-    pdf_path = os.path.join(script_dir, "finetuneData", "DriftScript.pdf")
-    cheatsheet_path = os.path.join(script_dir, "finetuneData", "DriftScript_CheatSheet.md")
+    pdf_path = os.path.join(script_dir, "papers", "DriftScript.pdf")
+    cheatsheet_path = os.path.join(script_dir, "context", "driftscript_cheatsheet.md")
     
     if not os.path.exists(pdf_path) or not os.path.exists(cheatsheet_path):
         raise FileNotFoundError(f"Setup reference files not found ({pdf_path} or {cheatsheet_path}).")
@@ -221,7 +221,7 @@ def main():
         'gemini_api_calls': []
     }
     if len(sys.argv) < 2:
-        print("Usage: python driftscript_pipeline.py <Wikipedia_Topic>")
+        print("Usage: python wiki_driftscript_pipeline.py <Wikipedia_Topic>")
         sys.exit(1)
         
     topic = sys.argv[1]

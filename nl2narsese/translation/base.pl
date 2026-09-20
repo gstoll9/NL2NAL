@@ -79,3 +79,22 @@ advcl_reason(T):- member(T, [because, since, due]).
 advcl_manner(T):- member(T, [like]).
 
 advcl_comparison(T):- member(T, [as]).
+
+% quantifier_pronoun(T) - an indefinite pronoun that introduces a NAL
+% variable rather than a named constant: "someone", not a specific person.
+% Negative-existential pronouns (nobody, no one, nothing) are deliberately
+% excluded - see translate.pl's assign_quantifier_vars/1 for why.
+quantifier_pronoun(someone). quantifier_pronoun(somebody).
+quantifier_pronoun(anyone). quantifier_pronoun(anybody).
+quantifier_pronoun(everyone). quantifier_pronoun(everybody).
+quantifier_pronoun(something). quantifier_pronoun(anything). quantifier_pronoun(everything).
+
+% anaphoric_pronoun(T) - a pronoun that, later in the same sentence, can
+% refer back to a quantifier_pronoun/1 antecedent ("...then THEY..."). Only
+% resolved to a variable when a quantifier is actually in scope (see
+% assign_quantifier_vars/1); otherwise these fall through to their existing
+% word_to_term/4 handling unchanged.
+anaphoric_pronoun(they). anaphoric_pronoun(them). anaphoric_pronoun(their). anaphoric_pronoun(theirs).
+anaphoric_pronoun(he). anaphoric_pronoun(him). anaphoric_pronoun(his).
+anaphoric_pronoun(she). anaphoric_pronoun(her). anaphoric_pronoun(hers).
+anaphoric_pronoun(it). anaphoric_pronoun(its).

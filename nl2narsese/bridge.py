@@ -21,6 +21,7 @@ import atexit
 import json
 import os
 import queue
+import re
 import subprocess
 import sys
 import threading
@@ -186,8 +187,12 @@ def judgment_to_driftscript(judgment: dict) -> str:
     advcl/3 can produce (`{"antecedent": {...}, "consequent": {...}, "freq": F,
     "conf": C}` - two nested subject/predicate relations, not the ordinary
     top-level subject/predicate a single inherit relation has) by compiling
-    to DriftScript's `(imply ...)` connector; everything else is delegated
-    unchanged to english_nal_bridge.judgment_to_driftscript.
+    to DriftScript's `(imply ...)` connector, and the disjunction-shaped judgment
+    translation/sentences_to_judgments.pl's copular/4 can produce (`{"subject":
+    ..., "predicate_a": ..., "predicate_b": ..., "exclusive": bool, "freq": F,
+    "conf": C}` - one subject, two predicates - for "X is A or B") by compiling
+    to `(or ...)`, or `(and (or ...) (not (and ...)))` for "but not both".
+    Everything else is delegated unchanged to english_nal_bridge.judgment_to_driftscript.
     """
     if "antecedent" in judgment and "consequent" in judgment:
         antecedent = _compile_relation(
@@ -197,8 +202,52 @@ def judgment_to_driftscript(judgment: dict) -> str:
             judgment["consequent"]["subject"], judgment["consequent"]["predicate"]
         )
         freq, conf = judgment["freq"], judgment["conf"]
-        return f"(believe (imply {antecedent} {consequent}) :truth {freq} {conf})"
-    return _base_judgment_to_driftscript(judgment)
+        statement = f"(believe (imply {antecedent} {consequent}) :truth {freq} {conf})"
+    elif "predicate_a" in judgment and "predicate_b" in judgment:
+        # Built from two full (inherit ...) relations sharing one subject, rather than a
+        # term-level union of the two predicates: DriftScript has no such union connector
+        # (only ext-inter/int-inter, which mean the opposite -- membership in *both*), and
+        # `or` over statements is exactly what the cheatsheet's own worked example ("if
+        # anything is a bird, then it is an animal" style disjunction) uses.
+        relation_a = _compile_relation(judgment["subject"], judgment["predicate_a"])
+        relation_b = _compile_relation(judgment["subject"], judgment["predicate_b"])
+        disjunction = f"(or {relation_a} {relation_b})"
+        if judgment.get("exclusive"):
+            # DriftScript has no xor connector; "A or B, but not both" is the standard
+            # Boolean expansion over the two it does have. Confirmed this still supports
+            # disjunctive syllogism end-to-end (NOT A, (A xor B) |- B), not just that it
+            # compiles -- the extra (not (and ...)) conjunct doesn't block NARS from using
+            # the (or ...) half on its own.
+            disjunction = f"(and {disjunction} (not (and {relation_a} {relation_b})))"
+        freq, conf = judgment["freq"], judgment["conf"]
+        statement = f"(believe {disjunction} :truth {freq} {conf})"
+    else:
+        statement = _base_judgment_to_driftscript(judgment)
+    if judgment.get("question"):
+        return _as_query(statement)
+    return statement
+
+
+_BELIEF_RE = re.compile(r"^\(believe\s+(?P<term>.+?)\s*:truth\s+[\d.]+\s+[\d.]+\)$", re.S)
+
+
+def _as_query(statement: str) -> str:
+    """Turns a compiled belief into DriftScript's query form.
+
+    The judgment builders only ever produce `(believe ...)`; an interrogative
+    sentence differs from its declarative twin in speech act, not in term, so
+    the query is that same statement re-wrapped rather than compiled a second
+    way. `(ask ...)` is what the driftscript compiler turns into Narsese's
+    trailing `?`, which is what makes an engine answer rather than be told.
+
+    A statement that somehow isn't belief-shaped is returned unchanged: losing
+    the interrogative marking degrades the row to the old behaviour rather than
+    failing the whole translation.
+    """
+    match = _BELIEF_RE.match(statement.strip())
+    if not match:
+        return statement
+    return f"(ask {match.group('term')})"
 
 
 def translate_sentence(text: str) -> List[str]:
@@ -209,12 +258,12 @@ def translate_sentence(text: str) -> List[str]:
     return [judgment_to_driftscript(j) for j in judgments]
 
 
-def translate_sentence_to_narsese(text: str) -> List[str]:
+def nl_to_narsese(text: str) -> List[str]:
     """Translates one English sentence all the way to raw Narsese: through
     nl2narsese's Prolog rewrite to DriftScript (english_nal_bridge's
     compiler, reused as-is), then through the DriftNARS `driftscript`
     binary."""
-    from driftscript_pipeline import validate_driftscript
+    from wiki_driftscript_pipeline import validate_driftscript
 
     statements = translate_sentence(text)
     if not statements:
@@ -223,3 +272,18 @@ def translate_sentence_to_narsese(text: str) -> List[str]:
     if not valid:
         raise TranslationError(f"DriftScript -> Narsese compilation failed: {output}")
     return [line for line in output.strip().splitlines() if line]
+
+def nl_to_narsese_ds(text: str) -> Tuple[List[str], List[str]]:
+    """Translates one English sentence all the way to raw Narsese: through
+    nl2narsese's Prolog rewrite to DriftScript (english_nal_bridge's
+    compiler, reused as-is), then through the DriftNARS `driftscript`
+    binary."""
+    from wiki_driftscript_pipeline import validate_driftscript
+
+    statements = translate_sentence(text)
+    if not statements:
+        return [], []
+    valid, output = validate_driftscript(statements)
+    if not valid:
+        raise TranslationError(f"DriftScript -> Narsese compilation failed: {output}")
+    return [line for line in output.strip().splitlines() if line], statements

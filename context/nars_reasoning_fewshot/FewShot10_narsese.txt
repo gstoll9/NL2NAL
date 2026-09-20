@@ -1,0 +1,200 @@
+user:
+Translate the following text into Narsese:
+Jasiah values creativity. Anyone who loves drawings and values creativity is artistic. Jones loves drawings. Jasiah loves drawings.
+
+assistant:
+<{Jasiah} --> values_creativity>.
+<($1 --> loves_drawings && $1 --> values_creativity) ==> <$1 --> artistic>>>.
+<{Jones} --> loves_drawings>.
+<{Jasiah} --> loves_drawings>.
+
+user:
+Translate the following question into Narsese:
+Jasiah is not innovative.
+
+assistant:
+(-- <{Jasiah} --> innovative>)?
+
+user:
+Translate the following text into Narsese:
+Ben either grows Ribier grapes or produces exquisite wines (or both). Zaid does not grow Ribier grapes. Zaid either grows Ribier grapes or produces exquisite wines (or both).
+
+assistant:
+<(-- <{Ben} --> grows_Ribier_grapes>) ==> <{Ben} --> produces_exquisite_wines>>>.
+<(-- <{Ben} --> produces_exquisite_wines>) ==> <{Ben} --> grows_Ribier_grapes>>>.
+(-- <{Zaid} --> grows_Ribier_grapes>).
+<(-- <{Zaid} --> grows_Ribier_grapes>) ==> <{Zaid} --> produces_exquisite_wines>>>.
+<(-- <{Zaid} --> produces_exquisite_wines>) ==> <{Zaid} --> grows_Ribier_grapes>>>.
+
+user:
+Translate the following question into Narsese:
+Zaid produces exquisite wines.
+
+assistant:
+<{Zaid} --> produces_exquisite_wines>?
+
+user:
+Translate the following text into Narsese:
+Brooklyn is creative. If Brooklyn designs unique pieces or showcases her work publicly, then she can achieve fame. Brooklyn is ambitious. If Brooklyn is ambitious, then she displays her talent and achieves fame. If Brooklyn is creative, then she can either achieve fame or influence others, but not both.
+
+assistant:
+<{Brooklyn} --> creative>.
+<<{Brooklyn} --> design_unique_pieces> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> showcase_work_publicly> ==> <{Brooklyn} --> achieve_fame>.
+<{Brooklyn} --> ambitious>.
+<<{Brooklyn} --> ambitious> ==> <{Brooklyn} --> display_talent>.
+<<{Brooklyn} --> ambitious> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> achieve_fame> ==> (-- <{Brooklyn} --> influence_others>)>.
+<<{Brooklyn} --> influence_others> ==> (-- <{Brooklyn} --> achieve_fame>)>.
+<<{Brooklyn} --> creative> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> creative> ==> <{Brooklyn} --> influence_others>.
+
+user:
+Translate the following question into Narsese:
+Brooklyn does not influence others.
+
+assistant:
+(-- <{Brooklyn} --> influence_others>)?
+
+user:
+Translate the following text into Narsese:
+Charles shows affection to an animal. If Charles shows affection to an animal, then he has a pet. For every human, either they have a pet or they do not have a pet, but not both.
+
+assistant:
+<{Charles} --> shows_affection>.
+<<{Charles} --> shows_affection> ==> <{Charles} --> has_a_pet>.
+<<$1 --> has_a_pet> ==> (-- <$1 --> does_not_have_a_pet>)>.
+<<$1 --> does_not_have_a_pet> ==> (-- <$1 --> has_a_pet>)>.
+
+user:
+Translate the following question into Narsese:
+Charles does not have a pet.
+
+assistant:
+<{Charles} --> does_not_have_a_pet>?
+
+user:
+Translate the following text into Narsese:
+Cakes digs often. Cakes does not jump high. Cakes is playful. Any cat that claws deeply or runs wildly can destroy a garden. If Cakes is playful, then he either destroys the garden or damages property, but not both. Kye steals food. If Miley is playful, then he either destroys the garden or damages property, but not both. Miley does not jump high. Any cat that digs often or jumps high can destroy the garden.
+
+assistant:
+<{Cakes} --> digs_often>.
+(-- <{Cakes} --> jumps_high>).
+<{Cakes} --> is_playful>.
+<<$1 --> claws_deep> ==> <$1 --> destroys_garden>.
+<<$1 --> runs_wildly> ==> <$1 --> destroys_garden>.
+<<{Cakes} --> destroys_garden> ==> (-- <{Cakes} --> damages_property>)>.
+<<{Cakes} --> damages_property> ==> (-- <{Cakes} --> destroys_garden>)>.
+<<{Cakes} --> is_playful> ==> <{Cakes} --> destroys_garden>.
+<<{Cakes} --> is_playful> ==> <{Cakes} --> damages_property>.
+<{Kye} --> steals_food>.
+<<{Miley} --> destroys_garden> ==> (-- <{Miley} --> damages_property>)>.
+<<{Miley} --> damages_property> ==> (-- <{Miley} --> destroys_garden>)>.
+<<{Miley} --> is_playful> ==> <{Miley} --> destroys_garden>.
+<<{Miley} --> is_playful> ==> <{Miley} --> damages_property>.
+(-- <{Miley} --> jumps_high>).
+<<$1 --> digs_often> ==> <$1 --> destroys_garden>.
+<<$1 --> jumps_high> ==> <$1 --> destroys_garden>.
+
+user:
+Translate the following question into Narsese:
+If Cakes steals food or damages property, then he denies responsibility.
+
+assistant:
+<<{Cakes} --> steals_food> ==> <{Cakes} --> denies_responsibility>?
+
+user:
+Translate the following text into Narsese:
+Tommy has a thick fleece. For all sheep, if they have a thick fleece, then they can stay warm.
+
+assistant:
+<{Tommy} --> have_thick_fleece>.
+<<$1 --> have_thick_fleece> ==> <$1 --> stay_warm>.
+
+user:
+Translate the following question into Narsese:
+Tommy can stay warm.
+
+assistant:
+<{Tommy} --> stay_warm>?
+
+user:
+Translate the following text into Narsese:
+Dr. Harry does not make innovative discoveries. Dr. Kaylee does not receive accolades. If Dr. Kaylee publishes breakthrough research, then she is a renowned virologist. If Dr. Kaylee contributes to her field, then she either receives accolades or is a renowned virologist (or both). Kaylee contributes to her field. Dr. Kaylee does not make innovative discoveries. For all scientists, if someone is a renowned virologist, then they either make innovative discoveries or save countless lives (or both).
+
+assistant:
+(-- <{Harry} --> make_innovative_discoveries>).
+(-- <{Kaylee} --> receive_accolades>).
+<<{Kaylee} --> publish_breakthrough_research> ==> <{Kaylee} --> renowned_virologist>.
+<<{Kaylee} --> contribute_to_field> ==> <{Kaylee} --> receive_accolades>.
+<<{Kaylee} --> contribute_to_field> ==> <{Kaylee} --> renowned_virologist>.
+<{Kaylee} --> contribute_to_field>.
+(-- <{Kaylee} --> make_innovative_discoveries>).
+<<$1 --> renowned_virologist> ==> <$1 --> make_innovative_discoveries>.
+<<$1 --> renowned_virologist> ==> <$1 --> save_countless_lives>.
+
+user:
+Translate the following question into Narsese:
+Dr. Kaylee saves countless lives.
+
+assistant:
+<{Kaylee} --> save_countless_lives>?
+
+user:
+Translate the following text into Narsese:
+Madisyn is experienced. Madisyn is not disciplined. Madisyn loves risk or is adventurous. If Madisyn is experienced, then she is either disciplined or adventurous (but not both).
+
+assistant:
+<{Madisyn} --> is_experienced>.
+(-- <{Madisyn} --> is_disciplined>).
+<(-- <{Madisyn} --> loves_risk>) ==> <{Madisyn} --> adventurous>>>.
+<(-- <{Madisyn} --> adventurous>) ==> <{Madisyn} --> loves_risk>>>.
+<<{Madisyn} --> is_disciplined> ==> (-- <{Madisyn} --> adventurous>)>.
+<<{Madisyn} --> adventurous> ==> (-- <{Madisyn} --> is_disciplined>)>.
+<<{Madisyn} --> is_experienced> ==> <{Madisyn} --> is_disciplined>.
+<<{Madisyn} --> is_experienced> ==> <{Madisyn} --> adventurous>.
+
+user:
+Translate the following question into Narsese:
+Madisyn is not dedicated.
+
+assistant:
+(-- <{Madisyn} --> dedicated>)?
+
+user:
+Translate the following text into Narsese:
+Mae is monolingual. Mae is not multilingual. If Mae is either multilingual or monolingual (but not both), then she is culturally sensitive. Kendra is monolingual.
+
+assistant:
+<{Mae} --> monolingual>.
+(-- <{Mae} --> multilingual>).
+<<{Mae} --> multilingual> ==> (-- <{Mae} --> monolingual>)>.
+<<{Mae} --> monolingual> ==> (-- <{Mae} --> multilingual>)>.
+<<{Mae} --> multilingual> ==> <{Mae} --> culturally_sensitive>.
+<<{Mae} --> monolingual> ==> <{Mae} --> culturally_sensitive>.
+<{Kendra} --> monolingual>.
+
+user:
+Translate the following question into Narsese:
+Mae is culturally sensitive.
+
+assistant:
+<{Mae} --> culturally_sensitive>?
+
+user:
+Translate the following text into Narsese:
+Samara is not a respected gamer. Felix is a popular online gamer. If Felix is a popular online gamer, then he is a skilled streamer. Samara is a popular online gamer.
+
+assistant:
+(-- <{Samara} --> respected_gamer>).
+<{Felix} --> popular_online>.
+<<{Felix} --> popular_online> ==> <{Felix} --> skilled_streamer>.
+<{Samara} --> popular_online>.
+
+user:
+Translate the following question into Narsese:
+Felix is not a knowledgeable guide.
+
+assistant:
+(-- <{Felix} --> knowledgeable_guide>)?
+

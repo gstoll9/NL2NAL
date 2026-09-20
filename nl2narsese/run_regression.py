@@ -28,7 +28,10 @@ _PROJECT_ROOT = os.path.dirname(_SCRIPT_DIR)
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
-from nal_nlp_pipeline import DEFAULT_SENTENCES  # noqa: E402
+try:  # the harness was renamed; keep working against either name
+    from english_nal_pipeline import DEFAULT_SENTENCES  # noqa: E402
+except ModuleNotFoundError:  # pragma: no cover - pre-rename checkouts
+    from nal_nlp_pipeline import DEFAULT_SENTENCES  # noqa: E402
 
 import bridge  # noqa: E402
 from bridge import TranslationError  # noqa: E402
@@ -49,7 +52,7 @@ def run_cases(cases: list[tuple[str, str]], baseline: dict) -> dict:
         base = baseline.get(case)
         print(f"=== [{case}] {sentence}", flush=True)
         try:
-            narsese = bridge.translate_sentence_to_narsese(sentence)
+            narsese = bridge.nl_to_narsese(sentence)
             results[case] = {"sentence": sentence, "status": "pass", "narsese": narsese}
             print("  PASS:", narsese, flush=True)
             if base is not None and base["status"] == "pass":

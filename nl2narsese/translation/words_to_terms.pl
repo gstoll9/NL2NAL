@@ -36,6 +36,15 @@ instance(Dict, Deps, WordWithPos, Term):- is_category(Dict, WordWithPos, noun),
                                                 lemma(Word, Lemma),
                                                 assert(judgment(inheritance(Term, Lemma), [1, 0.9])).
 
+% A word position assigned a quantifier variable by translate.pl's
+% assign_quantifier_vars/1 (a quantifier pronoun itself, e.g. "someone-2", or
+% a later anaphoric back-reference, e.g. "they-11") always compiles to that
+% variable, regardless of category -- checked first so it pre-empts every
+% other clause below, including the hardcoded pronoun clauses that would
+% otherwise turn an anaphoric "they"/"he"/"it" into an unrelated constant.
+word_to_term(_, _, WordWithPos, Term):- ground(WordWithPos),
+                                        quantifier_var(WordWithPos, Term), !.
+
 word_to_term(_, _, Word, Term):- ground(Word), Word = 'PERSON', Term = 'person.n.01', !;
                                           ground(Word), Word = 'ORGANIZATION', Term = 'organization.n.01', !;
                                           ground(Word), Word = 'DATE', Term = 'calendar day.n.01', !;
@@ -158,6 +167,63 @@ ap_mod(Dict, Deps, Core, Terms):- is_category(Dict, Core, adjective),
                                    find_dep_no_cut(Deps, 'advmod', Core, Mod2)),
                                   word_pos(Mod2, Mod2P, N),
                                   atomic_list_concat(['[', Mod2P, '-', N, ' ', Core, ']'], Terms).
+
+% --- Negation -------------------------------------------------------------
+%
+% The parser attaches sentential negation as an ordinary advmod
+% (`advmod(academic-6, not-3)` for "Watson is not a traditional academic"), and
+% the modifier chains above then lose it in two different ways. A noun core whose
+% amod matches first cuts before np_mod/4's advmod disjunct is ever reached, so
+% the negation is dropped silently and the sentence asserts its own opposite. An
+% adjective core whose only modifier is the negation reaches ap_mod/4's second
+% branch and builds `[not-3 happy-4]`, which puts the negation *inside* a single
+% property and displaces the adjective outright.
+%
+% vp_mod/4 already encodes a verb's advmod as `verb & [adv]`, and for "not" that
+% intersection is exactly the shape english_nal_bridge's _extract_negation/1
+% recognizes and lifts back out into a real NAL negation. So rather than teach
+% every modifier chain about negation, it is detected once here: the term is
+% rebuilt from a dependency list with that one triplet removed, then the negation
+% is re-attached in the same `& [not]` shape. Removing the triplet is what keeps
+% the chains untouched -- they never see the negation, so a negated phrase takes
+% exactly the path its positive counterpart takes, and the recursive call cannot
+% loop because the list it recurses on is strictly shorter.
+%
+% The marker goes on the *end* because _parse_term/1 builds intersections
+% left-associatively: `A & B & [not]` parses as `(A & B) & [not]`, putting the
+% negation at the top-level right where _extract_negation/1 looks for it.
+%
+% Only adverbial negation is handled. Determiner negation ("no student passed")
+% is a quantifier rather than a propositional negation and arrives as a `det`
+% dependency; treating it as one would be wrong, so it is left alone.
+negation_word(not).
+negation_word('n\'t').
+negation_word(never).
+
+negation_advmod(Deps, Core, Neg):- find_dep_no_cut(Deps, advmod, Core, Neg),
+                                   word_pos(Neg, Word, _),
+                                   downcase_atom(Word, Lower),
+                                   negation_word(Lower), !.
+
+is_negation_triplet(Core, Neg, Triplet):- triplet(Triplet, HeadWord, HeadPos, advmod, DepWord, DepPos),
+                                          atomic_list_concat([HeadWord, '-', HeadPos], Core),
+                                          atomic_list_concat([DepWord, '-', DepPos], Neg).
+
+% The marker is normalized to `[not-N]` whatever word triggered it, because
+% _extract_negation/1 downstream matches the literal word "not" -- emitting
+% `[never-3]` would leave the judgment asserting its positive with a "never"
+% property attached, which is the failure this whole block exists to fix.
+% Normalizing here rather than widening the Python matcher keeps the change
+% inside this rewrite: english_nal_bridge is shared with the vendored backend.
+% "never" therefore loses its temporal reading and keeps only its polarity;
+% "never P" entails "not P", so the judgment stays sound, just weaker.
+phrase(Dict, Deps, Core, Terms):- ground(Core),
+                                  negation_advmod(Deps, Core, Neg),
+                                  exclude(is_negation_triplet(Core, Neg), Deps, PositiveDeps),
+                                  phrase(Dict, PositiveDeps, Core, PositiveT),
+                                  word_pos(Neg, _, NegPos),
+                                  atomic_list_concat(['[not-', NegPos, ']'], NegT),
+                                  atomic_list_concat([PositiveT, ' & ', NegT], Terms), !.
 
 phrase(Dict, Deps, Core, Terms):- ground(Core),
                                   np_mod(Dict, Deps, Core, Terms), !;

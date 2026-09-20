@@ -6,3 +6,12 @@ bin/
 /english-nal/
 .DS_Store
 /benchmarks/triviaqa-rc/
+/NL2Logic-main/
+/nl2narsese/
+/OpenNARS-for-Applications/
+/phi2/
+.env
+.gemini_cache_state.json
+.claude/worktrees/
+/benchmarks/NARS-Reasoning/
+/benchmarks/SQuAD/*.json

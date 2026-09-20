@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(SCRIPT_DIR, "NL2Logic-main"))
 
 from pipeline import Pipeline
 from ast_rl import to_driftscript
-from driftscript_pipeline import validate_driftscript
+from wiki_driftscript_pipeline import validate_driftscript
 
 DEFAULT_SENTENCES = [
     "Alice sings.",

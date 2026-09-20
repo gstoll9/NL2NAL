@@ -14,7 +14,7 @@ from google.genai import types
 from dotenv import load_dotenv
 import subprocess
 from wikiScraper import full_parse_wikipedia
-from driftscript_pipeline import setup_context_cache, validate_driftscript, append_to_jsonl, DriftScriptOutput
+from wiki_driftscript_pipeline import setup_context_cache, validate_driftscript, append_to_jsonl, DriftScriptOutput
 
 model = "gemini-3.5-flash"
 

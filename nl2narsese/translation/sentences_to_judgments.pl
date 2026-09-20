@@ -330,6 +330,54 @@ passive_to_judgment(Dict, Deps, Action, inheritance(SubjectT, PredicateT)):- not
                                                                      % predicate inheritance analysis
                                                                      phrase(Dict, Deps, Action, PredicateT).
 
+% Predicate-position disjunction: "Watson is A or B[, but not both]". The parser
+% attaches the second disjunct via conj:or on the (first) predicate's head, with
+% an optional cc:preconj 'either' (not itself required - a bare "X is A or B"
+% produces the same conj:or) and an optional conj:negcc 'both' marking
+% exclusivity ("but not both"). No branch of copular/4 inspects conj:or, so the
+% entire second disjunct - and the disjunction itself - was silently dropped:
+% "Watson is either a traditional academic or a great professor, but not both"
+% compiled to a bare "Watson is a traditional academic", asserting one arbitrary
+% disjunct as settled fact and discarding "or a great professor, but not both"
+% completely.
+%
+% This is a deliberately STANDALONE predicate, not a leading clause of copular/4
+% itself, and is only ever called once, from sentence_to_judgment/3's top-level
+% dispatch below - not from anywhere inside copular/4's own body. copular/4 is
+% one node of a mutual-recursion cluster with find_csubj/4 (copular/4 calls
+% find_csubj/4 for a clausal subject; find_csubj/4 calls back into copular/4 for
+% the embedded clause; see dependency_categories.pl's find_csubj/4 and this
+% file's Bug 2 fix in ../README.md for the same cluster's prior fragility) that
+% has no recursion-depth or visited-node guard. Adding this as a leading
+% copular/4 clause instead - tried first at every recursive re-entry, not just
+% the top level - reintroduced exactly that: a sentence combining an advcl with
+% a disjunction in its consequent went from translating in 11s to exceeding the
+% 60s server timeout, confirmed by reverting only that one clause and re-timing.
+% Keeping it out of copular/4 entirely removes the added choice point from every
+% level of the recursion; the trade-off is that a disjunction nested inside an
+% advcl/ccomp/xcomp's embedded clause (rather than sitting at the sentence's own
+% root) is not specially handled and keeps collapsing to one arbitrary disjunct,
+% same as before this fix - a known, narrower scope, not a crash.
+%
+% Both disjuncts are built via phrase/4, the same modifier-composing machinery
+% copular/4's own branches already use for the single-predicate case, so "a
+% traditional academic" (with its amod) and "a great professor" (with its own)
+% each keep their full modifier chain rather than reducing to a bare head noun.
+copular_disjunction(Dict, Deps, Predicate, disjunction(SubjectT, PredicateAT, PredicateBT, Exclusive)):-
+                                                                   find_dep_no_cut(Deps, cop, Predicate, _),
+                                                                   not(find_dep_no_cut(Deps, ccomp, Predicate, _)),
+                                                                   not(find_dep_no_cut(Deps, xcomp, Predicate, _)),
+                                                                   find_dep_no_cut(Deps, 'conj:or', Predicate, SecondPredicate),
+                                                                   phrase(Dict, Deps, Predicate, PredicateAT),
+                                                                   phrase(Dict, Deps, SecondPredicate, PredicateBT),
+                                                                   ( find_dep_no_cut(Deps, 'conj:negcc', Predicate, _)
+                                                                   -> Exclusive = true
+                                                                   ;  Exclusive = false
+                                                                   ),
+                                                                   (find_csubj(Dict, Deps, Predicate, SubjectT);
+                                                                    find_nsubj(Deps, Predicate, Subj),
+                                                                    phrase(Dict, Deps, Subj, SubjectT)), !.
+
 copular(Dict, Deps, Predicate, inheritance(SubjectT, PredicateT)):- % adjective relation
                                                                    find_dep_no_cut(Deps, cop, Predicate, _),
 								     not(find_dep_no_cut(Deps, ccomp, Predicate, _)),
@@ -448,6 +496,7 @@ sentence_to_judgment(Dict, Deps, judgment(Inheritance, [1,0.9])):- member(Root, 
 							   obl_loc_temp(Dict, Deps, Head, Inheritance), !;
 							   active_to_judgment(Dict, Deps, Head, Inheritance), !;
                                                            passive_to_judgment(Dict, Deps, Head, Inheritance), !;
+                                                           copular_disjunction(Dict, Deps, Head, Inheritance), !;
                                                            copular(Dict, Deps, Head, Inheritance), !;
                                                            expletive(Dict, Deps, Head, Inheritance)).
 

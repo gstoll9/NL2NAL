@@ -1,0 +1,27 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "reasoning-dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "dashboard/nars_reasoning_dashboard.py",
+        "--serve",
+        "--port",
+        "8123"
+      ],
+      "port": 8123
+    },
+    {
+      "name": "timing-dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "dashboard/nars_timing_dashboard.py",
+        "--serve",
+        "--port",
+        "8124"
+      ],
+      "port": 8124
+    }
+  ]
+}

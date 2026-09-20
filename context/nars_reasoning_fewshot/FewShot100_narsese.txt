@@ -1,0 +1,2070 @@
+user:
+Translate the following text into Narsese:
+Jasiah values creativity. Anyone who loves drawings and values creativity is artistic. Jones loves drawings. Jasiah loves drawings.
+
+assistant:
+<{Jasiah} --> values_creativity>.
+<($1 --> loves_drawings && $1 --> values_creativity) ==> <$1 --> artistic>>>.
+<{Jones} --> loves_drawings>.
+<{Jasiah} --> loves_drawings>.
+
+user:
+Translate the following question into Narsese:
+Jasiah is not innovative.
+
+assistant:
+(-- <{Jasiah} --> innovative>)?
+
+user:
+Translate the following text into Narsese:
+Ben either grows Ribier grapes or produces exquisite wines (or both). Zaid does not grow Ribier grapes. Zaid either grows Ribier grapes or produces exquisite wines (or both).
+
+assistant:
+<(-- <{Ben} --> grows_Ribier_grapes>) ==> <{Ben} --> produces_exquisite_wines>>>.
+<(-- <{Ben} --> produces_exquisite_wines>) ==> <{Ben} --> grows_Ribier_grapes>>>.
+(-- <{Zaid} --> grows_Ribier_grapes>).
+<(-- <{Zaid} --> grows_Ribier_grapes>) ==> <{Zaid} --> produces_exquisite_wines>>>.
+<(-- <{Zaid} --> produces_exquisite_wines>) ==> <{Zaid} --> grows_Ribier_grapes>>>.
+
+user:
+Translate the following question into Narsese:
+Zaid produces exquisite wines.
+
+assistant:
+<{Zaid} --> produces_exquisite_wines>?
+
+user:
+Translate the following text into Narsese:
+Brooklyn is creative. If Brooklyn designs unique pieces or showcases her work publicly, then she can achieve fame. Brooklyn is ambitious. If Brooklyn is ambitious, then she displays her talent and achieves fame. If Brooklyn is creative, then she can either achieve fame or influence others, but not both.
+
+assistant:
+<{Brooklyn} --> creative>.
+<<{Brooklyn} --> design_unique_pieces> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> showcase_work_publicly> ==> <{Brooklyn} --> achieve_fame>.
+<{Brooklyn} --> ambitious>.
+<<{Brooklyn} --> ambitious> ==> <{Brooklyn} --> display_talent>.
+<<{Brooklyn} --> ambitious> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> achieve_fame> ==> (-- <{Brooklyn} --> influence_others>)>.
+<<{Brooklyn} --> influence_others> ==> (-- <{Brooklyn} --> achieve_fame>)>.
+<<{Brooklyn} --> creative> ==> <{Brooklyn} --> achieve_fame>.
+<<{Brooklyn} --> creative> ==> <{Brooklyn} --> influence_others>.
+
+user:
+Translate the following question into Narsese:
+Brooklyn does not influence others.
+
+assistant:
+(-- <{Brooklyn} --> influence_others>)?
+
+user:
+Translate the following text into Narsese:
+Charles shows affection to an animal. If Charles shows affection to an animal, then he has a pet. For every human, either they have a pet or they do not have a pet, but not both.
+
+assistant:
+<{Charles} --> shows_affection>.
+<<{Charles} --> shows_affection> ==> <{Charles} --> has_a_pet>.
+<<$1 --> has_a_pet> ==> (-- <$1 --> does_not_have_a_pet>)>.
+<<$1 --> does_not_have_a_pet> ==> (-- <$1 --> has_a_pet>)>.
+
+user:
+Translate the following question into Narsese:
+Charles does not have a pet.
+
+assistant:
+<{Charles} --> does_not_have_a_pet>?
+
+user:
+Translate the following text into Narsese:
+Cakes digs often. Cakes does not jump high. Cakes is playful. Any cat that claws deeply or runs wildly can destroy a garden. If Cakes is playful, then he either destroys the garden or damages property, but not both. Kye steals food. If Miley is playful, then he either destroys the garden or damages property, but not both. Miley does not jump high. Any cat that digs often or jumps high can destroy the garden.
+
+assistant:
+<{Cakes} --> digs_often>.
+(-- <{Cakes} --> jumps_high>).
+<{Cakes} --> is_playful>.
+<<$1 --> claws_deep> ==> <$1 --> destroys_garden>.
+<<$1 --> runs_wildly> ==> <$1 --> destroys_garden>.
+<<{Cakes} --> destroys_garden> ==> (-- <{Cakes} --> damages_property>)>.
+<<{Cakes} --> damages_property> ==> (-- <{Cakes} --> destroys_garden>)>.
+<<{Cakes} --> is_playful> ==> <{Cakes} --> destroys_garden>.
+<<{Cakes} --> is_playful> ==> <{Cakes} --> damages_property>.
+<{Kye} --> steals_food>.
+<<{Miley} --> destroys_garden> ==> (-- <{Miley} --> damages_property>)>.
+<<{Miley} --> damages_property> ==> (-- <{Miley} --> destroys_garden>)>.
+<<{Miley} --> is_playful> ==> <{Miley} --> destroys_garden>.
+<<{Miley} --> is_playful> ==> <{Miley} --> damages_property>.
+(-- <{Miley} --> jumps_high>).
+<<$1 --> digs_often> ==> <$1 --> destroys_garden>.
+<<$1 --> jumps_high> ==> <$1 --> destroys_garden>.
+
+user:
+Translate the following question into Narsese:
+If Cakes steals food or damages property, then he denies responsibility.
+
+assistant:
+<<{Cakes} --> steals_food> ==> <{Cakes} --> denies_responsibility>?
+
+user:
+Translate the following text into Narsese:
+Tommy has a thick fleece. For all sheep, if they have a thick fleece, then they can stay warm.
+
+assistant:
+<{Tommy} --> have_thick_fleece>.
+<<$1 --> have_thick_fleece> ==> <$1 --> stay_warm>.
+
+user:
+Translate the following question into Narsese:
+Tommy can stay warm.
+
+assistant:
+<{Tommy} --> stay_warm>?
+
+user:
+Translate the following text into Narsese:
+Dr. Harry does not make innovative discoveries. Dr. Kaylee does not receive accolades. If Dr. Kaylee publishes breakthrough research, then she is a renowned virologist. If Dr. Kaylee contributes to her field, then she either receives accolades or is a renowned virologist (or both). Kaylee contributes to her field. Dr. Kaylee does not make innovative discoveries. For all scientists, if someone is a renowned virologist, then they either make innovative discoveries or save countless lives (or both).
+
+assistant:
+(-- <{Harry} --> make_innovative_discoveries>).
+(-- <{Kaylee} --> receive_accolades>).
+<<{Kaylee} --> publish_breakthrough_research> ==> <{Kaylee} --> renowned_virologist>.
+<<{Kaylee} --> contribute_to_field> ==> <{Kaylee} --> receive_accolades>.
+<<{Kaylee} --> contribute_to_field> ==> <{Kaylee} --> renowned_virologist>.
+<{Kaylee} --> contribute_to_field>.
+(-- <{Kaylee} --> make_innovative_discoveries>).
+<<$1 --> renowned_virologist> ==> <$1 --> make_innovative_discoveries>.
+<<$1 --> renowned_virologist> ==> <$1 --> save_countless_lives>.
+
+user:
+Translate the following question into Narsese:
+Dr. Kaylee saves countless lives.
+
+assistant:
+<{Kaylee} --> save_countless_lives>?
+
+user:
+Translate the following text into Narsese:
+Madisyn is experienced. Madisyn is not disciplined. Madisyn loves risk or is adventurous. If Madisyn is experienced, then she is either disciplined or adventurous (but not both).
+
+assistant:
+<{Madisyn} --> is_experienced>.
+(-- <{Madisyn} --> is_disciplined>).
+<(-- <{Madisyn} --> loves_risk>) ==> <{Madisyn} --> adventurous>>>.
+<(-- <{Madisyn} --> adventurous>) ==> <{Madisyn} --> loves_risk>>>.
+<<{Madisyn} --> is_disciplined> ==> (-- <{Madisyn} --> adventurous>)>.
+<<{Madisyn} --> adventurous> ==> (-- <{Madisyn} --> is_disciplined>)>.
+<<{Madisyn} --> is_experienced> ==> <{Madisyn} --> is_disciplined>.
+<<{Madisyn} --> is_experienced> ==> <{Madisyn} --> adventurous>.
+
+user:
+Translate the following question into Narsese:
+Madisyn is not dedicated.
+
+assistant:
+(-- <{Madisyn} --> dedicated>)?
+
+user:
+Translate the following text into Narsese:
+Mae is monolingual. Mae is not multilingual. If Mae is either multilingual or monolingual (but not both), then she is culturally sensitive. Kendra is monolingual.
+
+assistant:
+<{Mae} --> monolingual>.
+(-- <{Mae} --> multilingual>).
+<<{Mae} --> multilingual> ==> (-- <{Mae} --> monolingual>)>.
+<<{Mae} --> monolingual> ==> (-- <{Mae} --> multilingual>)>.
+<<{Mae} --> multilingual> ==> <{Mae} --> culturally_sensitive>.
+<<{Mae} --> monolingual> ==> <{Mae} --> culturally_sensitive>.
+<{Kendra} --> monolingual>.
+
+user:
+Translate the following question into Narsese:
+Mae is culturally sensitive.
+
+assistant:
+<{Mae} --> culturally_sensitive>?
+
+user:
+Translate the following text into Narsese:
+Samara is not a respected gamer. Felix is a popular online gamer. If Felix is a popular online gamer, then he is a skilled streamer. Samara is a popular online gamer.
+
+assistant:
+(-- <{Samara} --> respected_gamer>).
+<{Felix} --> popular_online>.
+<<{Felix} --> popular_online> ==> <{Felix} --> skilled_streamer>.
+<{Samara} --> popular_online>.
+
+user:
+Translate the following question into Narsese:
+Felix is not a knowledgeable guide.
+
+assistant:
+(-- <{Felix} --> knowledgeable_guide>)?
+
+user:
+Translate the following text into Narsese:
+If Asaiah participates in an internship, then he can either develop discipline or build a career network, but not both. If Marcus participates in an internship, then he can either develop discipline or build a career network, but not both. Asaiah participates in an internship. Marcus builds a career network. Marcus participates in an internship.
+
+assistant:
+<<{Asaiah} --> develop_discipline> ==> (-- <{Asaiah} --> build_career_network>)>.
+<<{Asaiah} --> build_career_network> ==> (-- <{Asaiah} --> develop_discipline>)>.
+<<{Asaiah} --> participate_in_internship> ==> <{Asaiah} --> develop_discipline>.
+<<{Asaiah} --> participate_in_internship> ==> <{Asaiah} --> build_career_network>.
+<<{Marcus} --> develop_discipline> ==> (-- <{Marcus} --> build_career_network>)>.
+<<{Marcus} --> build_career_network> ==> (-- <{Marcus} --> develop_discipline>)>.
+<<{Marcus} --> participate_in_internship> ==> <{Marcus} --> develop_discipline>.
+<<{Marcus} --> participate_in_internship> ==> <{Marcus} --> build_career_network>.
+<{Asaiah} --> participate_in_internship>.
+<{Marcus} --> build_career_network>.
+<{Marcus} --> participate_in_internship>.
+
+user:
+Translate the following question into Narsese:
+Marcus becomes a pilot.
+
+assistant:
+<{Marcus} --> become_pilot>?
+
+user:
+Translate the following text into Narsese:
+Ariel enjoys experimenting or bakes with love.
+
+assistant:
+<(-- <{Ariel} --> enjoys_experimenting>) ==> <{Ariel} --> bake_with_love>>>.
+<(-- <{Ariel} --> bake_with_love>) ==> <{Ariel} --> enjoys_experimenting>>>.
+
+user:
+Translate the following question into Narsese:
+If Ariel is a good baker, then she either creates unique flavors or bakes with love (or both).
+
+assistant:
+<<{Ariel} --> good_baker> ==> <{Ariel} --> create_unique_flavors>?
+
+user:
+Translate the following text into Narsese:
+If Rohan documents real life, then he is either a dedicated photographer or someone who captures perfection, but not both. If Joey is a dedicated photographer, then he values authenticity and earns critical acclaim. Rohan documents real life. Rohan captures perfection. If Corey documents real life, then he is either a dedicated photographer or someone who captures perfection, but not both. Corey documents real life. Corey does not earn critical acclaim.
+
+assistant:
+<<{Rohan} --> dedicated_photographer> ==> (-- <{Rohan} --> capture_perfection>)>.
+<<{Rohan} --> capture_perfection> ==> (-- <{Rohan} --> dedicated_photographer>)>.
+<<{Rohan} --> document_real_life> ==> <{Rohan} --> dedicated_photographer>.
+<<{Rohan} --> document_real_life> ==> <{Rohan} --> capture_perfection>.
+<<{Joey} --> dedicated_photographer> ==> <{Joey} --> value_authenticity>.
+<<{Joey} --> dedicated_photographer> ==> <{Joey} --> earn_critical_acclaim>.
+<{Rohan} --> document_real_life>.
+<{Rohan} --> capture_perfection>.
+<<{Corey} --> dedicated_photographer> ==> (-- <{Corey} --> capture_perfection>)>.
+<<{Corey} --> capture_perfection> ==> (-- <{Corey} --> dedicated_photographer>)>.
+<<{Corey} --> document_real_life> ==> <{Corey} --> dedicated_photographer>.
+<<{Corey} --> document_real_life> ==> <{Corey} --> capture_perfection>.
+<{Corey} --> document_real_life>.
+(-- <{Corey} --> earn_critical_acclaim>).
+
+user:
+Translate the following question into Narsese:
+Rohan does not value authenticity.
+
+assistant:
+(-- <{Rohan} --> value_authenticity>)?
+
+user:
+Translate the following text into Narsese:
+Huxley does not have efficient work habits. Alex follows a structured approach. Alex develops solutions or has innovative ideas. Everyone either follows a structured approach or has innovative ideas, but not both is not a must.
+
+assistant:
+(-- <{Huxley} --> have_efficient_work_habits>).
+<{Alex} --> follow_structured_approach>.
+<(-- <{Alex} --> develops_solutions>) ==> <{Alex} --> have_innovative_ideas>>>.
+<(-- <{Alex} --> have_innovative_ideas>) ==> <{Alex} --> develops_solutions>>>.
+<<$1 --> follow_structured_approach> ==> (-- <$1 --> have_innovative_ideas>)>.
+<<$1 --> have_innovative_ideas> ==> (-- <$1 --> follow_structured_approach>)>.
+
+user:
+Translate the following question into Narsese:
+Alex will achieve success.
+
+assistant:
+<{Alex} --> achieve_success>?
+
+user:
+Translate the following text into Narsese:
+Avayah masters one field. Either Avayah is a specialist or a generalist, but not both. Either Elodie is a specialist or a generalist, but not both. Anyone who has depth knowledge or masters one field is a specialist.
+
+assistant:
+<{Avayah} --> masters_one_field>.
+<<{Avayah} --> a_specialist> ==> (-- <{Avayah} --> a_generalist>)>.
+<<{Avayah} --> a_generalist> ==> (-- <{Avayah} --> a_specialist>)>.
+<<{Elodie} --> a_specialist> ==> (-- <{Elodie} --> a_generalist>)>.
+<<{Elodie} --> a_generalist> ==> (-- <{Elodie} --> a_specialist>)>.
+<<$1 --> has_depth_knowledge> ==> <$1 --> a_specialist>.
+<<$1 --> masters_one_field> ==> <$1 --> a_specialist>.
+
+user:
+Translate the following question into Narsese:
+Avayah is a generalist.
+
+assistant:
+<{Avayah} --> a_generalist>?
+
+user:
+Translate the following text into Narsese:
+Kennedi takes care of his skin. Anyone who receives proper treatment or takes care of their skin can have good skin health. Luca takes care of his skin. Luca does not receive proper treatment. For every human, either they have good skin health or bad skin health, but not both.
+
+assistant:
+<{Kennedi} --> takes_care_of_skin>.
+<<$1 --> receives_proper_treatment> ==> <$1 --> has_good_skin_health>.
+<<$1 --> takes_care_of_skin> ==> <$1 --> has_good_skin_health>.
+<{Luca} --> takes_care_of_skin>.
+(-- <{Luca} --> receives_proper_treatment>).
+<<$1 --> has_good_skin_health> ==> (-- <$1 --> has_bad_skin_health>)>.
+<<$1 --> has_bad_skin_health> ==> (-- <$1 --> has_good_skin_health>)>.
+
+user:
+Translate the following question into Narsese:
+Dr. Luca's patients do not have bad skin health.
+
+assistant:
+(-- <{Luca} --> has_bad_skin_health>)?
+
+user:
+Translate the following text into Narsese:
+Bambi does not like grasses. Every deer either likes grasses or is curious about humans (or both).
+
+assistant:
+(-- <{Bambi} --> likes_grasses>).
+<(-- <$1 --> likes_grasses>) ==> <$1 --> curious_about_humans>>>.
+<(-- <$1 --> curious_about_humans>) ==> <$1 --> likes_grasses>>>.
+
+user:
+Translate the following question into Narsese:
+Bambi is not curious about humans.
+
+assistant:
+(-- <{Bambi} --> curious_about_humans>)?
+
+user:
+Translate the following text into Narsese:
+Dr. Joziah does not explore remote coastlines. If Dr. Liv pursues an environmental career, then she either works on sustainability projects or studies marine algae (or both). Joziah researches seaweeds.
+
+assistant:
+(-- <{Joziah} --> explore_remote_coastlines>).
+<<{Liv} --> pursue_environmental_career> ==> <{Liv} --> work_on_sustainability_projects>.
+<<{Liv} --> pursue_environmental_career> ==> <{Liv} --> study_marine_algae>.
+<{Joziah} --> research_seaweeds>.
+
+user:
+Translate the following question into Narsese:
+If Dr. Liv studies marine algae or explores remote coastlines (or both), then she contributes to marine conservation.
+
+assistant:
+<<{Liv} --> study_marine_algae> ==> <{Liv} --> contribute_to_marine_conservation>?
+
+user:
+Translate the following text into Narsese:
+Maleah hosts events. Rhys does not build bridges between different groups. Everyone who hosts events either nurtures communities or is sociable (or both). If Noel is sociable, then he either builds bridges between different groups or fosters a sense of inclusion, but not both. Rhys hosts events. If Rhys is sociable, then he either builds bridges between different groups or fosters a sense of inclusion, but not both. Rhys does not nurture communities.
+
+assistant:
+<{Maleah} --> hosts_events>.
+(-- <{Rhys} --> builds_bridges>).
+<<$1 --> hosts_events> ==> <$1 --> nurtures_communities>.
+<<$1 --> hosts_events> ==> <$1 --> sociable>.
+<<{Noel} --> builds_bridges> ==> (-- <{Noel} --> fosters_inclusion>)>.
+<<{Noel} --> fosters_inclusion> ==> (-- <{Noel} --> builds_bridges>)>.
+<<{Noel} --> sociable> ==> <{Noel} --> builds_bridges>.
+<<{Noel} --> sociable> ==> <{Noel} --> fosters_inclusion>.
+<{Rhys} --> hosts_events>.
+<<{Rhys} --> builds_bridges> ==> (-- <{Rhys} --> fosters_inclusion>)>.
+<<{Rhys} --> fosters_inclusion> ==> (-- <{Rhys} --> builds_bridges>)>.
+<<{Rhys} --> sociable> ==> <{Rhys} --> builds_bridges>.
+<<{Rhys} --> sociable> ==> <{Rhys} --> fosters_inclusion>.
+(-- <{Rhys} --> nurtures_communities>).
+
+user:
+Translate the following question into Narsese:
+Rhys does not foster a sense of inclusion.
+
+assistant:
+(-- <{Rhys} --> fosters_inclusion>)?
+
+user:
+Translate the following text into Narsese:
+If Vincenzo is either old-fashioned or romantic (but not both), then he is charismatic. Vincenzo is not romantic. Adelaide is old-fashioned. Vincenzo is old-fashioned. If Adelaide is either old-fashioned or romantic (but not both), then he is charismatic.
+
+assistant:
+<<{Vincenzo} --> old_fashioned> ==> (-- <{Vincenzo} --> romantic>)>.
+<<{Vincenzo} --> romantic> ==> (-- <{Vincenzo} --> old_fashioned>)>.
+<<{Vincenzo} --> old_fashioned> ==> <{Vincenzo} --> charismatic>.
+<<{Vincenzo} --> romantic> ==> <{Vincenzo} --> charismatic>.
+(-- <{Vincenzo} --> romantic>).
+<{Adelaide} --> old_fashioned>.
+<{Vincenzo} --> old_fashioned>.
+<<{Adelaide} --> old_fashioned> ==> (-- <{Adelaide} --> romantic>)>.
+<<{Adelaide} --> romantic> ==> (-- <{Adelaide} --> old_fashioned>)>.
+<<{Adelaide} --> old_fashioned> ==> <{Adelaide} --> charismatic>.
+<<{Adelaide} --> romantic> ==> <{Adelaide} --> charismatic>.
+
+user:
+Translate the following question into Narsese:
+Vincenzo is charismatic.
+
+assistant:
+<{Vincenzo} --> charismatic>?
+
+user:
+Translate the following text into Narsese:
+Samuel either respects nature or honors traditions (or both). Samuel lives simply. Samuel is an elder. Gabriela either respects nature or honors traditions (or both). Alyssa is an elder. If Samuel is an elder, then he either respects nature or lives simply, but not both.
+
+assistant:
+<(-- <{Samuel} --> respects_nature>) ==> <{Samuel} --> honors_traditions>>>.
+<(-- <{Samuel} --> honors_traditions>) ==> <{Samuel} --> respects_nature>>>.
+<{Samuel} --> lives_simply>.
+<{Samuel} --> is_elder>.
+<(-- <{Gabriela} --> respects_nature>) ==> <{Gabriela} --> honors_traditions>>>.
+<(-- <{Gabriela} --> honors_traditions>) ==> <{Gabriela} --> respects_nature>>>.
+<{Alyssa} --> is_elder>.
+<<{Samuel} --> respects_nature> ==> (-- <{Samuel} --> lives_simply>)>.
+<<{Samuel} --> lives_simply> ==> (-- <{Samuel} --> respects_nature>)>.
+<<{Samuel} --> is_elder> ==> <{Samuel} --> respects_nature>.
+<<{Samuel} --> is_elder> ==> <{Samuel} --> lives_simply>.
+
+user:
+Translate the following question into Narsese:
+Samuel honors traditions.
+
+assistant:
+<{Samuel} --> honors_traditions>?
+
+user:
+Translate the following text into Narsese:
+Loretta does not develop new medications. Kenji prioritizes patient safety. If Ben develops new medications or discovers potential side effects, then he advocates for stricter regulations. For Kenji, either he prioritizes patient safety or discovers potential side effects, but not necessarily both.
+
+assistant:
+(-- <{Loretta} --> develop_new_medications>).
+<{Kenji} --> prioritize_patient_safety>.
+<<{Ben} --> develop_new_medications> ==> <{Ben} --> advocate_for_stricter_regulations>.
+<<{Ben} --> discover_potential_side_effects> ==> <{Ben} --> advocate_for_stricter_regulations>.
+<<{Kenji} --> prioritize_patient_safety> ==> (-- <{Kenji} --> discover_potential_side_effects>)>.
+<<{Kenji} --> discover_potential_side_effects> ==> (-- <{Kenji} --> prioritize_patient_safety>)>.
+
+user:
+Translate the following question into Narsese:
+Kenji advocates for stricter regulations.
+
+assistant:
+<{Kenji} --> advocate_for_stricter_regulations>?
+
+user:
+Translate the following text into Narsese:
+If Jakai is physically fit and well-prepared, then he will succeed in climbing. Jakai is physically fit. Jakai is well-prepared. Castiel is physically fit.
+
+assistant:
+<({Jakai} --> physically_fit && {Jakai} --> well_prepared) ==> <{Jakai} --> succeed_in_climbing>>>.
+<{Jakai} --> physically_fit>.
+<{Jakai} --> well_prepared>.
+<{Castiel} --> physically_fit>.
+
+user:
+Translate the following question into Narsese:
+Jakai will succeed in climbing.
+
+assistant:
+<{Jakai} --> succeed_in_climbing>?
+
+user:
+Translate the following text into Narsese:
+Damian earns recognition.
+
+assistant:
+<{Damian} --> earn_recognition>.
+
+user:
+Translate the following question into Narsese:
+Diego does not create masterpieces.
+
+assistant:
+(-- <{Diego} --> create_masterpieces>)?
+
+user:
+Translate the following text into Narsese:
+Ben donates to charity. Ben does not volunteer his time. If Samir either donates to charity or volunteers his time (but not both), then he contributes to society. If Ben either donates to charity or volunteers his time (but not both), then he contributes to society. Stevie does not volunteer his time.
+
+assistant:
+<{Ben} --> donate_to_charity>.
+(-- <{Ben} --> volunteer_time>).
+<<{Samir} --> donate_to_charity> ==> (-- <{Samir} --> volunteer_time>)>.
+<<{Samir} --> volunteer_time> ==> (-- <{Samir} --> donate_to_charity>)>.
+<<{Samir} --> donate_to_charity> ==> <{Samir} --> contribute_to_society>.
+<<{Samir} --> volunteer_time> ==> <{Samir} --> contribute_to_society>.
+<<{Ben} --> donate_to_charity> ==> (-- <{Ben} --> volunteer_time>)>.
+<<{Ben} --> volunteer_time> ==> (-- <{Ben} --> donate_to_charity>)>.
+<<{Ben} --> donate_to_charity> ==> <{Ben} --> contribute_to_society>.
+<<{Ben} --> volunteer_time> ==> <{Ben} --> contribute_to_society>.
+(-- <{Stevie} --> volunteer_time>).
+
+user:
+Translate the following question into Narsese:
+Ben does not prioritize profit.
+
+assistant:
+(-- <{Ben} --> prioritize_profit>)?
+
+user:
+Translate the following text into Narsese:
+Either Chicken is afraid of water or Chicken is comfortable in water, but not both. Chicken either loves swimming or is afraid of water. Either Marcus is afraid of water or Marcus is comfortable in water, but not both. Chicken shuns oceans. Nora does not avoid rivers. Every animal that either avoids rivers or shuns oceans (but not both) is afraid of water. Chicken does not avoid rivers.
+
+assistant:
+<<{Chicken} --> afraid_of_water> ==> (-- <{Chicken} --> comfortable_in_water>)>.
+<<{Chicken} --> comfortable_in_water> ==> (-- <{Chicken} --> afraid_of_water>)>.
+<(-- <{Chicken} --> loves_swimming>) ==> <{Chicken} --> afraid_of_water>>>.
+<(-- <{Chicken} --> afraid_of_water>) ==> <{Chicken} --> loves_swimming>>>.
+<<{Marcus} --> afraid_of_water> ==> (-- <{Marcus} --> comfortable_in_water>)>.
+<<{Marcus} --> comfortable_in_water> ==> (-- <{Marcus} --> afraid_of_water>)>.
+<{Chicken} --> shuns_oceans>.
+(-- <{Nora} --> avoids_rivers>).
+<<$1 --> avoids_rivers> ==> (-- <$1 --> shuns_oceans>)>.
+<<$1 --> shuns_oceans> ==> (-- <$1 --> avoids_rivers>)>.
+<<$1 --> avoids_rivers> ==> <$1 --> afraid_of_water>.
+<<$1 --> shuns_oceans> ==> <$1 --> afraid_of_water>.
+(-- <{Chicken} --> avoids_rivers>).
+
+user:
+Translate the following question into Narsese:
+Chicken is comfortable in water.
+
+assistant:
+<{Chicken} --> comfortable_in_water>?
+
+user:
+Translate the following text into Narsese:
+Beau is a culinary expert. If Beau is a culinary expert, then he can either own a restaurant or inspire others through his cooking, but not both. Beau inspires others through his cooking.
+
+assistant:
+<{Beau} --> culinary_expert>.
+<<{Beau} --> own_restaurant> ==> (-- <{Beau} --> inspire_others>)>.
+<<{Beau} --> inspire_others> ==> (-- <{Beau} --> own_restaurant>)>.
+<<{Beau} --> culinary_expert> ==> <{Beau} --> own_restaurant>.
+<<{Beau} --> culinary_expert> ==> <{Beau} --> inspire_others>.
+<{Beau} --> inspire_others>.
+
+user:
+Translate the following question into Narsese:
+Beau owns a restaurant.
+
+assistant:
+<{Beau} --> own_restaurant>?
+
+user:
+Translate the following text into Narsese:
+If Rebekah is either entrepreneurial or passionate about her community (but not both), then she is influential. Rebekah is philanthropic. If Rebekah is a community leader, then she is either passionate about community or philanthropic, but not both. Rebekah is entrepreneurial. Rebekah is a community leader.
+
+assistant:
+<<{Rebekah} --> entrepreneurial> ==> (-- <{Rebekah} --> passionate_about_community>)>.
+<<{Rebekah} --> passionate_about_community> ==> (-- <{Rebekah} --> entrepreneurial>)>.
+<<{Rebekah} --> entrepreneurial> ==> <{Rebekah} --> influential>.
+<<{Rebekah} --> passionate_about_community> ==> <{Rebekah} --> influential>.
+<{Rebekah} --> philanthropic>.
+<<{Rebekah} --> passionate_about_community> ==> (-- <{Rebekah} --> philanthropic>)>.
+<<{Rebekah} --> philanthropic> ==> (-- <{Rebekah} --> passionate_about_community>)>.
+<<{Rebekah} --> community_leader> ==> <{Rebekah} --> passionate_about_community>.
+<<{Rebekah} --> community_leader> ==> <{Rebekah} --> philanthropic>.
+<{Rebekah} --> entrepreneurial>.
+<{Rebekah} --> community_leader>.
+
+user:
+Translate the following question into Narsese:
+Rebekah is influential.
+
+assistant:
+<{Rebekah} --> influential>?
+
+user:
+Translate the following text into Narsese:
+Either Louis is artistically talented or artistically challenged, but not both. Louis is artistically talented.
+
+assistant:
+<<{Louis} --> artistically_talented> ==> (-- <{Louis} --> artistically_challenged>)>.
+<<{Louis} --> artistically_challenged> ==> (-- <{Louis} --> artistically_talented>)>.
+<{Louis} --> artistically_talented>.
+
+user:
+Translate the following question into Narsese:
+Louis is not artistically challenged.
+
+assistant:
+(-- <{Louis} --> artistically_challenged>)?
+
+user:
+Translate the following text into Narsese:
+If Desmond either classifies plant species or explores ecosystems (but not both), then he is a renowned botanist. If Desmond studies Isoetales, then he is either renowned or publishes research papers, but not both. Desmond studies Isoetales. Desmond publishes research papers.
+
+assistant:
+<<{Desmond} --> classify_plant_species> ==> (-- <{Desmond} --> explore_ecosystems>)>.
+<<{Desmond} --> explore_ecosystems> ==> (-- <{Desmond} --> classify_plant_species>)>.
+<<{Desmond} --> classify_plant_species> ==> <{Desmond} --> renowned_botanist>.
+<<{Desmond} --> explore_ecosystems> ==> <{Desmond} --> renowned_botanist>.
+<<{Desmond} --> renowned_botanist> ==> (-- <{Desmond} --> publish_research_papers>)>.
+<<{Desmond} --> publish_research_papers> ==> (-- <{Desmond} --> renowned_botanist>)>.
+<<{Desmond} --> study_isetales> ==> <{Desmond} --> renowned_botanist>.
+<<{Desmond} --> study_isetales> ==> <{Desmond} --> publish_research_papers>.
+<{Desmond} --> study_isetales>.
+<{Desmond} --> publish_research_papers>.
+
+user:
+Translate the following question into Narsese:
+Desmond contributes to conservation efforts.
+
+assistant:
+<{Desmond} --> contribute_to_conservation>?
+
+user:
+Translate the following text into Narsese:
+Jason has published on mythology. Jason does not specialize in artifacts. Virginia has published on mythology. If Jason has published on mythology, then he is either an expert on Isis or specializes in artifacts (but not both).
+
+assistant:
+<{Jason} --> published_on_mythology>.
+(-- <{Jason} --> specializes_in_artifacts>).
+<{Virginia} --> published_on_mythology>.
+<<{Jason} --> specializes_in_artifacts> ==> (-- <{Jason} --> expert_on_Isis>)>.
+<<{Jason} --> expert_on_Isis> ==> (-- <{Jason} --> specializes_in_artifacts>)>.
+<<{Jason} --> published_on_mythology> ==> <{Jason} --> specializes_in_artifacts>.
+<<{Jason} --> published_on_mythology> ==> <{Jason} --> expert_on_Isis>.
+
+user:
+Translate the following question into Narsese:
+Jason is not a respected archaeologist.
+
+assistant:
+(-- <{Jason} --> respected_archaeologist>)?
+
+user:
+Translate the following text into Narsese:
+If Dominic lives in the rainforest, then he protects the environment and earns respect. Dominic protects the environment.
+
+assistant:
+<<{Dominic} --> live_in_rainforest> ==> <{Dominic} --> protect_environment>.
+<<{Dominic} --> live_in_rainforest> ==> <{Dominic} --> earn_respect>.
+<{Dominic} --> protect_environment>.
+
+user:
+Translate the following question into Narsese:
+Anakin does not earn respect.
+
+assistant:
+(-- <{Anakin} --> earn_respect>)?
+
+user:
+Translate the following text into Narsese:
+Houston is highly agile. Houston has good endurance. Wes is highly agile. If Lochlan has good endurance or is highly agile, then he can win competitions. If Houston has good endurance or is highly agile, then he can win competitions. Wes is not well trained.
+
+assistant:
+<{Houston} --> is_highly_agile>.
+<{Houston} --> has_good_endurance>.
+<{Wes} --> is_highly_agile>.
+<<{Lochlan} --> has_good_endurance> ==> <{Lochlan} --> win_competitions>.
+<<{Lochlan} --> is_highly_agile> ==> <{Lochlan} --> win_competitions>.
+<<{Houston} --> has_good_endurance> ==> <{Houston} --> win_competitions>.
+<<{Houston} --> is_highly_agile> ==> <{Houston} --> win_competitions>.
+(-- <{Wes} --> well_trained>).
+
+user:
+Translate the following question into Narsese:
+Houston does not strengthen his bond with his owner.
+
+assistant:
+(-- <{Houston} --> strengthen_bond_with_owner>)?
+
+user:
+Translate the following text into Narsese:
+Maximiliano appreciates tradition.
+
+assistant:
+<{Maximiliano} --> appreciates_tradition>.
+
+user:
+Translate the following question into Narsese:
+Hank does not value hospitality.
+
+assistant:
+(-- <{Hank} --> value_hospitality>)?
+
+user:
+Translate the following text into Narsese:
+Brynlee copes with emotional trauma. Brynlee does not endure physical pain. If Brynlee survives extreme hardship, then she can either share her life's story or inspire others, but not both. If Brynlee either endures physical pain or copes with emotional trauma (but not both), then she can survive extreme hardship. If Rhea either endures physical pain or copes with emotional trauma (but not both), then she can survive extreme hardship. Brynlee inspires others.
+
+assistant:
+<{Brynlee} --> cope_with_emotional_trauma>.
+(-- <{Brynlee} --> endure_physical_pain>).
+<<{Brynlee} --> share_lifes_story> ==> (-- <{Brynlee} --> inspire_others>)>.
+<<{Brynlee} --> inspire_others> ==> (-- <{Brynlee} --> share_lifes_story>)>.
+<<{Brynlee} --> survive_extreme_hardship> ==> <{Brynlee} --> share_lifes_story>.
+<<{Brynlee} --> survive_extreme_hardship> ==> <{Brynlee} --> inspire_others>.
+<<{Brynlee} --> endure_physical_pain> ==> (-- <{Brynlee} --> cope_with_emotional_trauma>)>.
+<<{Brynlee} --> cope_with_emotional_trauma> ==> (-- <{Brynlee} --> endure_physical_pain>)>.
+<<{Brynlee} --> endure_physical_pain> ==> <{Brynlee} --> survive_extreme_hardship>.
+<<{Brynlee} --> cope_with_emotional_trauma> ==> <{Brynlee} --> survive_extreme_hardship>.
+<<{Rhea} --> endure_physical_pain> ==> (-- <{Rhea} --> cope_with_emotional_trauma>)>.
+<<{Rhea} --> cope_with_emotional_trauma> ==> (-- <{Rhea} --> endure_physical_pain>)>.
+<<{Rhea} --> endure_physical_pain> ==> <{Rhea} --> survive_extreme_hardship>.
+<<{Rhea} --> cope_with_emotional_trauma> ==> <{Rhea} --> survive_extreme_hardship>.
+<{Brynlee} --> inspire_others>.
+
+user:
+Translate the following question into Narsese:
+Brynlee shares her life's story.
+
+assistant:
+<{Brynlee} --> share_lifes_story>?
+
+user:
+Translate the following text into Narsese:
+Miguel masters cooking techniques. All individuals who master cooking techniques and own a restaurant serve delicious food. Miguel is a skilled cook. If Miguel is a skilled cook, then he is either a restaurant owner or a celebrity chef, but not both.
+
+assistant:
+<{Miguel} --> master_techniques>.
+<<$1 --> master_techniques> ==> <$1 --> own_restaurant>.
+<<$1 --> master_techniques> ==> <$1 --> serve_delicious_food>.
+<{Miguel} --> skilled_cook>.
+<<{Miguel} --> own_restaurant> ==> (-- <{Miguel} --> celebrity_chef>)>.
+<<{Miguel} --> celebrity_chef> ==> (-- <{Miguel} --> own_restaurant>)>.
+<<{Miguel} --> skilled_cook> ==> <{Miguel} --> own_restaurant>.
+<<{Miguel} --> skilled_cook> ==> <{Miguel} --> celebrity_chef>.
+
+user:
+Translate the following question into Narsese:
+Miguel is not a celebrity chef.
+
+assistant:
+(-- <{Miguel} --> celebrity_chef>)?
+
+user:
+Translate the following text into Narsese:
+Bodhi leads the factory. If Bodhi leads the factory, then he can either increase profit or preserve traditions, but not both. Bodhi preserves traditions.
+
+assistant:
+<{Bodhi} --> lead_factory>.
+<<{Bodhi} --> increase_profit> ==> (-- <{Bodhi} --> preserve_traditions>)>.
+<<{Bodhi} --> preserve_traditions> ==> (-- <{Bodhi} --> increase_profit>)>.
+<<{Bodhi} --> lead_factory> ==> <{Bodhi} --> increase_profit>.
+<<{Bodhi} --> lead_factory> ==> <{Bodhi} --> preserve_traditions>.
+<{Bodhi} --> preserve_traditions>.
+
+user:
+Translate the following question into Narsese:
+Bodhi increases profit.
+
+assistant:
+<{Bodhi} --> increase_profit>?
+
+user:
+Translate the following text into Narsese:
+If Eliam is a skilled craftsman, then she either focuses on creating masterpieces or appreciates the small details, but not both. Gabrielle focuses on creating masterpieces. Yael focuses on creating masterpieces. Yael is a skilled craftsman. If Yael is a skilled craftsman, then she either focuses on creating masterpieces or appreciates the small details, but not both.
+
+assistant:
+<<{Eliam} --> create_masterpieces> ==> (-- <{Eliam} --> appreciate_details>)>.
+<<{Eliam} --> appreciate_details> ==> (-- <{Eliam} --> create_masterpieces>)>.
+<<{Eliam} --> skilled_craftsman> ==> <{Eliam} --> create_masterpieces>.
+<<{Eliam} --> skilled_craftsman> ==> <{Eliam} --> appreciate_details>.
+<{Gabrielle} --> create_masterpieces>.
+<{Yael} --> create_masterpieces>.
+<{Yael} --> skilled_craftsman>.
+<<{Yael} --> create_masterpieces> ==> (-- <{Yael} --> appreciate_details>)>.
+<<{Yael} --> appreciate_details> ==> (-- <{Yael} --> create_masterpieces>)>.
+<<{Yael} --> skilled_craftsman> ==> <{Yael} --> create_masterpieces>.
+<<{Yael} --> skilled_craftsman> ==> <{Yael} --> appreciate_details>.
+
+user:
+Translate the following question into Narsese:
+Yael does not appreciate the small details.
+
+assistant:
+(-- <{Yael} --> appreciate_details>)?
+
+user:
+Translate the following text into Narsese:
+Arturo does not lead dance workshops. If Arturo either choreographs ballet or leads dance workshops (but not both), then he teaches traditional dance. Arturo choreographs ballet.
+
+assistant:
+(-- <{Arturo} --> lead_dance_workshops>).
+<<{Arturo} --> choreograph_ballet> ==> (-- <{Arturo} --> lead_dance_workshops>)>.
+<<{Arturo} --> lead_dance_workshops> ==> (-- <{Arturo} --> choreograph_ballet>)>.
+<<{Arturo} --> choreograph_ballet> ==> <{Arturo} --> teach_traditional_dance>.
+<<{Arturo} --> lead_dance_workshops> ==> <{Arturo} --> teach_traditional_dance>.
+<{Arturo} --> choreograph_ballet>.
+
+user:
+Translate the following question into Narsese:
+Arturo is a master of flamenco and either performs radyera or teaches traditional dance (or both).
+
+assistant:
+<{Arturo} --> master_of_flamenco>?
+
+user:
+Translate the following text into Narsese:
+Harlan does not embrace change. If Ariel either embraces change or explores taboos (but not both), then he is open-minded. Harlan is either open-minded or close-minded, but not both. If Harlan values freedom, then he is open-minded. If Harlan either embraces change or explores taboos (but not both), then he is open-minded. Harlan explores taboos. Taytum is either open-minded or close-minded, but not both.
+
+assistant:
+(-- <{Harlan} --> embraces_change>).
+<<{Ariel} --> embraces_change> ==> (-- <{Ariel} --> explores_taboos>)>.
+<<{Ariel} --> explores_taboos> ==> (-- <{Ariel} --> embraces_change>)>.
+<<{Ariel} --> embraces_change> ==> <{Ariel} --> open_minded>.
+<<{Ariel} --> explores_taboos> ==> <{Ariel} --> open_minded>.
+<<{Harlan} --> open_minded> ==> (-- <{Harlan} --> close_minded>)>.
+<<{Harlan} --> close_minded> ==> (-- <{Harlan} --> open_minded>)>.
+<<{Harlan} --> values_freedom> ==> <{Harlan} --> open_minded>.
+<<{Harlan} --> embraces_change> ==> (-- <{Harlan} --> explores_taboos>)>.
+<<{Harlan} --> explores_taboos> ==> (-- <{Harlan} --> embraces_change>)>.
+<<{Harlan} --> embraces_change> ==> <{Harlan} --> open_minded>.
+<<{Harlan} --> explores_taboos> ==> <{Harlan} --> open_minded>.
+<{Harlan} --> explores_taboos>.
+<<{Taytum} --> open_minded> ==> (-- <{Taytum} --> close_minded>)>.
+<<{Taytum} --> close_minded> ==> (-- <{Taytum} --> open_minded>)>.
+
+user:
+Translate the following question into Narsese:
+Harlan is not close-minded.
+
+assistant:
+(-- <{Harlan} --> close_minded>)?
+
+user:
+Translate the following text into Narsese:
+Emmett pays attention to details. If Emmett either works diligently or pays attention to details (but not both), then he is meticulous. Emmett does not work diligently. Jasiah is meticulous or dedicated to research (or both).
+
+assistant:
+<{Emmett} --> pays_attention_to_details>.
+<<{Emmett} --> works_diligently> ==> (-- <{Emmett} --> pays_attention_to_details>)>.
+<<{Emmett} --> pays_attention_to_details> ==> (-- <{Emmett} --> works_diligently>)>.
+<<{Emmett} --> works_diligently> ==> <{Emmett} --> meticulous>.
+<<{Emmett} --> pays_attention_to_details> ==> <{Emmett} --> meticulous>.
+(-- <{Emmett} --> works_diligently>).
+<(-- <{Jasiah} --> meticulous>) ==> <{Jasiah} --> dedicated_to_research>>>.
+<(-- <{Jasiah} --> dedicated_to_research>) ==> <{Jasiah} --> meticulous>>>.
+
+user:
+Translate the following question into Narsese:
+Emmett is dedicated to research.
+
+assistant:
+<{Emmett} --> dedicated_to_research>?
+
+user:
+Translate the following text into Narsese:
+Callen either enhances safety standards or reduces costs, but not both. If Callen is innovative, then he can either improve efficiency or reduce costs, but not both. Callen is innovative. Payton is innovative. Celia either enhances safety standards or reduces costs, but not both. If Celia is innovative, then he can either improve efficiency or reduce costs, but not both. Callen does not enhance safety standards.
+
+assistant:
+<<{Callen} --> enhance_safety_standards> ==> (-- <{Callen} --> reduce_costs>)>.
+<<{Callen} --> reduce_costs> ==> (-- <{Callen} --> enhance_safety_standards>)>.
+<<{Callen} --> improve_efficiency> ==> (-- <{Callen} --> reduce_costs>)>.
+<<{Callen} --> reduce_costs> ==> (-- <{Callen} --> improve_efficiency>)>.
+<<{Callen} --> innovative> ==> <{Callen} --> improve_efficiency>.
+<<{Callen} --> innovative> ==> <{Callen} --> reduce_costs>.
+<{Callen} --> innovative>.
+<{Payton} --> is_innovative>.
+<<{Celia} --> enhance_safety_standards> ==> (-- <{Celia} --> reduce_costs>)>.
+<<{Celia} --> reduce_costs> ==> (-- <{Celia} --> enhance_safety_standards>)>.
+<<{Celia} --> improve_efficiency> ==> (-- <{Celia} --> reduce_costs>)>.
+<<{Celia} --> reduce_costs> ==> (-- <{Celia} --> improve_efficiency>)>.
+<<{Celia} --> innovative> ==> <{Celia} --> improve_efficiency>.
+<<{Celia} --> innovative> ==> <{Celia} --> reduce_costs>.
+(-- <{Callen} --> enhance_safety_standards>).
+
+user:
+Translate the following question into Narsese:
+Callen does not improve efficiency.
+
+assistant:
+(-- <{Callen} --> improve_efficiency>)?
+
+user:
+Translate the following text into Narsese:
+If Reign has passion, then he either creates street art or pursues his dreams.
+
+assistant:
+<<{Reign} --> has_passion> ==> <{Reign} --> create_street_art>.
+<<{Reign} --> has_passion> ==> <{Reign} --> pursue_dreams>.
+
+user:
+Translate the following question into Narsese:
+If Reign creates street art and promotes social justice, then he inspires others.
+
+assistant:
+<({Reign} --> create_street_art && {Reign} --> promote_social_justice) ==> <{Reign} --> inspire_others>>>?
+
+user:
+Translate the following text into Narsese:
+Everett studies complex systems. If Everett studies complex systems and has innovative thinking, then he will make groundbreaking discoveries. Ashlynn has innovative thinking. Everett has innovative thinking.
+
+assistant:
+<{Everett} --> study_complex_systems>.
+<({Everett} --> study_complex_systems && {Everett} --> have_innovative_thinking) ==> <{Everett} --> make_groundbreaking_discoveries>>>.
+<{Ashlynn} --> have_innovative_thinking>.
+<{Everett} --> have_innovative_thinking>.
+
+user:
+Translate the following question into Narsese:
+Everett makes groundbreaking discoveries.
+
+assistant:
+<{Everett} --> make_groundbreaking_discoveries>?
+
+user:
+Translate the following text into Narsese:
+If Dr. Robin Taylor has strong curiosity, then she collaborates with others and contributes to scientific progress. Robin collaborates with others. Robin has strong curiosity. Anyone who publishes breakthrough papers contributes to scientific progress.
+
+assistant:
+<<{Robin} --> has_strong_curiosity> ==> <{Robin} --> collaborates_with_others>.
+<<{Robin} --> has_strong_curiosity> ==> <{Robin} --> contributes_to_scientific_progress>.
+<{Robin} --> collaborates_with_others>.
+<{Robin} --> has_strong_curiosity>.
+<<$1 --> publishes_breakthrough_papers> ==> <$1 --> contributes_to_scientific_progress>.
+
+user:
+Translate the following question into Narsese:
+Dr. Robin Taylor has a passion for discovery and contributes to scientific progress.
+
+assistant:
+<{Robin} --> has_a_passion_for_discovery>?
+
+user:
+Translate the following text into Narsese:
+If Brynn is inactive, then she will either find contentment or inspire others, but not both. If Brynn either sleeps a lot or lacks energy (but not both), then she is inactive. Brynn sleeps a lot. Brynn does not lack energy. Brynn inspires others. For all cats, if they relax frequently and avoid exercise, then they are inactive.
+
+assistant:
+<<{Brynn} --> find_contentment> ==> (-- <{Brynn} --> inspire_others>)>.
+<<{Brynn} --> inspire_others> ==> (-- <{Brynn} --> find_contentment>)>.
+<<{Brynn} --> inactive> ==> <{Brynn} --> find_contentment>.
+<<{Brynn} --> inactive> ==> <{Brynn} --> inspire_others>.
+<<{Brynn} --> sleeps_alot> ==> (-- <{Brynn} --> lacks_energy>)>.
+<<{Brynn} --> lacks_energy> ==> (-- <{Brynn} --> sleeps_alot>)>.
+<<{Brynn} --> sleeps_alot> ==> <{Brynn} --> inactive>.
+<<{Brynn} --> lacks_energy> ==> <{Brynn} --> inactive>.
+<{Brynn} --> sleeps_alot>.
+(-- <{Brynn} --> lacks_energy>).
+<{Brynn} --> inspire_others>.
+<($1 --> relaxes_frequently && $1 --> avoids_exercise) ==> <$1 --> inactive>>>.
+
+user:
+Translate the following question into Narsese:
+Brynn finds contentment.
+
+assistant:
+<{Brynn} --> find_contentment>?
+
+user:
+Translate the following text into Narsese:
+Babes masters her crafting skills. Colt does not have attention to detail.
+
+assistant:
+<{Babes} --> master_crafting_skills>.
+(-- <{Colt} --> has_attention_to_detail>).
+
+user:
+Translate the following question into Narsese:
+Alina is a creative artist, masters her glassblowing skills, and produces unique wind chimes.
+
+assistant:
+<{Alina} --> creative_artist>?
+
+user:
+Translate the following text into Narsese:
+Anika receives CPR. Muppet receives CPR. Muppet either rebuilds health or strengthens the bond with Emma. Muppet does not rebuild health. If Muppet receives CPR, then he will either survive accidents or strengthen his bond with Emma, but not both. If Anika receives CPR, then he will either survive accidents or strengthen his bond with Emma, but not both.
+
+assistant:
+<{Anika} --> receive_CPR>.
+<{Muppet} --> receive_CPR>.
+<(-- <{Muppet} --> rebuild_health>) ==> <{Muppet} --> strengthen_owner_bond>>>.
+<(-- <{Muppet} --> strengthen_owner_bond>) ==> <{Muppet} --> rebuild_health>>>.
+(-- <{Muppet} --> rebuild_health>).
+<<{Muppet} --> survive_accidents> ==> (-- <{Muppet} --> strengthen_owner_bond>)>.
+<<{Muppet} --> strengthen_owner_bond> ==> (-- <{Muppet} --> survive_accidents>)>.
+<<{Muppet} --> receive_CPR> ==> <{Muppet} --> survive_accidents>.
+<<{Muppet} --> receive_CPR> ==> <{Muppet} --> strengthen_owner_bond>.
+<<{Anika} --> survive_accidents> ==> (-- <{Anika} --> strengthen_owner_bond>)>.
+<<{Anika} --> strengthen_owner_bond> ==> (-- <{Anika} --> survive_accidents>)>.
+<<{Anika} --> receive_CPR> ==> <{Anika} --> survive_accidents>.
+<<{Anika} --> receive_CPR> ==> <{Anika} --> strengthen_owner_bond>.
+
+user:
+Translate the following question into Narsese:
+Muppet does not survive accidents.
+
+assistant:
+(-- <{Muppet} --> survive_accidents>)?
+
+user:
+Translate the following text into Narsese:
+Jolene speaks a single language. Jolene does not speak multiple languages. If Jolene either speaks multiple languages or speaks a single language (but not both), then she understands reduplication.
+
+assistant:
+<{Jolene} --> speaks_a_single_language>.
+(-- <{Jolene} --> speaks_multiple_languages>).
+<<{Jolene} --> speaks_multiple_languages> ==> (-- <{Jolene} --> speaks_a_single_language>)>.
+<<{Jolene} --> speaks_a_single_language> ==> (-- <{Jolene} --> speaks_multiple_languages>)>.
+<<{Jolene} --> speaks_multiple_languages> ==> <{Jolene} --> understands_reduplication>.
+<<{Jolene} --> speaks_a_single_language> ==> <{Jolene} --> understands_reduplication>.
+
+user:
+Translate the following question into Narsese:
+Jolene understands reduplication.
+
+assistant:
+<{Jolene} --> understands_reduplication>?
+
+user:
+Translate the following text into Narsese:
+Rome visits coffee farms. If Rome either visits coffee farms or meets local roasters (but not both), then he explores coffee origins. Rome helps local communities or supports sustainable practices. Rome does not meet local roasters. Rome does not help local communities.
+
+assistant:
+<{Rome} --> visits_coffee_farms>.
+<<{Rome} --> visits_coffee_farms> ==> (-- <{Rome} --> meets_local_roasters>)>.
+<<{Rome} --> meets_local_roasters> ==> (-- <{Rome} --> visits_coffee_farms>)>.
+<<{Rome} --> visits_coffee_farms> ==> <{Rome} --> explore_coffee_origins>.
+<<{Rome} --> meets_local_roasters> ==> <{Rome} --> explore_coffee_origins>.
+<(-- <{Rome} --> helps_local_communities>) ==> <{Rome} --> support_sustainable_practices>>>.
+<(-- <{Rome} --> support_sustainable_practices>) ==> <{Rome} --> helps_local_communities>>>.
+(-- <{Rome} --> meets_local_roasters>).
+(-- <{Rome} --> helps_local_communities>).
+
+user:
+Translate the following question into Narsese:
+Rome loves coffee and either explores coffee origins or supports sustainable practices (or both).
+
+assistant:
+<{Rome} --> loves_coffee>?
+
+user:
+Translate the following text into Narsese:
+Vivienne investigates corruption. If Vivienne investigates corruption, then she can either bring about change or receive public acclaim, but not both. Vivienne exposes the truth. Vivienne writes scathing articles. Anyone who tells a story well or speaks truth boldly can receive public acclaim. If Vivienne writes scathing articles or exposes the truth, then she can receive public acclaim. Charleigh writes scathing articles.
+
+assistant:
+<{Vivienne} --> investigate_corruption>.
+<<{Vivienne} --> bring_about_change> ==> (-- <{Vivienne} --> receive_public_acclaim>)>.
+<<{Vivienne} --> receive_public_acclaim> ==> (-- <{Vivienne} --> bring_about_change>)>.
+<<{Vivienne} --> investigate_corruption> ==> <{Vivienne} --> bring_about_change>.
+<<{Vivienne} --> investigate_corruption> ==> <{Vivienne} --> receive_public_acclaim>.
+<{Vivienne} --> expose_truth>.
+<{Vivienne} --> write_scathing_articles>.
+<<$1 --> tell_story_well> ==> <$1 --> receive_public_acclaim>.
+<<$1 --> speak_truth_boldly> ==> <$1 --> receive_public_acclaim>.
+<<{Vivienne} --> write_scathing_articles> ==> <{Vivienne} --> receive_public_acclaim>.
+<<{Vivienne} --> expose_truth> ==> <{Vivienne} --> receive_public_acclaim>.
+<{Charleigh} --> write_scathing_articles>.
+
+user:
+Translate the following question into Narsese:
+Vivienne brings about change.
+
+assistant:
+<{Vivienne} --> bring_about_change>?
+
+user:
+Translate the following text into Narsese:
+Ryann forges unbreakable bonds. If Ryann roams free and forges unbreakable bonds, then he is a legendary dragon. Ryann roams free. If Ryann is a legendary dragon, then he possesses great courage and leaves a lasting legacy.
+
+assistant:
+<{Ryann} --> forge_unbreakable_bonds>.
+<<{Ryann} --> roam_free> ==> <{Ryann} --> forge_unbreakable_bonds>.
+<<{Ryann} --> roam_free> ==> <{Ryann} --> legendary>.
+<{Ryann} --> roam_free>.
+<<{Ryann} --> legendary> ==> <{Ryann} --> possess_great_courage>.
+<<{Ryann} --> legendary> ==> <{Ryann} --> leave_lasting_legacy>.
+
+user:
+Translate the following question into Narsese:
+Ryann possesses great courage.
+
+assistant:
+<{Ryann} --> possess_great_courage>?
+
+user:
+Translate the following text into Narsese:
+Philip practices sustainable agriculture.
+
+assistant:
+<{Philip} --> practices_sustainable_agriculture>.
+
+user:
+Translate the following question into Narsese:
+Finnegan does not respect nature.
+
+assistant:
+(-- <{Finnegan} --> respects_nature>)?
+
+user:
+Translate the following text into Narsese:
+Elisha either explores tree canopies or studies the underbrush, but not both. Elisha explores tree canopies.
+
+assistant:
+<<{Elisha} --> explore_tree_canopies> ==> (-- <{Elisha} --> study_underbrush>)>.
+<<{Elisha} --> study_underbrush> ==> (-- <{Elisha} --> explore_tree_canopies>)>.
+<{Elisha} --> explore_tree_canopies>.
+
+user:
+Translate the following question into Narsese:
+Elisha discovers hidden species.
+
+assistant:
+<{Elisha} --> discover_hidden_species>?
+
+user:
+Translate the following text into Narsese:
+If Estelle either creates masterpieces or exhibits work (but not both), then she is an artist. If Estelle sketches regularly, then she is an artist. Zyaire exhibits work. Estelle exhibits work. Estelle does not create masterpieces. If Daisy either creates masterpieces or exhibits work (but not both), then she is an artist. Estelle is either an artist or a non-artist, but not both.
+
+assistant:
+<<{Estelle} --> creates_masterpieces> ==> (-- <{Estelle} --> exhibits_work>)>.
+<<{Estelle} --> exhibits_work> ==> (-- <{Estelle} --> creates_masterpieces>)>.
+<<{Estelle} --> creates_masterpieces> ==> <{Estelle} --> artist>.
+<<{Estelle} --> exhibits_work> ==> <{Estelle} --> artist>.
+<<{Estelle} --> sketches_regularly> ==> <{Estelle} --> artist>.
+<{Zyaire} --> exhibits_work>.
+<{Estelle} --> exhibits_work>.
+(-- <{Estelle} --> creates_masterpieces>).
+<<{Daisy} --> creates_masterpieces> ==> (-- <{Daisy} --> exhibits_work>)>.
+<<{Daisy} --> exhibits_work> ==> (-- <{Daisy} --> creates_masterpieces>)>.
+<<{Daisy} --> creates_masterpieces> ==> <{Daisy} --> artist>.
+<<{Daisy} --> exhibits_work> ==> <{Daisy} --> artist>.
+<<{Estelle} --> artist> ==> (-- <{Estelle} --> non_artist>)>.
+<<{Estelle} --> non_artist> ==> (-- <{Estelle} --> artist>)>.
+
+user:
+Translate the following question into Narsese:
+Estelle is not a non-artist.
+
+assistant:
+(-- <{Estelle} --> non_artist>)?
+
+user:
+Translate the following text into Narsese:
+If Tiffany requires surgery, then she faces challenges and has a disability. Tiffany is not physically active. Tiffany is either physically active or has a disability, but not both. For every human, either they have a disability or they are able-bodied, but not both.
+
+assistant:
+<<{Tiffany} --> requires_surgery> ==> <{Tiffany} --> faces_challenges>.
+<<{Tiffany} --> requires_surgery> ==> <{Tiffany} --> has_a_disability>.
+(-- <{Tiffany} --> is_physically_active>).
+<<{Tiffany} --> is_physically_active> ==> (-- <{Tiffany} --> has_a_disability>)>.
+<<{Tiffany} --> has_a_disability> ==> (-- <{Tiffany} --> is_physically_active>)>.
+<<$1 --> has_a_disability> ==> (-- <$1 --> is_able_bodied>)>.
+<<$1 --> is_able_bodied> ==> (-- <$1 --> has_a_disability>)>.
+
+user:
+Translate the following question into Narsese:
+Tiffany is able-bodied.
+
+assistant:
+<{Tiffany} --> is_able_bodied>?
+
+user:
+Translate the following text into Narsese:
+For every human, either they are multilingual or monolingual, but not both. Anakin is multilingual.
+
+assistant:
+<<$1 --> multilingual> ==> (-- <$1 --> monolingual>)>.
+<<$1 --> monolingual> ==> (-- <$1 --> multilingual>)>.
+<{Anakin} --> multilingual>.
+
+user:
+Translate the following question into Narsese:
+Anakin is not monolingual.
+
+assistant:
+(-- <{Anakin} --> monolingual>)?
+
+user:
+Translate the following text into Narsese:
+For Santino, either he grows exotic fruits or he learns traditional skills, but not both. Santino does not learn traditional skills.
+
+assistant:
+<<{Santino} --> learns_traditional_skills> ==> (-- <{Santino} --> grow_exotic_fruits>)>.
+<<{Santino} --> grow_exotic_fruits> ==> (-- <{Santino} --> learns_traditional_skills>)>.
+(-- <{Santino} --> learns_traditional_skills>).
+
+user:
+Translate the following question into Narsese:
+If Santino grows exotic fruits, then he can either start a successful business or promote sustainable practices, but not both.
+
+assistant:
+<<{Santino} --> start_successful_business> ==> (-- <{Santino} --> promote_sustainable_practices>)>?
+
+user:
+Translate the following text into Narsese:
+Natalie either has a weakness or is resilient, but not both. Natalie is resilient or fearless (or both). Natalie has a weakness.
+
+assistant:
+<<{Natalie} --> has_weakness> ==> (-- <{Natalie} --> resilient>)>.
+<<{Natalie} --> resilient> ==> (-- <{Natalie} --> has_weakness>)>.
+<(-- <{Natalie} --> resilient>) ==> <{Natalie} --> fearless>>>.
+<(-- <{Natalie} --> fearless>) ==> <{Natalie} --> resilient>>>.
+<{Natalie} --> has_weakness>.
+
+user:
+Translate the following question into Narsese:
+Natalie is fearless.
+
+assistant:
+<{Natalie} --> fearless>?
+
+user:
+Translate the following text into Narsese:
+Owen does not value history. Everly values history or appreciates cultural heritage. Hassan values history or appreciates cultural heritage. If Hassan appreciates cultural heritage or is skilled in traditional techniques, then he creates timeless masterpieces. Hassan does not value history.
+
+assistant:
+(-- <{Owen} --> values_history>).
+<(-- <{Everly} --> values_history>) ==> <{Everly} --> appreciate_cultural_heritage>>>.
+<(-- <{Everly} --> appreciate_cultural_heritage>) ==> <{Everly} --> values_history>>>.
+<(-- <{Hassan} --> values_history>) ==> <{Hassan} --> appreciate_cultural_heritage>>>.
+<(-- <{Hassan} --> appreciate_cultural_heritage>) ==> <{Hassan} --> values_history>>>.
+<<{Hassan} --> appreciate_cultural_heritage> ==> <{Hassan} --> create_timeless_masterpieces>.
+<<{Hassan} --> skilled_in_traditional_techniques> ==> <{Hassan} --> create_timeless_masterpieces>.
+(-- <{Hassan} --> values_history>).
+
+user:
+Translate the following question into Narsese:
+Hassan creates timeless masterpieces.
+
+assistant:
+<{Hassan} --> create_timeless_masterpieces>?
+
+user:
+Translate the following text into Narsese:
+Wyatt does not study environmental science. For all humans, if they are dedicated to solving the water crisis or specialize in desalination technologies (or both), then they help provide clean drinking water. Baylee specializes in desalination technologies. Wyatt specializes in desalination technologies.
+
+assistant:
+(-- <{Wyatt} --> study_environmental_science>).
+<<$1 --> dedicated_to_water_crisis> ==> <$1 --> provide_clean_drinking_water>.
+<<$1 --> specialize_in_desalination_technologies> ==> <$1 --> provide_clean_drinking_water>.
+<{Baylee} --> specialize_in_desalination_technologies>.
+<{Wyatt} --> specialize_in_desalination_technologies>.
+
+user:
+Translate the following question into Narsese:
+Baylee helps to provide clean drinking water.
+
+assistant:
+<{Baylee} --> provide_clean_drinking_water>?
+
+user:
+Translate the following text into Narsese:
+Either Jasiah appreciates art or is indifferent to art, but not both. Anyone who values creativity and respects skill will appreciate art. Jasiah respects skill. Jasiah values creativity. Ryleigh respects skill.
+
+assistant:
+<<{Jasiah} --> appreciates_art> ==> (-- <{Jasiah} --> indifferent_to_art>)>.
+<<{Jasiah} --> indifferent_to_art> ==> (-- <{Jasiah} --> appreciates_art>)>.
+<($1 --> values_creativity && $1 --> respects_skill) ==> <$1 --> appreciates_art>>>.
+<{Jasiah} --> respects_skill>.
+<{Jasiah} --> values_creativity>.
+<{Ryleigh} --> respects_skill>.
+
+user:
+Translate the following question into Narsese:
+Jasiah is not indifferent to art.
+
+assistant:
+(-- <{Jasiah} --> indifferent_to_art>)?
+
+user:
+Translate the following text into Narsese:
+Clay expresses himself. Axl does not nourish his creativity. Clay builds confidence. If Clay expresses himself, then he can either build confidence or inspire others, but not both.
+
+assistant:
+<{Clay} --> expresses_themself>.
+(-- <{Axl} --> nourishes_creativity>).
+<{Clay} --> builds_confidence>.
+<<{Clay} --> builds_confidence> ==> (-- <{Clay} --> inspires_others>)>.
+<<{Clay} --> inspires_others> ==> (-- <{Clay} --> builds_confidence>)>.
+<<{Clay} --> expresses_themself> ==> <{Clay} --> builds_confidence>.
+<<{Clay} --> expresses_themself> ==> <{Clay} --> inspires_others>.
+
+user:
+Translate the following question into Narsese:
+Clay does not produce acclaimed art.
+
+assistant:
+(-- <{Clay} --> produces_acclaimed_art>)?
+
+user:
+Translate the following text into Narsese:
+If Zaylee is confident, then she is either self-accepting or body-positive, but not both. Aleah is confident. If Mack is confident, then she is either self-accepting or body-positive, but not both. Zaylee is either critical of stereotypes or body-positive, but not both. Zaylee is critical of stereotypes. Zaylee is confident.
+
+assistant:
+<<{Zaylee} --> self_accepting> ==> (-- <{Zaylee} --> body_positive>)>.
+<<{Zaylee} --> body_positive> ==> (-- <{Zaylee} --> self_accepting>)>.
+<<{Zaylee} --> confident> ==> <{Zaylee} --> self_accepting>.
+<<{Zaylee} --> confident> ==> <{Zaylee} --> body_positive>.
+<{Aleah} --> confident>.
+<<{Mack} --> self_accepting> ==> (-- <{Mack} --> body_positive>)>.
+<<{Mack} --> body_positive> ==> (-- <{Mack} --> self_accepting>)>.
+<<{Mack} --> confident> ==> <{Mack} --> self_accepting>.
+<<{Mack} --> confident> ==> <{Mack} --> body_positive>.
+<<{Zaylee} --> critical_of_stereotypes> ==> (-- <{Zaylee} --> body_positive>)>.
+<<{Zaylee} --> body_positive> ==> (-- <{Zaylee} --> critical_of_stereotypes>)>.
+<{Zaylee} --> critical_of_stereotypes>.
+<{Zaylee} --> confident>.
+
+user:
+Translate the following question into Narsese:
+Zaylee is self-accepting.
+
+assistant:
+<{Zaylee} --> self_accepting>?
+
+user:
+Translate the following text into Narsese:
+Azriel does not know the troposphere. Every bird either knows the troposphere or reveres Joziah (or both). Every bird either knows the troposphere or reveres Azriel (or both).
+
+assistant:
+(-- <{Azriel} --> know_the_troposphere>).
+<(-- <{Joziah} --> know_the_troposphere>) ==> <{Joziah} --> revere_Joziah>>>.
+<(-- <{Joziah} --> revere_Joziah>) ==> <{Joziah} --> know_the_troposphere>>>.
+<(-- <{Azriel} --> know_the_troposphere>) ==> <{Azriel} --> revere_Azriel>>>.
+<(-- <{Azriel} --> revere_Azriel>) ==> <{Azriel} --> know_the_troposphere>>>.
+
+user:
+Translate the following question into Narsese:
+Every bird reveres Azriel.
+
+assistant:
+<{Azriel} --> revere_Azriel>?
+
+user:
+Translate the following text into Narsese:
+Mateo lies often. Cakes lies often. If Cakes is dishonest, then he is either manipulative or isolated (or both). Cakes is not manipulative. Any snake that often breaks promises or lies often is dishonest.
+
+assistant:
+<{Mateo} --> lies_often>.
+<{Cakes} --> lies_often>.
+<<{Cakes} --> dishonest> ==> <{Cakes} --> manipulative>.
+<<{Cakes} --> dishonest> ==> <{Cakes} --> isolated>.
+(-- <{Cakes} --> manipulative>).
+<<$1 --> breaks_promises> ==> <$1 --> dishonest>.
+<<$1 --> lies_often> ==> <$1 --> dishonest>.
+
+user:
+Translate the following question into Narsese:
+Cakes is isolated.
+
+assistant:
+<{Cakes} --> isolated>?
+
+user:
+Translate the following text into Narsese:
+Nolan is visionary. Nolan creates iconic landmarks. Levi is visionary. If Nolan is visionary, then he can either create iconic landmarks or leave lasting legacies, but not both.
+
+assistant:
+<{Nolan} --> visionary>.
+<{Nolan} --> create_iconic_landmarks>.
+<{Levi} --> visionary>.
+<<{Nolan} --> create_iconic_landmarks> ==> (-- <{Nolan} --> leave_lasting_legacies>)>.
+<<{Nolan} --> leave_lasting_legacies> ==> (-- <{Nolan} --> create_iconic_landmarks>)>.
+<<{Nolan} --> visionary> ==> <{Nolan} --> create_iconic_landmarks>.
+<<{Nolan} --> visionary> ==> <{Nolan} --> leave_lasting_legacies>.
+
+user:
+Translate the following question into Narsese:
+Nolan does not leave lasting legacies.
+
+assistant:
+(-- <{Nolan} --> leave_lasting_legacies>)?
+
+user:
+Translate the following text into Narsese:
+If Ryland is passionate about wine, then he can either produce high-quality wine or preserve family tradition, but not both. Ocean does not produce high-quality wine. Ryland is passionate about wine. Ryland does not produce high-quality wine.
+
+assistant:
+<<{Ryland} --> produce_high_quality_wine> ==> (-- <{Ryland} --> preserve_family_tradition>)>.
+<<{Ryland} --> preserve_family_tradition> ==> (-- <{Ryland} --> produce_high_quality_wine>)>.
+<<{Ryland} --> passionate_about_wine> ==> <{Ryland} --> produce_high_quality_wine>.
+<<{Ryland} --> passionate_about_wine> ==> <{Ryland} --> preserve_family_tradition>.
+(-- <{Ocean} --> produce_high_quality_wine>).
+<{Ryland} --> passionate_about_wine>.
+(-- <{Ryland} --> produce_high_quality_wine>).
+
+user:
+Translate the following question into Narsese:
+Ryland preserves the family tradition.
+
+assistant:
+<{Ryland} --> preserve_family_tradition>?
+
+user:
+Translate the following text into Narsese:
+Chanel is a skilled skier.
+
+assistant:
+<{Chanel} --> skilled_skier>.
+
+user:
+Translate the following question into Narsese:
+Madisyn does not compete internationally.
+
+assistant:
+(-- <{Madisyn} --> compete_internationally>)?
+
+user:
+Translate the following text into Narsese:
+Mae appreciates local customs. Mae either speaks more than one language or values cultural diversity (or both). Mae lives abroad. If Mae lives abroad, then she either speaks more than one language or appreciates local customs (but not both).
+
+assistant:
+<{Mae} --> appreciate_local_customs>.
+<(-- <{Mae} --> speak_more_than_one_language>) ==> <{Mae} --> value_cultural_diversity>>>.
+<(-- <{Mae} --> value_cultural_diversity>) ==> <{Mae} --> speak_more_than_one_language>>>.
+<{Mae} --> lives_abroad>.
+<<{Mae} --> speak_more_than_one_language> ==> (-- <{Mae} --> appreciate_local_customs>)>.
+<<{Mae} --> appreciate_local_customs> ==> (-- <{Mae} --> speak_more_than_one_language>)>.
+<<{Mae} --> lives_abroad> ==> <{Mae} --> speak_more_than_one_language>.
+<<{Mae} --> lives_abroad> ==> <{Mae} --> appreciate_local_customs>.
+
+user:
+Translate the following question into Narsese:
+Mae values cultural diversity.
+
+assistant:
+<{Mae} --> value_cultural_diversity>?
+
+user:
+Translate the following text into Narsese:
+If Zayden studies electricity, then he can either cure diseases or advance scientific knowledge, but not both. Zayden cures diseases. Zayden studies electricity. If Kiaan studies electricity, then he can either cure diseases or advance scientific knowledge, but not both. Kiaan cures diseases.
+
+assistant:
+<<{Zayden} --> cure_diseases> ==> (-- <{Zayden} --> advance_scientific_knowledge>)>.
+<<{Zayden} --> advance_scientific_knowledge> ==> (-- <{Zayden} --> cure_diseases>)>.
+<<{Zayden} --> study_electricity> ==> <{Zayden} --> cure_diseases>.
+<<{Zayden} --> study_electricity> ==> <{Zayden} --> advance_scientific_knowledge>.
+<{Zayden} --> cure_diseases>.
+<{Zayden} --> study_electricity>.
+<<{Kiaan} --> cure_diseases> ==> (-- <{Kiaan} --> advance_scientific_knowledge>)>.
+<<{Kiaan} --> advance_scientific_knowledge> ==> (-- <{Kiaan} --> cure_diseases>)>.
+<<{Kiaan} --> study_electricity> ==> <{Kiaan} --> cure_diseases>.
+<<{Kiaan} --> study_electricity> ==> <{Kiaan} --> advance_scientific_knowledge>.
+<{Kiaan} --> cure_diseases>.
+
+user:
+Translate the following question into Narsese:
+Zayden does not advance scientific knowledge.
+
+assistant:
+(-- <{Zayden} --> advance_scientific_knowledge>)?
+
+user:
+Translate the following text into Narsese:
+Lilith is either an experienced warrior or an inexperienced warrior, but not both. Lilith is either a skilled fighter or an experienced warrior. Lilith is not a skilled fighter. If Lilith either wins battles or leads soldiers (but not both), then she is an experienced warrior.
+
+assistant:
+<<{Lilith} --> experienced_warrior> ==> (-- <{Lilith} --> inexperienced_warrior>)>.
+<<{Lilith} --> inexperienced_warrior> ==> (-- <{Lilith} --> experienced_warrior>)>.
+<(-- <{Lilith} --> skilled_fighter>) ==> <{Lilith} --> experienced_warrior>>>.
+<(-- <{Lilith} --> experienced_warrior>) ==> <{Lilith} --> skilled_fighter>>>.
+(-- <{Lilith} --> skilled_fighter>).
+<<{Lilith} --> wins_battles> ==> (-- <{Lilith} --> leads_soldiers>)>.
+<<{Lilith} --> leads_soldiers> ==> (-- <{Lilith} --> wins_battles>)>.
+<<{Lilith} --> wins_battles> ==> <{Lilith} --> experienced_warrior>.
+<<{Lilith} --> leads_soldiers> ==> <{Lilith} --> experienced_warrior>.
+
+user:
+Translate the following question into Narsese:
+Lilith is not an inexperienced warrior.
+
+assistant:
+(-- <{Lilith} --> inexperienced_warrior>)?
+
+user:
+Translate the following text into Narsese:
+Adriana is rare. If Adriana is rare, then it has either medicinal properties or ecological importance, but not both. Promise is rare. Promise has ecological importance. If Promise is rare, then it has either medicinal properties or ecological importance, but not both.
+
+assistant:
+<{Adriana} --> rare>.
+<<{Adriana} --> medicinal_properties> ==> (-- <{Adriana} --> ecological_importance>)>.
+<<{Adriana} --> ecological_importance> ==> (-- <{Adriana} --> medicinal_properties>)>.
+<<{Adriana} --> rare> ==> <{Adriana} --> medicinal_properties>.
+<<{Adriana} --> rare> ==> <{Adriana} --> ecological_importance>.
+<{Promise} --> rare>.
+<{Promise} --> ecological_importance>.
+<<{Promise} --> medicinal_properties> ==> (-- <{Promise} --> ecological_importance>)>.
+<<{Promise} --> ecological_importance> ==> (-- <{Promise} --> medicinal_properties>)>.
+<<{Promise} --> rare> ==> <{Promise} --> medicinal_properties>.
+<<{Promise} --> rare> ==> <{Promise} --> ecological_importance>.
+
+user:
+Translate the following question into Narsese:
+Promise has medicinal properties.
+
+assistant:
+<{Promise} --> medicinal_properties>?
+
+user:
+Translate the following text into Narsese:
+For Molly, either she hosts community events or she spreads holiday cheer, but it's not necessary to do both. Molly hosts community events.
+
+assistant:
+<<{Molly} --> host_community_events> ==> (-- <{Molly} --> spread_holiday_cheer>)>.
+<<{Molly} --> spread_holiday_cheer> ==> (-- <{Molly} --> host_community_events>)>.
+<{Molly} --> host_community_events>.
+
+user:
+Translate the following question into Narsese:
+If Molly is kind to children, then she either volunteers at a charity or spreads holiday cheer (or both).
+
+assistant:
+<<{Molly} --> kind_to_children> ==> <{Molly} --> volunteer_at_charity>?
+
+user:
+Translate the following text into Narsese:
+Mario either enjoys city life or is outdoorsy. Dior either enjoys city life or is outdoorsy. Mario either loves cities or is outdoorsy. Mario is either an outdoorsy person or an indoor person, but not both. Mario does not enjoy city life.
+
+assistant:
+<(-- <{Mario} --> enjoys_city_life>) ==> <{Mario} --> outdoorsy>>>.
+<(-- <{Mario} --> outdoorsy>) ==> <{Mario} --> enjoys_city_life>>>.
+<(-- <{Dior} --> enjoys_city_life>) ==> <{Dior} --> outdoorsy>>>.
+<(-- <{Dior} --> outdoorsy>) ==> <{Dior} --> enjoys_city_life>>>.
+<(-- <{Mario} --> loves_cities>) ==> <{Mario} --> outdoorsy>>>.
+<(-- <{Mario} --> outdoorsy>) ==> <{Mario} --> loves_cities>>>.
+<<{Mario} --> outdoorsy> ==> (-- <{Mario} --> indoor_person>)>.
+<<{Mario} --> indoor_person> ==> (-- <{Mario} --> outdoorsy>)>.
+(-- <{Mario} --> enjoys_city_life>).
+
+user:
+Translate the following question into Narsese:
+Mario is an indoor person.
+
+assistant:
+<{Mario} --> indoor_person>?
+
+user:
+Translate the following text into Narsese:
+Calvin wears glasses. Cassian wears glasses. If Kiya is an ophthalmologist, then he either wears glasses or has good vision, but not both. Either Cassian has good vision or he has poor vision, but not both. Cassian is an ophthalmologist. Either Ameer has good vision or he has poor vision, but not both. If Cassian takes care of his eyes and eats healthy food, then he has good vision. If Cassian is an ophthalmologist, then he either wears glasses or has good vision, but not both.
+
+assistant:
+<{Calvin} --> wears_glasses>.
+<{Cassian} --> wears_glasses>.
+<<{Kiya} --> wears_glasses> ==> (-- <{Kiya} --> has_good_vision>)>.
+<<{Kiya} --> has_good_vision> ==> (-- <{Kiya} --> wears_glasses>)>.
+<<{Kiya} --> is_ophthalmologist> ==> <{Kiya} --> wears_glasses>.
+<<{Kiya} --> is_ophthalmologist> ==> <{Kiya} --> has_good_vision>.
+<<{Cassian} --> has_good_vision> ==> (-- <{Cassian} --> has_poor_vision>)>.
+<<{Cassian} --> has_poor_vision> ==> (-- <{Cassian} --> has_good_vision>)>.
+<{Cassian} --> is_ophthalmologist>.
+<<{Ameer} --> has_good_vision> ==> (-- <{Ameer} --> has_poor_vision>)>.
+<<{Ameer} --> has_poor_vision> ==> (-- <{Ameer} --> has_good_vision>)>.
+<({Cassian} --> takes_care_of_eyes && {Cassian} --> eats_healthy_food) ==> <{Cassian} --> has_good_vision>>>.
+<<{Cassian} --> wears_glasses> ==> (-- <{Cassian} --> has_good_vision>)>.
+<<{Cassian} --> has_good_vision> ==> (-- <{Cassian} --> wears_glasses>)>.
+<<{Cassian} --> is_ophthalmologist> ==> <{Cassian} --> wears_glasses>.
+<<{Cassian} --> is_ophthalmologist> ==> <{Cassian} --> has_good_vision>.
+
+user:
+Translate the following question into Narsese:
+Cassian has poor vision.
+
+assistant:
+<{Cassian} --> has_poor_vision>?
+
+user:
+Translate the following text into Narsese:
+Adam has compassion or provides good care (or both). Adam is philanthropic. If Adam is medically trained, then he either has good bedside manner or has compassion (but not both). If Adam is philanthropic, then he is either compassionate or empathetic (but not both). Adam is empathetic.
+
+assistant:
+<(-- <{Adam} --> has_compassion>) ==> <{Adam} --> provides_good_care>>>.
+<(-- <{Adam} --> provides_good_care>) ==> <{Adam} --> has_compassion>>>.
+<{Adam} --> is_philanthropic>.
+<<{Adam} --> has_good_bedside_manner> ==> (-- <{Adam} --> has_compassion>)>.
+<<{Adam} --> has_compassion> ==> (-- <{Adam} --> has_good_bedside_manner>)>.
+<<{Adam} --> is_medically_trained> ==> <{Adam} --> has_good_bedside_manner>.
+<<{Adam} --> is_medically_trained> ==> <{Adam} --> has_compassion>.
+<<{Adam} --> has_compassion> ==> (-- <{Adam} --> is_empathetic>)>.
+<<{Adam} --> is_empathetic> ==> (-- <{Adam} --> has_compassion>)>.
+<<{Adam} --> is_philanthropic> ==> <{Adam} --> has_compassion>.
+<<{Adam} --> is_philanthropic> ==> <{Adam} --> is_empathetic>.
+<{Adam} --> is_empathetic>.
+
+user:
+Translate the following question into Narsese:
+Adam provides good care.
+
+assistant:
+<{Adam} --> provides_good_care>?
+
+user:
+Translate the following text into Narsese:
+Toots is either independent or inspiring (or both). Toots has a curious nature. If Toots is mysterious, then she is both independent and encourages creativity. Toots is either curious or independent, but not necessarily both.
+
+assistant:
+<(-- <{Toots} --> independent>) ==> <{Toots} --> inspiring>>>.
+<(-- <{Toots} --> inspiring>) ==> <{Toots} --> independent>>>.
+<{Toots} --> has_curious_nature>.
+<<{Toots} --> mysterious> ==> <{Toots} --> independent>.
+<<{Toots} --> mysterious> ==> <{Toots} --> encourage_creativity>.
+<<{Toots} --> has_curious_nature> ==> (-- <{Toots} --> independent>)>.
+<<{Toots} --> independent> ==> (-- <{Toots} --> has_curious_nature>)>.
+
+user:
+Translate the following question into Narsese:
+Toots is inspiring.
+
+assistant:
+<{Toots} --> inspiring>?
+
+user:
+Translate the following text into Narsese:
+Legacy does not adopt healthier habits.
+
+assistant:
+(-- <{Legacy} --> adopt_healthier_habits>).
+
+user:
+Translate the following question into Narsese:
+Ford's cholesterol levels do not lower.
+
+assistant:
+(-- <{Ford} --> lower_cholesterol_levels>)?
+
+user:
+Translate the following text into Narsese:
+Luca feels confident. Jaiden feels confident. If Dr. Jaiden Bianchi's patients have healthy skin, then they either look younger or feel confident, but not both. If Dr. Luca Bianchi's patients have healthy skin, then they either look younger or feel confident, but not both. Dr. Luca Bianchi's patients have healthy skin.
+
+assistant:
+<{Luca} --> feels_confident>.
+<{Jaiden} --> feels_confident>.
+<<{Jaiden} --> looks_younger> ==> (-- <{Jaiden} --> feels_confident>)>.
+<<{Jaiden} --> feels_confident> ==> (-- <{Jaiden} --> looks_younger>)>.
+<<{Jaiden} --> has_healthy_skin> ==> <{Jaiden} --> looks_younger>.
+<<{Jaiden} --> has_healthy_skin> ==> <{Jaiden} --> feels_confident>.
+<<{Luca} --> looks_younger> ==> (-- <{Luca} --> feels_confident>)>.
+<<{Luca} --> feels_confident> ==> (-- <{Luca} --> looks_younger>)>.
+<<{Luca} --> has_healthy_skin> ==> <{Luca} --> looks_younger>.
+<<{Luca} --> has_healthy_skin> ==> <{Luca} --> feels_confident>.
+<{Luca} --> has_healthy_skin>.
+
+user:
+Translate the following question into Narsese:
+Luca's patients do not look younger.
+
+assistant:
+(-- <{Luca} --> looks_younger>)?
+
+user:
+Translate the following text into Narsese:
+Bambi enjoys apple cider. Zechariah explores the outskirts of the forest. If Zechariah explores the outskirts of the forest, then she either makes friends with humans or develops taste preferences (or both). Bambi explores the outskirts of the forest. If Bambi explores the outskirts of the forest, then she either makes friends with humans or develops taste preferences (or both). If Bambi enjoys apple cider, then she either visits festivals or makes friends with humans, but not both. Bambi does not develop taste preferences. If Zechariah enjoys apple cider, then she either visits festivals or makes friends with humans, but not both. Bambi either roams the forest or makes friends with humans.
+
+assistant:
+<{Bambi} --> enjoy_apple_cider>.
+<{Zechariah} --> explore_outskirts>.
+<<{Zechariah} --> explore_outskirts> ==> <{Zechariah} --> make_friends_with_humans>.
+<<{Zechariah} --> explore_outskirts> ==> <{Zechariah} --> develop_taste_preferences>.
+<{Bambi} --> explore_outskirts>.
+<<{Bambi} --> explore_outskirts> ==> <{Bambi} --> make_friends_with_humans>.
+<<{Bambi} --> explore_outskirts> ==> <{Bambi} --> develop_taste_preferences>.
+<<{Bambi} --> visit_festivals> ==> (-- <{Bambi} --> make_friends_with_humans>)>.
+<<{Bambi} --> make_friends_with_humans> ==> (-- <{Bambi} --> visit_festivals>)>.
+<<{Bambi} --> enjoy_apple_cider> ==> <{Bambi} --> visit_festivals>.
+<<{Bambi} --> enjoy_apple_cider> ==> <{Bambi} --> make_friends_with_humans>.
+(-- <{Bambi} --> develop_taste_preferences>).
+<<{Zechariah} --> visit_festivals> ==> (-- <{Zechariah} --> make_friends_with_humans>)>.
+<<{Zechariah} --> make_friends_with_humans> ==> (-- <{Zechariah} --> visit_festivals>)>.
+<<{Zechariah} --> enjoy_apple_cider> ==> <{Zechariah} --> visit_festivals>.
+<<{Zechariah} --> enjoy_apple_cider> ==> <{Zechariah} --> make_friends_with_humans>.
+<(-- <{Bambi} --> roam_forest>) ==> <{Bambi} --> make_friends_with_humans>>>.
+<(-- <{Bambi} --> make_friends_with_humans>) ==> <{Bambi} --> roam_forest>>>.
+
+user:
+Translate the following question into Narsese:
+Bambi does not visit festivals.
+
+assistant:
+(-- <{Bambi} --> visit_festivals>)?
+
+user:
+Translate the following text into Narsese:
+Dr. Goldie does not pursue interdisciplinary research. If Dr. Amelie analyzes rock formations, then she either studies plagioclase or pursues interdisciplinary research (or both). Dr. Amelie does not pursue interdisciplinary research. Dr. Amelie makes a groundbreaking discovery. Amelie analyzes rock formations. If Dr. Goldie analyzes rock formations, then she either studies plagioclase or pursues interdisciplinary research (or both). If Dr. Amelie studies plagioclase, then she can either make a groundbreaking discovery or spark innovation, but not both. Melanie analyzes rock formations. Dr. Allan makes a groundbreaking discovery.
+
+assistant:
+(-- <{Goldie} --> pursue_interdisciplinary_research>).
+<<{Amelie} --> analyze_rock_formations> ==> <{Amelie} --> study_plagioclase>.
+<<{Amelie} --> analyze_rock_formations> ==> <{Amelie} --> pursue_interdisciplinary_research>.
+(-- <{Amelie} --> pursue_interdisciplinary_research>).
+<{Amelie} --> make_groundbreaking_discovery>.
+<{Amelie} --> analyze_rock_formations>.
+<<{Goldie} --> analyze_rock_formations> ==> <{Goldie} --> study_plagioclase>.
+<<{Goldie} --> analyze_rock_formations> ==> <{Goldie} --> pursue_interdisciplinary_research>.
+<<{Amelie} --> make_groundbreaking_discovery> ==> (-- <{Amelie} --> spark_innovation>)>.
+<<{Amelie} --> spark_innovation> ==> (-- <{Amelie} --> make_groundbreaking_discovery>)>.
+<<{Amelie} --> study_plagioclase> ==> <{Amelie} --> make_groundbreaking_discovery>.
+<<{Amelie} --> study_plagioclase> ==> <{Amelie} --> spark_innovation>.
+<{Melanie} --> analyze_rock_formations>.
+<{Allan} --> make_groundbreaking_discovery>.
+
+user:
+Translate the following question into Narsese:
+Dr. Amelie sparks innovation.
+
+assistant:
+<{Amelie} --> spark_innovation>?
+
+user:
+Translate the following text into Narsese:
+Hudson does not inspire young farmers. Hudson has agromania. If Hudson has agromania, then he can either develop innovative farming techniques or inspire young farmers, but not both.
+
+assistant:
+(-- <{Hudson} --> inspire_young_farmers>).
+<{Hudson} --> has_agromania>.
+<<{Hudson} --> develop_innovative_techniques> ==> (-- <{Hudson} --> inspire_young_farmers>)>.
+<<{Hudson} --> inspire_young_farmers> ==> (-- <{Hudson} --> develop_innovative_techniques>)>.
+<<{Hudson} --> has_agromania> ==> <{Hudson} --> develop_innovative_techniques>.
+<<{Hudson} --> has_agromania> ==> <{Hudson} --> inspire_young_farmers>.
+
+user:
+Translate the following question into Narsese:
+Hudson develops innovative farming techniques.
+
+assistant:
+<{Hudson} --> develop_innovative_techniques>?
+
+user:
+Translate the following text into Narsese:
+For all humans, if they have a disability or have artistic talent, then they can create art. Aubrey has a disability.
+
+assistant:
+<<$1 --> has_disability> ==> <$1 --> can_create_art>.
+<<$1 --> has_artistic_talent> ==> <$1 --> can_create_art>.
+<{Aubrey} --> has_disability>.
+
+user:
+Translate the following question into Narsese:
+Aubrey can create art.
+
+assistant:
+<{Aubrey} --> can_create_art>?
+
+user:
+Translate the following text into Narsese:
+If Addilynn rejects modern technology, then she finds solace in traditions. Addilynn does not adapt to societal changes. If Houston rejects modern technology, then she finds solace in traditions. Addilynn either adapts to societal changes or rejects modern technology, but not both. Sweetthang does not adapt to societal changes.
+
+assistant:
+<<{Addilynn} --> reject_modern_technology> ==> <{Addilynn} --> find_solace_in_traditions>.
+(-- <{Addilynn} --> adapt_to_societal_changes>).
+<<{Houston} --> reject_modern_technology> ==> <{Houston} --> find_solace_in_traditions>.
+<<{Addilynn} --> adapt_to_societal_changes> ==> (-- <{Addilynn} --> reject_modern_technology>)>.
+<<{Addilynn} --> reject_modern_technology> ==> (-- <{Addilynn} --> adapt_to_societal_changes>)>.
+(-- <{Sweetthang} --> adapt_to_societal_changes>).
+
+user:
+Translate the following question into Narsese:
+Addilynn finds solace in traditions.
+
+assistant:
+<{Addilynn} --> find_solace_in_traditions>?
+
+user:
+Translate the following text into Narsese:
+If Raul is injured, then he either gives up or perseveres, but not both. If Raul faces adversity, then he either seeks medical attention or gets injured (or both). Pudding suffers an accident. Raul suffers an accident. Raul perseveres. If someone suffers an accident, then they are injured. If Sara is injured, then he either gives up or perseveres, but not both.
+
+assistant:
+<<{Raul} --> give_up> ==> (-- <{Raul} --> persevere>)>.
+<<{Raul} --> persevere> ==> (-- <{Raul} --> give_up>)>.
+<<{Raul} --> injured> ==> <{Raul} --> give_up>.
+<<{Raul} --> injured> ==> <{Raul} --> persevere>.
+<<{Raul} --> face_adversity> ==> <{Raul} --> seek_medical_attention>.
+<<{Raul} --> face_adversity> ==> <{Raul} --> injured>.
+<{Pudding} --> suffer_accident>.
+<{Raul} --> suffer_accident>.
+<{Raul} --> persevere>.
+<<$1 --> suffer_accident> ==> <$1 --> injured>.
+<<{Sara} --> give_up> ==> (-- <{Sara} --> persevere>)>.
+<<{Sara} --> persevere> ==> (-- <{Sara} --> give_up>)>.
+<<{Sara} --> injured> ==> <{Sara} --> give_up>.
+<<{Sara} --> injured> ==> <{Sara} --> persevere>.
+
+user:
+Translate the following question into Narsese:
+Raul gives up.
+
+assistant:
+<{Raul} --> give_up>?
+
+user:
+Translate the following text into Narsese:
+If Kenji is inquisitive, then he is either exploring new ideas or conducting research, but not both. Kenji either collects data or conducts research. If Langston is inquisitive, then he is either exploring new ideas or conducting research, but not both. If Andrew conducts research, then he makes new discoveries. Kenji is exploring new ideas. Kenji is inquisitive. Langston is exploring new ideas.
+
+assistant:
+<<{Kenji} --> explore_new_ideas> ==> (-- <{Kenji} --> conduct_research>)>.
+<<{Kenji} --> conduct_research> ==> (-- <{Kenji} --> explore_new_ideas>)>.
+<<{Kenji} --> is_inquisitive> ==> <{Kenji} --> explore_new_ideas>.
+<<{Kenji} --> is_inquisitive> ==> <{Kenji} --> conduct_research>.
+<(-- <{Kenji} --> collects_data>) ==> <{Kenji} --> conduct_research>>>.
+<(-- <{Kenji} --> conduct_research>) ==> <{Kenji} --> collects_data>>>.
+<<{Langston} --> explore_new_ideas> ==> (-- <{Langston} --> conduct_research>)>.
+<<{Langston} --> conduct_research> ==> (-- <{Langston} --> explore_new_ideas>)>.
+<<{Langston} --> is_inquisitive> ==> <{Langston} --> explore_new_ideas>.
+<<{Langston} --> is_inquisitive> ==> <{Langston} --> conduct_research>.
+<<{Andrew} --> conduct_research> ==> <{Andrew} --> make_new_discoveries>.
+<{Kenji} --> explore_new_ideas>.
+<{Kenji} --> is_inquisitive>.
+<{Langston} --> explore_new_ideas>.
+
+user:
+Translate the following question into Narsese:
+Kenji makes new discoveries.
+
+assistant:
+<{Kenji} --> make_new_discoveries>?
+
+user:
+Translate the following text into Narsese:
+Mohammad is not curious. If Sailor plays fiercely, then she has charisma and gets into trouble.
+
+assistant:
+(-- <{Mohammad} --> curious>).
+<<{Sailor} --> play_fiercely> ==> <{Sailor} --> have_charisma>.
+<<{Sailor} --> play_fiercely> ==> <{Sailor} --> get_into_trouble>.
+
+user:
+Translate the following question into Narsese:
+If Sailor gets into trouble and is cute, then she will be forgiven.
+
+assistant:
+<({Sailor} --> get_into_trouble && {Sailor} --> be_cute) ==> <{Sailor} --> be_forgiven>>>?
+
+user:
+Translate the following text into Narsese:
+Lydia experiments with unconventional materials. If Lydia experiments with unconventional materials or explores unique themes, then she creates thought-provoking art. Lydia does not explore unique themes.
+
+assistant:
+<{Lydia} --> experiment_with_unconventional_materials>.
+<<{Lydia} --> experiment_with_unconventional_materials> ==> <{Lydia} --> create_thought_prooking_art>.
+<<{Lydia} --> explore_unique_themes> ==> <{Lydia} --> create_thought_prooking_art>.
+(-- <{Lydia} --> explore_unique_themes>).
+
+user:
+Translate the following question into Narsese:
+Lydia creates thought-provoking art.
+
+assistant:
+<{Lydia} --> create_thought_prooking_art>?
+
+user:
+Translate the following text into Narsese:
+Eli has a passion for ecology. Iris has a passion for ecology. Anyone who has passion for ecology and develops innovative solutions supports environmental causes. Kaiser develops innovative solutions. Iris develops innovative solutions.
+
+assistant:
+<{Eli} --> has_passion_for_ecology>.
+<{Iris} --> has_passion_for_ecology>.
+<($1 --> has_passion_for_ecology && $1 --> develops_innovative_solutions) ==> <$1 --> support_environmental_causes>>>.
+<{Kaiser} --> develops_innovative_solutions>.
+<{Iris} --> develops_innovative_solutions>.
+
+user:
+Translate the following question into Narsese:
+Iris does not care for wildlife.
+
+assistant:
+(-- <{Iris} --> care_for_wildlife>)?
+
+user:
+Translate the following text into Narsese:
+If Ariah either has vocal cords or speaks fluently (but not both), then she is able to sing. Adalyn has vocal cords. Ariah does not speak fluently. Either Ariah is able to sing or she is unable to sing, but not both. If Ariah has a musical talent, then she is either able to sing or play a musical instrument, but not both. Adalyn does not speak fluently. If Tomas either has vocal cords or speaks fluently (but not both), then she is able to sing. Ariah has vocal cords.
+
+assistant:
+<<{Ariah} --> has_vocal_cords> ==> (-- <{Ariah} --> speaks_fluently>)>.
+<<{Ariah} --> speaks_fluently> ==> (-- <{Ariah} --> has_vocal_cords>)>.
+<<{Ariah} --> has_vocal_cords> ==> <{Ariah} --> able_to_sing>.
+<<{Ariah} --> speaks_fluently> ==> <{Ariah} --> able_to_sing>.
+<{Adalyn} --> has_vocal_cords>.
+(-- <{Ariah} --> speaks_fluently>).
+<<{Ariah} --> able_to_sing> ==> (-- <{Ariah} --> unable_to_sing>)>.
+<<{Ariah} --> unable_to_sing> ==> (-- <{Ariah} --> able_to_sing>)>.
+<<{Ariah} --> able_to_sing> ==> (-- <{Ariah} --> plays_a_musical_instrument>)>.
+<<{Ariah} --> plays_a_musical_instrument> ==> (-- <{Ariah} --> able_to_sing>)>.
+<<{Ariah} --> has_a_musical_talent> ==> <{Ariah} --> able_to_sing>.
+<<{Ariah} --> has_a_musical_talent> ==> <{Ariah} --> plays_a_musical_instrument>.
+(-- <{Adalyn} --> speaks_fluently>).
+<<{Tomas} --> has_vocal_cords> ==> (-- <{Tomas} --> speaks_fluently>)>.
+<<{Tomas} --> speaks_fluently> ==> (-- <{Tomas} --> has_vocal_cords>)>.
+<<{Tomas} --> has_vocal_cords> ==> <{Tomas} --> able_to_sing>.
+<<{Tomas} --> speaks_fluently> ==> <{Tomas} --> able_to_sing>.
+<{Ariah} --> has_vocal_cords>.
+
+user:
+Translate the following question into Narsese:
+Ariah is not unable to sing.
+
+assistant:
+(-- <{Ariah} --> unable_to_sing>)?
+
+user:
+Translate the following text into Narsese:
+Sky works alone. Sky either works alone or collaborates with artists, but not both. If Sky is open-minded, then she will collaborate with artists.
+
+assistant:
+<{Sky} --> work_alone>.
+<<{Sky} --> work_alone> ==> (-- <{Sky} --> collaborate_with_artists>)>.
+<<{Sky} --> collaborate_with_artists> ==> (-- <{Sky} --> work_alone>)>.
+<<{Sky} --> be_open_minded> ==> <{Sky} --> collaborate_with_artists>.
+
+user:
+Translate the following question into Narsese:
+Sky develops a unique style.
+
+assistant:
+<{Sky} --> develop_unique_style>?
+
+user:
+Translate the following text into Narsese:
+Aviana does not think creatively. Aviana is a genius. Sabrina does not think creatively. If Aviana is a genius, then she will produce innovative work and gain global recognition. Greyson experiments rigorously. Aviana experiments rigorously. If Aviana either thinks creatively or experiments rigorously (but not both), then she produces innovative work.
+
+assistant:
+(-- <{Aviana} --> thinks_creatively>).
+<{Aviana} --> genius>.
+(-- <{Sabrina} --> thinks_creatively>).
+<<{Aviana} --> genius> ==> <{Aviana} --> produce_innovative_work>.
+<<{Aviana} --> genius> ==> <{Aviana} --> gain_global_recognition>.
+<{Greyson} --> experiments_rigorously>.
+<{Aviana} --> experiments_rigorously>.
+<<{Aviana} --> thinks_creatively> ==> (-- <{Aviana} --> experiments_rigorously>)>.
+<<{Aviana} --> experiments_rigorously> ==> (-- <{Aviana} --> thinks_creatively>)>.
+<<{Aviana} --> thinks_creatively> ==> <{Aviana} --> produce_innovative_work>.
+<<{Aviana} --> experiments_rigorously> ==> <{Aviana} --> produce_innovative_work>.
+
+user:
+Translate the following question into Narsese:
+Aviana gains global recognition.
+
+assistant:
+<{Aviana} --> gain_global_recognition>?
+
+user:
+Translate the following text into Narsese:
+Louis is either a struggling artist or an established artist, but not both. If Diamond experiments with media, then he either gains recognition or is a struggling artist (or both). Rylan experiments with media. Jaden does not gain recognition. If Louis experiments with media, then he either gains recognition or is a struggling artist (or both). Louis experiments with media. Louis does not gain recognition. Louis creates masterpieces or is a struggling artist (or both).
+
+assistant:
+<<{Louis} --> struggling_artist> ==> (-- <{Louis} --> established_artist>)>.
+<<{Louis} --> established_artist> ==> (-- <{Louis} --> struggling_artist>)>.
+<<{Diamond} --> experiment_with_media> ==> <{Diamond} --> gain_recognition>.
+<<{Diamond} --> experiment_with_media> ==> <{Diamond} --> struggling_artist>.
+<{Rylan} --> experiment_with_media>.
+(-- <{Jaden} --> gain_recognition>).
+<<{Louis} --> experiment_with_media> ==> <{Louis} --> gain_recognition>.
+<<{Louis} --> experiment_with_media> ==> <{Louis} --> struggling_artist>.
+<{Louis} --> experiment_with_media>.
+(-- <{Louis} --> gain_recognition>).
+<(-- <{Louis} --> creates_masterpieces>) ==> <{Louis} --> struggling_artist>>>.
+<(-- <{Louis} --> struggling_artist>) ==> <{Louis} --> creates_masterpieces>>>.
+
+user:
+Translate the following question into Narsese:
+Louis is not an established artist.
+
+assistant:
+(-- <{Louis} --> established_artist>)?
+
+user:
+Translate the following text into Narsese:
+If Langston maintains his cover, then he gathers intelligence and is trained for the mission. Langston receives the signal. Langston maintains his cover. Langston gathers intelligence. For all humans, if they receive the signal and are trained for the mission, then they will take action.
+
+assistant:
+<<{Langston} --> maintain_cover> ==> <{Langston} --> gather_intelligence>.
+<<{Langston} --> maintain_cover> ==> <{Langston} --> trained_for_mission>.
+<{Langston} --> receive_the_signal>.
+<{Langston} --> maintain_cover>.
+<{Langston} --> gather_intelligence>.
+<($1 --> receive_the_signal && $1 --> trained_for_mission) ==> <$1 --> take_action>>>.
+
+user:
+Translate the following question into Narsese:
+Langston will take action.
+
+assistant:
+<{Langston} --> take_action>?
+
+user:
+Translate the following text into Narsese:
+Alden has conducting experience. Barrett has conducting experience. If Barrett studies classical music or has conducting experience, then he becomes a renowned conductor.
+
+assistant:
+<{Alden} --> have_conducting_experience>.
+<{Barrett} --> have_conducting_experience>.
+<<{Barrett} --> study_classical_music> ==> <{Barrett} --> become_a_renowned_conductor>.
+<<{Barrett} --> have_conducting_experience> ==> <{Barrett} --> become_a_renowned_conductor>.
+
+user:
+Translate the following question into Narsese:
+Barrett becomes a renowned conductor.
+
+assistant:
+<{Barrett} --> become_a_renowned_conductor>?
+
+user:
+Translate the following text into Narsese:
+For all cats, if a cat survived a fire, then it either has luck or found safe shelter (or both). Munchkin survived a fire. Munchkin does not have luck.
+
+assistant:
+<<$1 --> survived_fire> ==> <$1 --> has_luck>.
+<<$1 --> survived_fire> ==> <$1 --> found_safe_shelter>.
+<{Munchkin} --> survived_fire>.
+(-- <{Munchkin} --> has_luck>).
+
+user:
+Translate the following question into Narsese:
+Munchkin found safe shelter.
+
+assistant:
+<{Munchkin} --> found_safe_shelter>?
+
+user:
+Translate the following text into Narsese:
+If Lian is innovative, then she can either create unique recipes or achieve culinary success, but not both. Wallace does not develop signature dishes. Lian does not develop signature dishes. If Lian runs a restaurant, then she is either innovative or wins cooking awards, but not both. Wallace is a passionate chef. Lian is a passionate chef. Every passionate chef either develops signature dishes or is innovative (or both). Lian achieves culinary success. Chaya achieves culinary success.
+
+assistant:
+<<{Lian} --> create_unique_recipes> ==> (-- <{Lian} --> achieve_culinary_success>)>.
+<<{Lian} --> achieve_culinary_success> ==> (-- <{Lian} --> create_unique_recipes>)>.
+<<{Lian} --> innovative> ==> <{Lian} --> create_unique_recipes>.
+<<{Lian} --> innovative> ==> <{Lian} --> achieve_culinary_success>.
+(-- <{Wallace} --> develop_signature_dishes>).
+(-- <{Lian} --> develop_signature_dishes>).
+<<{Lian} --> innovative> ==> (-- <{Lian} --> wins_cooking_awards>)>.
+<<{Lian} --> wins_cooking_awards> ==> (-- <{Lian} --> innovative>)>.
+<<{Lian} --> runs_restaurant> ==> <{Lian} --> innovative>.
+<<{Lian} --> runs_restaurant> ==> <{Lian} --> wins_cooking_awards>.
+<{Wallace} --> passionate_chef>.
+<{Lian} --> passionate_chef>.
+<<$1 --> passionate_chef> ==> <$1 --> develop_signature_dishes>.
+<<$1 --> passionate_chef> ==> <$1 --> innovative>.
+<{Lian} --> achieve_culinary_success>.
+<{Chaya} --> achieve_culinary_success>.
+
+user:
+Translate the following question into Narsese:
+Lian creates unique recipes.
+
+assistant:
+<{Lian} --> create_unique_recipes>?
+
+user:
+Translate the following text into Narsese:
+For every elephant, either the elephant is domesticated or the elephant is wild, but not both. Anakin is a domesticated elephant.
+
+assistant:
+<<$1 --> domesticated> ==> (-- <$1 --> wild>)>.
+<<$1 --> wild> ==> (-- <$1 --> domesticated>)>.
+<{Anakin} --> domesticated>.
+
+user:
+Translate the following question into Narsese:
+Anakin is not a wild elephant.
+
+assistant:
+(-- <{Anakin} --> wild>)?
+
+user:
+Translate the following text into Narsese:
+For all humans, if a person is either ambitious or neglectful (but not both), then they are complex. Westyn is neglectful. Westyn is not ambitious.
+
+assistant:
+<<$1 --> ambitious> ==> (-- <$1 --> neglectful>)>.
+<<$1 --> neglectful> ==> (-- <$1 --> ambitious>)>.
+<<$1 --> ambitious> ==> <$1 --> complex>.
+<<$1 --> neglectful> ==> <$1 --> complex>.
+<{Westyn} --> neglectful>.
+(-- <{Westyn} --> ambitious>).
+
+user:
+Translate the following question into Narsese:
+Westyn is complex.
+
+assistant:
+<{Westyn} --> complex>?
+

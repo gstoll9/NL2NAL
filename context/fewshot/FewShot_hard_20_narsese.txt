@@ -1,0 +1,959 @@
+user:
+Translate the following text into Narsese:
+If Sloan either obeys commands or performs tricks (but not both), then he is domesticated. Every horse that participates in parades either executes maneuvers or responds to cues. Saeedi is not fast. Saeedi is trained. For every horse, it is either domesticated or wild, but not both. If Saeedi either obeys commands or performs tricks (but not both), then he is domesticated. If Saeedi has strength, then he is either fast or roams free, but not both. Dilan participates in parades. Saeedi either follows training or performs tricks. Saeedi does not execute maneuvers. If Saeedi has beauty, then he has a lovely gait and performs tricks. Dilan is not fast. Saeedi participates in parades. If Saeedi either listens carefully or reacts quickly (but not both), then he follows training. Dilan does not execute maneuvers. Fiona either roams free or follows training, but not both. If Dilan has strength, then he is either fast or roams free, but not both. Saeedi has strength. Sloan is trained. Saeedi either roams free or follows training, but not both. If Saeedi is trained, then he either obeys commands or responds to cues (but not both).
+
+assistant:
+<<{Sloan} --> obeys_commands> ==> (-- <{Sloan} --> performs_tricks>)>.
+<<{Sloan} --> performs_tricks> ==> (-- <{Sloan} --> obeys_commands>)>.
+<<{Sloan} --> obeys_commands> ==> <{Sloan} --> domesticated>>.
+<<{Sloan} --> performs_tricks> ==> <{Sloan} --> domesticated>>.
+<<$1 --> participates_parades> ==> <$1 --> executes_maneuvers>>.
+<<$1 --> participates_parades> ==> <$1 --> responds_to_cues>>.
+(-- <{Saeedi} --> has_speed>).
+<{Saeedi} --> is_trained>.
+<<$1 --> domesticated> ==> (-- <$1 --> wild>)>.
+<<$1 --> wild> ==> (-- <$1 --> domesticated>)>.
+<<{Saeedi} --> obeys_commands> ==> (-- <{Saeedi} --> performs_tricks>)>.
+<<{Saeedi} --> performs_tricks> ==> (-- <{Saeedi} --> obeys_commands>)>.
+<<{Saeedi} --> obeys_commands> ==> <{Saeedi} --> domesticated>>.
+<<{Saeedi} --> performs_tricks> ==> <{Saeedi} --> domesticated>>.
+<<{Saeedi} --> has_speed> ==> (-- <{Saeedi} --> roams_free>)>.
+<<{Saeedi} --> roams_free> ==> (-- <{Saeedi} --> has_speed>)>.
+<<{Saeedi} --> has_strength> ==> <{Saeedi} --> has_speed>>.
+<<{Saeedi} --> has_strength> ==> <{Saeedi} --> roams_free>>.
+<{Dilan} --> participates_parades>.
+<(-- <{Saeedi} --> follows_training>) ==> <{Saeedi} --> performs_tricks>>.
+<(-- <{Saeedi} --> performs_tricks>) ==> <{Saeedi} --> follows_training>>.
+(-- <{Saeedi} --> executes_maneuvers>).
+<<{Saeedi} --> has_beauty> ==> <{Saeedi} --> has_lovely_gait>>.
+<<{Saeedi} --> has_beauty> ==> <{Saeedi} --> performs_tricks>>.
+(-- <{Dilan} --> has_speed>).
+<{Saeedi} --> participates_parades>.
+<<{Saeedi} --> listens_carefully> ==> (-- <{Saeedi} --> reacts_quickly>)>.
+<<{Saeedi} --> reacts_quickly> ==> (-- <{Saeedi} --> listens_carefully>)>.
+<<{Saeedi} --> listens_carefully> ==> <{Saeedi} --> follows_training>>.
+<<{Saeedi} --> reacts_quickly> ==> <{Saeedi} --> follows_training>>.
+(-- <{Dilan} --> executes_maneuvers>).
+<<{Fiona} --> roams_free> ==> (-- <{Fiona} --> follows_training>)>.
+<<{Fiona} --> follows_training> ==> (-- <{Fiona} --> roams_free>)>.
+<<{Dilan} --> has_speed> ==> (-- <{Dilan} --> roams_free>)>.
+<<{Dilan} --> roams_free> ==> (-- <{Dilan} --> has_speed>)>.
+<<{Dilan} --> has_strength> ==> <{Dilan} --> has_speed>>.
+<<{Dilan} --> has_strength> ==> <{Dilan} --> roams_free>>.
+<{Saeedi} --> has_strength>.
+<{Sloan} --> is_trained>.
+<<{Saeedi} --> roams_free> ==> (-- <{Saeedi} --> follows_training>)>.
+<<{Saeedi} --> follows_training> ==> (-- <{Saeedi} --> roams_free>)>.
+<<{Saeedi} --> obeys_commands> ==> (-- <{Saeedi} --> responds_to_cues>)>.
+<<{Saeedi} --> responds_to_cues> ==> (-- <{Saeedi} --> obeys_commands>)>.
+<<{Saeedi} --> is_trained> ==> <{Saeedi} --> obeys_commands>>.
+<<{Saeedi} --> is_trained> ==> <{Saeedi} --> responds_to_cues>>.
+
+user:
+Translate the following question into Narsese:
+Saeedi is a wild horse.
+
+assistant:
+<{Saeedi} --> wild>?
+
+user:
+Translate the following text into Narsese:
+Kendra has strong instincts. Anaya is not camouflaged. Forest lives in the rainforest. Forest has unique characteristics. Kendra does not have venom. If Kendra is intelligent, then he is either agile or has strong instincts, but not both. Forest does not have venom. If Kehlani is a carnivorous snake, then he is either stealthy or camouflaged, but not both. Any snake that has stealth or is agile is adaptable. Forest is not camouflaged. Forest is intelligent. Forest has strong instincts. All snakes with unique characteristics attract scientific attention. Kehlani lives in the rainforest. All snakes either move silently or have stealth. If Forest lives in the rainforest, then he is either carnivorous or venomous, but not both. Kehlani has unique characteristics. Kehlani is intelligent. If Forest is a carnivorous snake, then he is either stealthy or camouflaged, but not both. If Forest is intelligent, then he is either agile or has strong instincts, but not both. If Forest is adaptable, then he can survive in harsh environments and attract scientific attention. If Kehlani is adaptable, then he can survive in harsh environments and attract scientific attention.
+
+assistant:
+<{Kendra} --> has_strong_instincts>.
+(-- <{Anaya} --> is_camouflaged>).
+<{Forest} --> lives_in_rainforest>.
+<{Forest} --> unique_characteristics>.
+(-- <{Kendra} --> has_venom>).
+<<{Kendra} --> has_strong_instincts> ==> (-- <{Kendra} --> is_agile>)>.
+<<{Kendra} --> is_agile> ==> (-- <{Kendra} --> has_strong_instincts>)>.
+<<{Kendra} --> is_intelligent> ==> <{Kendra} --> has_strong_instincts>>.
+<<{Kendra} --> is_intelligent> ==> <{Kendra} --> is_agile>>.
+(-- <{Forest} --> has_venom>).
+<<{Kehlani} --> has_stealth> ==> (-- <{Kehlani} --> is_camouflaged>)>.
+<<{Kehlani} --> is_camouflaged> ==> (-- <{Kehlani} --> has_stealth>)>.
+<<{Kehlani} --> is_carnivorous> ==> <{Kehlani} --> has_stealth>>.
+<<{Kehlani} --> is_carnivorous> ==> <{Kehlani} --> is_camouflaged>>.
+<<$1 --> has_stealth> ==> <$1 --> adaptable>>.
+<<$1 --> is_agile> ==> <$1 --> adaptable>>.
+(-- <{Forest} --> is_camouflaged>).
+<{Forest} --> is_intelligent>.
+<{Forest} --> has_strong_instincts>.
+<<$1 --> unique_characteristics> ==> <$1 --> attract_scientific_attention>>.
+<{Kehlani} --> lives_in_rainforest>.
+<(-- <$1 --> moves_silently>) ==> <$1 --> has_stealth>>.
+<(-- <$1 --> has_stealth>) ==> <$1 --> moves_silently>>.
+<<{Forest} --> is_carnivorous> ==> (-- <{Forest} --> has_venom>)>.
+<<{Forest} --> has_venom> ==> (-- <{Forest} --> is_carnivorous>)>.
+<<{Forest} --> lives_in_rainforest> ==> <{Forest} --> is_carnivorous>>.
+<<{Forest} --> lives_in_rainforest> ==> <{Forest} --> has_venom>>.
+<{Kehlani} --> unique_characteristics>.
+<{Kehlani} --> is_intelligent>.
+<<{Forest} --> has_stealth> ==> (-- <{Forest} --> is_camouflaged>)>.
+<<{Forest} --> is_camouflaged> ==> (-- <{Forest} --> has_stealth>)>.
+<<{Forest} --> is_carnivorous> ==> <{Forest} --> has_stealth>>.
+<<{Forest} --> is_carnivorous> ==> <{Forest} --> is_camouflaged>>.
+<<{Forest} --> has_strong_instincts> ==> (-- <{Forest} --> is_agile>)>.
+<<{Forest} --> is_agile> ==> (-- <{Forest} --> has_strong_instincts>)>.
+<<{Forest} --> is_intelligent> ==> <{Forest} --> has_strong_instincts>>.
+<<{Forest} --> is_intelligent> ==> <{Forest} --> is_agile>>.
+<<{Forest} --> adaptable> ==> <{Forest} --> survive_in_harsh_environment>>.
+<<{Forest} --> adaptable> ==> <{Forest} --> attract_scientific_attention>>.
+<<{Kehlani} --> adaptable> ==> <{Kehlani} --> survive_in_harsh_environment>>.
+<<{Kehlani} --> adaptable> ==> <{Kehlani} --> attract_scientific_attention>>.
+
+user:
+Translate the following question into Narsese:
+Forest can survive in harsh environments.
+
+assistant:
+<{Forest} --> survive_in_harsh_environment>?
+
+user:
+Translate the following text into Narsese:
+Anyone who strives for success has ambition. If Matias has experienced failure, then he refuses to quit and is determined. If Matias is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Kyler is not able to overcome obstacles. Matias is not able to overcome obstacles. Matias does not analyze errors. Everyone who has ambition sets goals. If Matias faces challenges, then he believes in himself and stays motivated. Matias pursues success or has ambition. Anyone who tracks progress or identifies weaknesses can set goals. All individuals who seek improvement build confidence and strive for success. Everyone who faces setbacks either learns from mistakes or works hard (or both). If Matias either learns from mistakes or analyzes errors (but not both), then he is able to overcome obstacles. If someone works hard and believes in themselves, then they strive for success. Everyone who sets goals is determined. Kyler faces setbacks. Matias faces setbacks. Everyone gains experience or learns from mistakes. Matias is a professional athlete. Matias stays disciplined. If Valentin is a professional athlete, then he either seeks feedback or stays disciplined, but not both. Matias either seeks feedback or believes in himself, but not both.
+
+assistant:
+<<$1 --> strives_success> ==> <$1 --> has_ambition>>.
+<<{Matias} --> experienced_failure> ==> <{Matias} --> refuses_to_quit>>.
+<<{Matias} --> experienced_failure> ==> <{Matias} --> determined>>.
+<<{Matias} --> seeks_feedback> ==> (-- <{Matias} --> stays_disciplined>)>.
+<<{Matias} --> stays_disciplined> ==> (-- <{Matias} --> seeks_feedback>)>.
+<<{Matias} --> professional_athlete> ==> <{Matias} --> seeks_feedback>>.
+<<{Matias} --> professional_athlete> ==> <{Matias} --> stays_disciplined>>.
+(-- <{Kyler} --> overcomes_obstacles>).
+(-- <{Matias} --> overcomes_obstacles>).
+(-- <{Matias} --> analyzes_errors>).
+<<$1 --> has_ambition> ==> <$1 --> sets_goals>>.
+<<{Matias} --> faces_challenges> ==> <{Matias} --> believes_inself>>.
+<<{Matias} --> faces_challenges> ==> <{Matias} --> stays_motivated>>.
+<(-- <{Matias} --> pursues_success>) ==> <{Matias} --> has_ambition>>.
+<(-- <{Matias} --> has_ambition>) ==> <{Matias} --> pursues_success>>.
+<<$1 --> tracks_progress> ==> <$1 --> sets_goals>>.
+<<$1 --> identifies_weaknesses> ==> <$1 --> sets_goals>>.
+<<$1 --> seeks_improvement> ==> <$1 --> builds_confidence>>.
+<<$1 --> seeks_improvement> ==> <$1 --> strives_success>>.
+<<$1 --> faces_setbacks> ==> <$1 --> learns_from_mistakes>>.
+<<$1 --> faces_setbacks> ==> <$1 --> works_hard>>.
+<<{Matias} --> learns_from_mistakes> ==> (-- <{Matias} --> analyzes_errors>)>.
+<<{Matias} --> analyzes_errors> ==> (-- <{Matias} --> learns_from_mistakes>)>.
+<<{Matias} --> learns_from_mistakes> ==> <{Matias} --> overcomes_obstacles>>.
+<<{Matias} --> analyzes_errors> ==> <{Matias} --> overcomes_obstacles>>.
+<(<$1 --> works_hard> && <$1 --> believes_inself>) ==> <$1 --> strives_success>>.
+<<$1 --> sets_goals> ==> <$1 --> determined>>.
+<{Kyler} --> faces_setbacks>.
+<{Matias} --> faces_setbacks>.
+<(-- <$1 --> gains_experience>) ==> <$1 --> learns_from_mistakes>>.
+<(-- <$1 --> learns_from_mistakes>) ==> <$1 --> gains_experience>>.
+<{Matias} --> professional_athlete>.
+<{Matias} --> stays_disciplined>.
+<<{Valentin} --> seeks_feedback> ==> (-- <{Valentin} --> stays_disciplined>)>.
+<<{Valentin} --> stays_disciplined> ==> (-- <{Valentin} --> seeks_feedback>)>.
+<<{Valentin} --> professional_athlete> ==> <{Valentin} --> seeks_feedback>>.
+<<{Valentin} --> professional_athlete> ==> <{Valentin} --> stays_disciplined>>.
+<<{Matias} --> seeks_feedback> ==> (-- <{Matias} --> believes_inself>)>.
+<<{Matias} --> believes_inself> ==> (-- <{Matias} --> seeks_feedback>)>.
+
+user:
+Translate the following question into Narsese:
+Matias is resilient.
+
+assistant:
+<{Matias} --> resilient>?
+
+user:
+Translate the following text into Narsese:
+Every parasitic organism either manipulates its environment or is adaptable. If Queenie dominates her host, then she either manipulates her environment or responds to stimuli. If Queenie is adaptable, then she either thrives in her host or feeds efficiently, but not both. If Queenie is resilient, then she reproduces rapidly and forms complex relationships. Queenie does not evade detection. Queenie is resilient. Every parasitic organism that reproduces rapidly either evades detection or feeds efficiently (or both). Queenie dominates her host. Queenie responds to stimuli. Queenie forms complex relationships.
+
+assistant:
+<(-- <$1 --> manipulates_environment>) ==> <$1 --> is_adaptable>>.
+<(-- <$1 --> is_adaptable>) ==> <$1 --> manipulates_environment>>.
+<<{Queenie} --> manipulates_environment> ==> (-- <{Queenie} --> respond_to_stimuli>)>.
+<<{Queenie} --> respond_to_stimuli> ==> (-- <{Queenie} --> manipulates_environment>)>.
+<<{Queenie} --> dominate_host> ==> <{Queenie} --> manipulates_environment>>.
+<<{Queenie} --> dominate_host> ==> <{Queenie} --> respond_to_stimuli>>.
+<<{Queenie} --> thrive_in_host> ==> (-- <{Queenie} --> feed_efficiently>)>.
+<<{Queenie} --> feed_efficiently> ==> (-- <{Queenie} --> thrive_in_host>)>.
+<<{Queenie} --> is_adaptable> ==> <{Queenie} --> thrive_in_host>>.
+<<{Queenie} --> is_adaptable> ==> <{Queenie} --> feed_efficiently>>.
+<<{Queenie} --> is_resilient> ==> <{Queenie} --> reproduce_rapidly>>.
+<<{Queenie} --> is_resilient> ==> <{Queenie} --> form_complex_relationships>>.
+(-- <{Queenie} --> evade_detection>).
+<{Queenie} --> is_resilient>.
+<<$1 --> reproduce_rapidly> ==> <$1 --> evade_detection>>.
+<<$1 --> reproduce_rapidly> ==> <$1 --> feed_efficiently>>.
+<{Queenie} --> dominate_host>.
+<{Queenie} --> respond_to_stimuli>.
+<{Queenie} --> form_complex_relationships>.
+
+user:
+Translate the following question into Narsese:
+Queenie multiplies rapidly.
+
+assistant:
+<{Queenie} --> multiply_rapidly>?
+
+user:
+Translate the following text into Narsese:
+If Rosalyn follows her instincts, then she is a sleuth and tracks down leads. Rosalyn is either transparent or dishonest, but not both. Rosalyn tracks down leads. Rosalyn is an investigator. Anyone who examines documents and conducts interviews will analyze clues. Rosalyn is transparent. Rosalyn gathers evidence. For any person, if they are a sleuth, then they either analyze clues or gather evidence. If Rosalyn is an investigator, then she is either uncovering facts or seeking truth, but not both. Rosalyn either analyzes clues or uncovers facts. If Rosalyn is diligent, then she is either a sleuth or a critical thinker, but not both. Rosalyn follows her instincts.
+
+assistant:
+<<{Rosalyn} --> follows_instincts> ==> <{Rosalyn} --> is_sleuth>>.
+<<{Rosalyn} --> follows_instincts> ==> <{Rosalyn} --> tracks_down_leads>>.
+<<{Rosalyn} --> is_transparent> ==> (-- <{Rosalyn} --> dishonest>)>.
+<<{Rosalyn} --> dishonest> ==> (-- <{Rosalyn} --> is_transparent>)>.
+<{Rosalyn} --> tracks_down_leads>.
+<{Rosalyn} --> investigator>.
+<(<$1 --> examines_documents> && <$1 --> conducted_interviews>) ==> <$1 --> analyzes_clues>>.
+<{Rosalyn} --> is_transparent>.
+<{Rosalyn} --> gathers_evidence>.
+<<$1 --> analyzes_clues> ==> (-- <$1 --> gathers_evidence>)>.
+<<$1 --> gathers_evidence> ==> (-- <$1 --> analyzes_clues>)>.
+<<$1 --> is_sleuth> ==> <$1 --> analyzes_clues>>.
+<<$1 --> is_sleuth> ==> <$1 --> gathers_evidence>>.
+<<{Rosalyn} --> uncovering_facts> ==> (-- <{Rosalyn} --> seeking_truth>)>.
+<<{Rosalyn} --> seeking_truth> ==> (-- <{Rosalyn} --> uncovering_facts>)>.
+<<{Rosalyn} --> investigator> ==> <{Rosalyn} --> uncovering_facts>>.
+<<{Rosalyn} --> investigator> ==> <{Rosalyn} --> seeking_truth>>.
+<(-- <{Rosalyn} --> analyzes_clues>) ==> <{Rosalyn} --> uncovering_facts>>.
+<(-- <{Rosalyn} --> uncovering_facts>) ==> <{Rosalyn} --> analyzes_clues>>.
+<<{Rosalyn} --> is_sleuth> ==> (-- <{Rosalyn} --> thinks_critically>)>.
+<<{Rosalyn} --> thinks_critically> ==> (-- <{Rosalyn} --> is_sleuth>)>.
+<<{Rosalyn} --> is_diligent> ==> <{Rosalyn} --> is_sleuth>>.
+<<{Rosalyn} --> is_diligent> ==> <{Rosalyn} --> thinks_critically>>.
+<{Rosalyn} --> follows_instincts>.
+
+user:
+Translate the following question into Narsese:
+Rosalyn is either seeking truth or hiding truth, but not both.
+
+assistant:
+<<{Rosalyn} --> seeking_truth> ==> (-- <{Rosalyn} --> hiding_truth>)>?
+
+user:
+Translate the following text into Narsese:
+Adelina writes poetry. If Adelina excels at art, then she will gain recognition and earn acclaim. If Adelina either provides guidance or offers feedback (but not both), then she is supportive. Elian either shares her experiences or listens to others, but not both. If someone values opinions and respects perspectives, then they listen to others. Adelina has imagination. If Adelina has imagination, then she either thinks outside the box or solves problems creatively, but not both. Adelina is willing to help. Adelina solves problems creatively. If Adelina pursues artistic interests, then she either develops a unique voice or cultivates an original style, but not both. Adelina either shares her experiences or listens to others, but not both. Adelina is innovative. Adelina is not supportive. If Elian either provides guidance or offers feedback (but not both), then she is supportive. Anyone who has experience or is willing to help can provide guidance. If Adelina is innovative, then she either harnesses her creativity or thinks outside the box, but not both. Elian solves problems creatively. If Adelina harnesses her creativity, then she develops a unique voice and gains recognition. If Adelina writes poetry, then she can either gain recognition or inspire others, but not both. For anyone who gathers knowledge and builds connections, they can share their experiences. Everyone who mentors apprentices either provides guidance or shares knowledge (or both). Elian has imagination. Adelina either offers feedback or listens to others, but not both.
+
+assistant:
+<{Adelina} --> write_poetry>.
+<<{Adelina} --> excel_at_art> ==> <{Adelina} --> gain_recognition>>.
+<<{Adelina} --> excel_at_art> ==> <{Adelina} --> earn_acclaim>>.
+<<{Adelina} --> provide_guidance> ==> (-- <{Adelina} --> offer_feedback>)>.
+<<{Adelina} --> offer_feedback> ==> (-- <{Adelina} --> provide_guidance>)>.
+<<{Adelina} --> provide_guidance> ==> <{Adelina} --> is_supportive>>.
+<<{Adelina} --> offer_feedback> ==> <{Adelina} --> is_supportive>>.
+<<{Elian} --> listen_to_others> ==> (-- <{Elian} --> share_experiences>)>.
+<<{Elian} --> share_experiences> ==> (-- <{Elian} --> listen_to_others>)>.
+<(<$1 --> values_opinions> && <$1 --> respects_perspectives>) ==> <$1 --> listen_to_others>>.
+<{Adelina} --> has_imagination>.
+<<{Adelina} --> solve_problems_creatively> ==> (-- <{Adelina} --> think_outside_box>)>.
+<<{Adelina} --> think_outside_box> ==> (-- <{Adelina} --> solve_problems_creatively>)>.
+<<{Adelina} --> has_imagination> ==> <{Adelina} --> solve_problems_creatively>>.
+<<{Adelina} --> has_imagination> ==> <{Adelina} --> think_outside_box>>.
+<{Adelina} --> is_willing_to_help>.
+<{Adelina} --> solve_problems_creatively>.
+<<{Adelina} --> develop_unique_voice> ==> (-- <{Adelina} --> cultivate_original_style>)>.
+<<{Adelina} --> cultivate_original_style> ==> (-- <{Adelina} --> develop_unique_voice>)>.
+<<{Adelina} --> pursue_artistic_interests> ==> <{Adelina} --> develop_unique_voice>>.
+<<{Adelina} --> pursue_artistic_interests> ==> <{Adelina} --> cultivate_original_style>>.
+<<{Adelina} --> listen_to_others> ==> (-- <{Adelina} --> share_experiences>)>.
+<<{Adelina} --> share_experiences> ==> (-- <{Adelina} --> listen_to_others>)>.
+<{Adelina} --> is_innovative>.
+(-- <{Adelina} --> is_supportive>).
+<<{Elian} --> provide_guidance> ==> (-- <{Elian} --> offer_feedback>)>.
+<<{Elian} --> offer_feedback> ==> (-- <{Elian} --> provide_guidance>)>.
+<<{Elian} --> provide_guidance> ==> <{Elian} --> is_supportive>>.
+<<{Elian} --> offer_feedback> ==> <{Elian} --> is_supportive>>.
+<<$1 --> has_experience> ==> <$1 --> provide_guidance>>.
+<<$1 --> is_willing_to_help> ==> <$1 --> provide_guidance>>.
+<<{Adelina} --> harness_creativity> ==> (-- <{Adelina} --> think_outside_box>)>.
+<<{Adelina} --> think_outside_box> ==> (-- <{Adelina} --> harness_creativity>)>.
+<<{Adelina} --> is_innovative> ==> <{Adelina} --> harness_creativity>>.
+<<{Adelina} --> is_innovative> ==> <{Adelina} --> think_outside_box>>.
+<{Elian} --> solve_problems_creatively>.
+<<{Adelina} --> harness_creativity> ==> <{Adelina} --> develop_unique_voice>>.
+<<{Adelina} --> harness_creativity> ==> <{Adelina} --> gain_recognition>>.
+<<{Adelina} --> gain_recognition> ==> (-- <{Adelina} --> inspire_others>)>.
+<<{Adelina} --> inspire_others> ==> (-- <{Adelina} --> gain_recognition>)>.
+<<{Adelina} --> write_poetry> ==> <{Adelina} --> gain_recognition>>.
+<<{Adelina} --> write_poetry> ==> <{Adelina} --> inspire_others>>.
+<(<$1 --> gathers_knowledge> && <$1 --> builds_connections>) ==> <$1 --> share_experiences>>.
+<<$1 --> mentor_apprentices> ==> <$1 --> provide_guidance>>.
+<<$1 --> mentor_apprentices> ==> <$1 --> share_knowledge>>.
+<{Elian} --> has_imagination>.
+<<{Adelina} --> offer_feedback> ==> (-- <{Adelina} --> listen_to_others>)>.
+<<{Adelina} --> listen_to_others> ==> (-- <{Adelina} --> offer_feedback>)>.
+
+user:
+Translate the following question into Narsese:
+Adelina does not inspire others.
+
+assistant:
+(-- <{Adelina} --> inspire_others>)?
+
+user:
+Translate the following text into Narsese:
+If Sailor guards his secrets, then he has charisma and creates intrigue. Sailor is not transparent. Anyone who has visible scars or a troubled past has experienced adversity. Sailor does not have charisma. Sailor either creates intrigue or is transparent, but not both. If Sailor builds trust, then he shows vulnerability and guards secrets. For Sailor, he either hides his vulnerability or opens up his emotions, but not both. Sailor tells compelling stories. Sailor either opens up his emotions or guards his secrets, but not both. If Sailor tells compelling stories, then he has experienced adversity or hides vulnerability. For all humans, if they have experienced adversity, then they have emotional depth.
+
+assistant:
+<<{Sailor} --> guard_secrets> ==> <{Sailor} --> have_charisma>>.
+<<{Sailor} --> guard_secrets> ==> <{Sailor} --> create_intrigue>>.
+(-- <{Sailor} --> is_transparent>).
+<<$1 --> has_visible_scars> ==> <$1 --> has_experienced_adversity>>.
+<<$1 --> has_troubled_past> ==> <$1 --> has_experienced_adversity>>.
+(-- <{Sailor} --> have_charisma>).
+<<{Sailor} --> create_intrigue> ==> (-- <{Sailor} --> is_transparent>)>.
+<<{Sailor} --> is_transparent> ==> (-- <{Sailor} --> create_intrigue>)>.
+<<{Sailor} --> build_trust> ==> <{Sailor} --> show_vulnerability>>.
+<<{Sailor} --> build_trust> ==> <{Sailor} --> guard_secrets>>.
+<<{Sailor} --> hide_vulnerability> ==> (-- <{Sailor} --> open_up_emotions>)>.
+<<{Sailor} --> open_up_emotions> ==> (-- <{Sailor} --> hide_vulnerability>)>.
+<{Sailor} --> tell_compelling_stories>.
+<<{Sailor} --> open_up_emotions> ==> (-- <{Sailor} --> guard_secrets>)>.
+<<{Sailor} --> guard_secrets> ==> (-- <{Sailor} --> open_up_emotions>)>.
+<<{Sailor} --> tell_compelling_stories> ==> <{Sailor} --> has_experienced_adversity>>.
+<<{Sailor} --> tell_compelling_stories> ==> <{Sailor} --> hide_vulnerability>>.
+<<$1 --> has_experienced_adversity> ==> <$1 --> has_emotional_depth>>.
+
+user:
+Translate the following question into Narsese:
+Sailor has emotional depth.
+
+assistant:
+<{Sailor} --> has_emotional_depth>?
+
+user:
+Translate the following text into Narsese:
+If Aarav has a good memory and listens attentively, then he can speak many languages. If Aarav holds high office, then he is either respected or admired, but not both. For anyone who speaks many languages and understands cultures, they can communicate well. Aarav does not have local knowledge. If Aarav either speaks confidently or listens attentively (but not both), then he is respected. Anyone who has confidence and has wit can be charismatic. Aarav either values honesty or understands cultures, but no one necessarily possesses both qualities. If Aarav is well-traveled, then he either speaks many languages or has local knowledge, but not both. Aarav does not value honesty. If Cuteness is well-traveled, then he either speaks many languages or has local knowledge, but not both. Aarav is well-traveled. Anyone who serves nobly or negotiates effectively is admired. Aarav serves nobly. Aarav holds high office. Anyone who studies history or lives abroad understands cultures.
+
+assistant:
+<(<{Aarav} --> has_good_memory> && <{Aarav} --> listens_attentively>) ==> <{Aarav} --> speaks_many_languages>>.
+<<{Aarav} --> respected> ==> (-- <{Aarav} --> admired>)>.
+<<{Aarav} --> admired> ==> (-- <{Aarav} --> respected>)>.
+<<{Aarav} --> holds_high_office> ==> <{Aarav} --> respected>>.
+<<{Aarav} --> holds_high_office> ==> <{Aarav} --> admired>>.
+<(<$1 --> speaks_many_languages> && <$1 --> understands_cultures>) ==> <$1 --> communicates_well>>.
+(-- <{Aarav} --> has_local_knowledge>).
+<<{Aarav} --> speaks_confidently> ==> (-- <{Aarav} --> listens_attentively>)>.
+<<{Aarav} --> listens_attentively> ==> (-- <{Aarav} --> speaks_confidently>)>.
+<<{Aarav} --> speaks_confidently> ==> <{Aarav} --> respected>>.
+<<{Aarav} --> listens_attentively> ==> <{Aarav} --> respected>>.
+<(<$1 --> has_confidence> && <$1 --> has_wit>) ==> <$1 --> charismatic>>.
+<<{Aarav} --> values_honesty> ==> (-- <{Aarav} --> understands_cultures>)>.
+<<{Aarav} --> understands_cultures> ==> (-- <{Aarav} --> values_honesty>)>.
+<<{Aarav} --> speaks_many_languages> ==> (-- <{Aarav} --> has_local_knowledge>)>.
+<<{Aarav} --> has_local_knowledge> ==> (-- <{Aarav} --> speaks_many_languages>)>.
+<<{Aarav} --> is_well_traveled> ==> <{Aarav} --> speaks_many_languages>>.
+<<{Aarav} --> is_well_traveled> ==> <{Aarav} --> has_local_knowledge>>.
+(-- <{Aarav} --> values_honesty>).
+<<{Cuteness} --> speaks_many_languages> ==> (-- <{Cuteness} --> has_local_knowledge>)>.
+<<{Cuteness} --> has_local_knowledge> ==> (-- <{Cuteness} --> speaks_many_languages>)>.
+<<{Cuteness} --> is_well_traveled> ==> <{Cuteness} --> speaks_many_languages>>.
+<<{Cuteness} --> is_well_traveled> ==> <{Cuteness} --> has_local_knowledge>>.
+<{Aarav} --> is_well_traveled>.
+<<$1 --> serves_nobly> ==> <$1 --> admired>>.
+<<$1 --> negotiates_effectively> ==> <$1 --> admired>>.
+<{Aarav} --> serves_nobly>.
+<{Aarav} --> holds_high_office>.
+<<$1 --> studies_history> ==> <$1 --> understands_cultures>>.
+<<$1 --> lives_abroad> ==> <$1 --> understands_cultures>>.
+
+user:
+Translate the following question into Narsese:
+If Aarav is either charismatic or diplomatic (but not both), then he is respected.
+
+assistant:
+<<{Aarav} --> charismatic> ==> (-- <{Aarav} --> diplomatic>)>?
+
+user:
+Translate the following text into Narsese:
+Jenna either enjoys solo activities or attends parties. Jenna either has a private space or is socially active, but not both. Jenna does not read books. If Jenna has hobbies, then she either joins clubs or volunteers regularly (but not both). Jenna reads books or attends parties. If someone lives alone and values solitude, then they can have a private space. Jenna either pursues a career or has hobbies, but not both. Everyone who enjoys leisure either travels frequently or has hobbies (or both). Jenna volunteers regularly. Jenna does not pursue a career. If Jenna either attends parties or joins clubs (but not both), then she is socially active.
+
+assistant:
+<(-- <{Jenna} --> enjoys_solo_activities>) ==> <{Jenna} --> attends_parties>>.
+<(-- <{Jenna} --> attends_parties>) ==> <{Jenna} --> enjoys_solo_activities>>.
+<<{Jenna} --> is_socially_active> ==> (-- <{Jenna} --> has_private_space>)>.
+<<{Jenna} --> has_private_space> ==> (-- <{Jenna} --> is_socially_active>)>.
+(-- <{Jenna} --> reads_books>).
+<<{Jenna} --> joins_clubs> ==> (-- <{Jenna} --> volunteers_regularly>)>.
+<<{Jenna} --> volunteers_regularly> ==> (-- <{Jenna} --> joins_clubs>)>.
+<<{Jenna} --> has_hobbies> ==> <{Jenna} --> joins_clubs>>.
+<<{Jenna} --> has_hobbies> ==> <{Jenna} --> volunteers_regularly>>.
+<(-- <{Jenna} --> reads_books>) ==> <{Jenna} --> attends_parties>>.
+<(-- <{Jenna} --> attends_parties>) ==> <{Jenna} --> reads_books>>.
+<(<$1 --> lives_alone> && <$1 --> values_solitude>) ==> <$1 --> has_private_space>>.
+<<{Jenna} --> pursues_career> ==> (-- <{Jenna} --> has_hobbies>)>.
+<<{Jenna} --> has_hobbies> ==> (-- <{Jenna} --> pursues_career>)>.
+<<$1 --> enjoys_leisure> ==> <$1 --> travels_frequently>>.
+<<$1 --> enjoys_leisure> ==> <$1 --> has_hobbies>>.
+<{Jenna} --> volunteers_regularly>.
+(-- <{Jenna} --> pursues_career>).
+<<{Jenna} --> attends_parties> ==> (-- <{Jenna} --> joins_clubs>)>.
+<<{Jenna} --> joins_clubs> ==> (-- <{Jenna} --> attends_parties>)>.
+<<{Jenna} --> attends_parties> ==> <{Jenna} --> is_socially_active>>.
+<<{Jenna} --> joins_clubs> ==> <{Jenna} --> is_socially_active>>.
+
+user:
+Translate the following question into Narsese:
+Jenna cannot focus on her art.
+
+assistant:
+(-- <{Jenna} --> can_focus_on_art>)?
+
+user:
+Translate the following text into Narsese:
+Kaylani does not explore culture. If James lives happily and has good relationships, then he can achieve his life goals. James does not meditate regularly. James has good health. James does not appreciate wildlife. James either engages in sports or reads books. If James sets life goals, then he either reads books or pursues hobbies. For all humans, if someone feels calm and has good health, then they can live happily. James has good relationships. Kaylani does not appreciate wildlife. If James engages in sports, then he either meditates regularly or practices mindfulness, but not both. James does not value knowledge. If James either connects with nature or appreciates wildlife (but not both), then he feels calm. James does not achieve his life goals. James does not explore culture. If a person reads books, then they value knowledge and explore culture. James either practices mindfulness or embarks on long journeys, but not necessarily both.
+
+assistant:
+(-- <{Kaylani} --> explore_culture>).
+<(<{James} --> lives_happily> && <{James} --> has_good_relationships>) ==> <{James} --> achieves_life_goals>>.
+(-- <{James} --> meditate_regularly>).
+<{James} --> has_good_health>.
+(-- <{James} --> appreciate_wildlife>).
+<(-- <{James} --> engage_in_sport>) ==> <{James} --> reads_books>>.
+<(-- <{James} --> reads_books>) ==> <{James} --> engage_in_sport>>.
+<<{James} --> sets_life_goals> ==> <{James} --> reads_books>>.
+<<{James} --> sets_life_goals> ==> <{James} --> pursue_hobbies>>.
+<(<$1 --> feel_calm> && <$1 --> has_good_health>) ==> <$1 --> lives_happily>>.
+<{James} --> has_good_relationships>.
+(-- <{Kaylani} --> appreciate_wildlife>).
+<<{James} --> meditate_regularly> ==> (-- <{James} --> practice_mindfulness>)>.
+<<{James} --> practice_mindfulness> ==> (-- <{James} --> meditate_regularly>)>.
+<<{James} --> engage_in_sport> ==> <{James} --> meditate_regularly>>.
+<<{James} --> engage_in_sport> ==> <{James} --> practice_mindfulness>>.
+(-- <{James} --> value_knowledge>).
+<<{James} --> connect_with_nature> ==> (-- <{James} --> appreciate_wildlife>)>.
+<<{James} --> appreciate_wildlife> ==> (-- <{James} --> connect_with_nature>)>.
+<<{James} --> connect_with_nature> ==> <{James} --> feel_calm>>.
+<<{James} --> appreciate_wildlife> ==> <{James} --> feel_calm>>.
+(-- <{James} --> achieves_life_goals>).
+(-- <{James} --> explore_culture>).
+<<$1 --> reads_books> ==> <$1 --> value_knowledge>>.
+<<$1 --> reads_books> ==> <$1 --> explore_culture>>.
+<<{James} --> practice_mindfulness> ==> (-- <{James} --> embark_on_long_journeys>)>.
+<<{James} --> embark_on_long_journeys> ==> (-- <{James} --> practice_mindfulness>)>.
+
+user:
+Translate the following question into Narsese:
+James does not find inner peace.
+
+assistant:
+(-- <{James} --> find_inner_peace>)?
+
+user:
+Translate the following text into Narsese:
+If a fish blends with its environment, then it avoids predators. Tiger does not protect his family. Everything guards his territory or becomes a leader. Tiger explores the reef. Captain does not protect his family. Everything has sharp teeth. Tiger does not hunt alone. Frank guards his territory. Tiger does not avoid predators. Every fish that feels secure either has good reflexes or swims confidently (or both). If Tiger lives in a coral reef, then he either blends with his environment or has camouflage scales (or both). If Tiger explores the reef, then he is either a confident swimmer or hunts alone, but not both. If Frank has sharp teeth and is fearless, then he will protect his family. If Tiger swims quickly, then he darts between rocks and has a unique appearance. If Captain explores the reef, then he is either a confident swimmer or hunts alone, but not both. If Tiger has sharp teeth and is fearless, then he will protect his family. Tiger either has a unique appearance or blends with his environment, but not both. Tiger has sharp teeth. Tiger does not have a strong will. Captain does not avoid predators. Captain does not have a strong will. If Frank earns respect, then he has a unique appearance and a strong will. Captain explores the reef. If Tiger earns respect, then he has a unique appearance and a strong will.
+
+assistant:
+<<$1 --> blends_with_environment> ==> <$1 --> avoids_predators>>.
+(-- <{Tiger} --> protects_family>).
+<(-- <{Everything} --> guards_territory>) ==> <{Everything} --> become_leader>>.
+<(-- <{Everything} --> become_leader>) ==> <{Everything} --> guards_territory>>.
+<{Tiger} --> explores_reef>.
+(-- <{Captain} --> protects_family>).
+<{Everything} --> has_sharp_teeth>.
+(-- <{Tiger} --> hunts_alone>).
+<{Frank} --> guards_territory>.
+(-- <{Tiger} --> avoids_predators>).
+<<$1 --> feels_secure> ==> <$1 --> has_good_reflexes>>.
+<<$1 --> feels_secure> ==> <$1 --> swims_confidently>>.
+<<{Tiger} --> lives_in_coral_reef> ==> <{Tiger} --> blends_with_environment>>.
+<<{Tiger} --> lives_in_coral_reef> ==> <{Tiger} --> has_camouflage_scales>>.
+<<{Tiger} --> hunts_alone> ==> (-- <{Tiger} --> swims_confidently>)>.
+<<{Tiger} --> swims_confidently> ==> (-- <{Tiger} --> hunts_alone>)>.
+<<{Tiger} --> explores_reef> ==> <{Tiger} --> hunts_alone>>.
+<<{Tiger} --> explores_reef> ==> <{Tiger} --> swims_confidently>>.
+<(<{Frank} --> has_sharp_teeth> && <{Frank} --> is_fearless>) ==> <{Frank} --> protects_family>>.
+<<{Tiger} --> swims_quickly> ==> <{Tiger} --> darts_between_rocks>>.
+<<{Tiger} --> swims_quickly> ==> <{Tiger} --> has_unique_appearance>>.
+<<{Captain} --> hunts_alone> ==> (-- <{Captain} --> swims_confidently>)>.
+<<{Captain} --> swims_confidently> ==> (-- <{Captain} --> hunts_alone>)>.
+<<{Captain} --> explores_reef> ==> <{Captain} --> hunts_alone>>.
+<<{Captain} --> explores_reef> ==> <{Captain} --> swims_confidently>>.
+<(<{Tiger} --> has_sharp_teeth> && <{Tiger} --> is_fearless>) ==> <{Tiger} --> protects_family>>.
+<<{Tiger} --> has_unique_appearance> ==> (-- <{Tiger} --> blends_with_environment>)>.
+<<{Tiger} --> blends_with_environment> ==> (-- <{Tiger} --> has_unique_appearance>)>.
+<{Tiger} --> has_sharp_teeth>.
+(-- <{Tiger} --> has_strong_will>).
+(-- <{Captain} --> avoid_predators>).
+(-- <{Captain} --> has_strong_will>).
+<<{Frank} --> earn_respect> ==> <{Frank} --> has_unique_appearance>>.
+<<{Frank} --> earn_respect> ==> <{Frank} --> has_strong_will>>.
+<{Captain} --> explores_reef>.
+<<{Tiger} --> earn_respect> ==> <{Tiger} --> has_unique_appearance>>.
+<<{Tiger} --> earn_respect> ==> <{Tiger} --> has_strong_will>>.
+
+user:
+Translate the following question into Narsese:
+If Tiger defends his home, then he will either earn the respect of others or become a leader, but not both.
+
+assistant:
+<<{Tiger} --> earn_respect> ==> (-- <{Tiger} --> become_leader>)>?
+
+user:
+Translate the following text into Narsese:
+Shelby is a rural resident. If Shelby is self-sufficient, then she lives off the land. For every human, either they are prepared for emergencies or they are unprepared for emergencies, but not both. Shelby does not raise livestock. Pudding does not raise livestock. If Shelby tends to a garden, then she cultivates an orchard. If someone either raises livestock or cultivates an orchard (but not both), then they are a farm owner. If Shelby is a rural resident, then she either grows her own crops or buys from local markets, but not both. If Nalani is a farm owner, then she either grows her own crops or has food storage, but not both. Pudding is a rural resident. Anyone who lives off the land is either prepared for emergencies or has food storage. If Shelby values independence, then she grows her own crops. Shelby either keeps bees or cultivates an orchard (or both). Shelby does not buy from local markets. Shelby tends to a garden. Andres does not buy from local markets. If Shelby is a farm owner, then she either grows her own crops or has food storage, but not both. Shelby is self-sufficient. If Nalani is self-sufficient, then she lives off the land.
+
+assistant:
+<{Shelby} --> is_rural_resident>.
+<<{Shelby} --> self_sufficient> ==> <{Shelby} --> lives_off_the_land>>.
+<<$1 --> prepared_for_emergencies> ==> (-- <$1 --> unprepared_for_emergencies>)>.
+<<$1 --> unprepared_for_emergencies> ==> (-- <$1 --> prepared_for_emergencies>)>.
+(-- <{Shelby} --> raises_livestock>).
+(-- <{Pudding} --> raise_livestock>).
+<<{Shelby} --> tends_to_garden> ==> <{Shelby} --> cultivates_orchard>>.
+<<$1 --> raises_livestock> ==> (-- <$1 --> cultivates_orchard>)>.
+<<$1 --> cultivates_orchard> ==> (-- <$1 --> raises_livestock>)>.
+<<$1 --> raises_livestock> ==> <$1 --> is_farm_owner>>.
+<<$1 --> cultivates_orchard> ==> <$1 --> is_farm_owner>>.
+<<{Shelby} --> grows_own_crops> ==> (-- <{Shelby} --> buys_from_local_markets>)>.
+<<{Shelby} --> buys_from_local_markets> ==> (-- <{Shelby} --> grows_own_crops>)>.
+<<{Shelby} --> is_rural_resident> ==> <{Shelby} --> grows_own_crops>>.
+<<{Shelby} --> is_rural_resident> ==> <{Shelby} --> buys_from_local_markets>>.
+<<{Nalani} --> grows_own_crops> ==> (-- <{Nalani} --> has_food_storage>)>.
+<<{Nalani} --> has_food_storage> ==> (-- <{Nalani} --> grows_own_crops>)>.
+<<{Nalani} --> is_farm_owner> ==> <{Nalani} --> grows_own_crops>>.
+<<{Nalani} --> is_farm_owner> ==> <{Nalani} --> has_food_storage>>.
+<{Pudding} --> is_rural_resident>.
+<<$1 --> lives_off_the_land> ==> <$1 --> prepared_for_emergencies>>.
+<<$1 --> lives_off_the_land> ==> <$1 --> has_food_storage>>.
+<<{Shelby} --> values_independence> ==> <{Shelby} --> grows_own_crops>>.
+<(-- <{Shelby} --> keeps_bees>) ==> <{Shelby} --> cultivates_orchard>>.
+<(-- <{Shelby} --> cultivates_orchard>) ==> <{Shelby} --> keeps_bees>>.
+(-- <{Shelby} --> buys_from_local_markets>).
+<{Shelby} --> tends_to_garden>.
+(-- <{Andres} --> buys_from_local_markets>).
+<<{Shelby} --> grows_own_crops> ==> (-- <{Shelby} --> has_food_storage>)>.
+<<{Shelby} --> has_food_storage> ==> (-- <{Shelby} --> grows_own_crops>)>.
+<<{Shelby} --> is_farm_owner> ==> <{Shelby} --> grows_own_crops>>.
+<<{Shelby} --> is_farm_owner> ==> <{Shelby} --> has_food_storage>>.
+<{Shelby} --> self_sufficient>.
+<<{Nalani} --> self_sufficient> ==> <{Nalani} --> lives_off_the_land>>.
+
+user:
+Translate the following question into Narsese:
+Shelby is unprepared for emergencies.
+
+assistant:
+<{Shelby} --> unprepared_for_emergencies>?
+
+user:
+Translate the following text into Narsese:
+If Astrid is respected by others, then she makes quick decisions and is strategic. If Astrid is well-trained or shows bravery, then she will win battles. Astrid either pursues peace or engages in battles, but these two paths do not often intersect. Astrid is either a risk-taker and avoids being strategic, or she is strategic and avoids taking risks. If Astrid faces dangers, then she either shows bravery or leads warriors (or both). Jeremiah does not pursue peace. If Jeremiah is well-trained or shows bravery, then she will win battles. Tinsley does not gain victory. If Astrid leads triumphantly, then she has a strong will and engages in battles. Astrid does not gain victory. If Astrid is experienced, then she is either strategic or has combat skills, but not both. Astrid does not avoid risks. Tinsley will not win battles. If Tinsley is well-trained or has combat skills (but not both), then she will gain victory. If someone either wields swords or throws axes (but not both), then they have combat skills. If Astrid is well-trained or has combat skills (but not both), then she will gain victory. Astrid is either fearless or cowardly, but not both. Astrid is either experienced or holds authority. Astrid does not pursue peace. Ana is either fearless or cowardly, but not both. Tinsley does not avoid risks. If Astrid engages in battles, then she either shows bravery or is fearless (or both). Astrid will not win battles. Ana is either experienced or holds authority. Ana either pursues peace or engages in battles, but these two paths do not often intersect. Astrid does not hold authority.
+
+assistant:
+<<{Astrid} --> respected_by_others> ==> <{Astrid} --> makes_quick_decisions>>.
+<<{Astrid} --> respected_by_others> ==> <{Astrid} --> is_strategic>>.
+<<{Astrid} --> is_well_trained> ==> <{Astrid} --> win_battles>>.
+<<{Astrid} --> show_bravery> ==> <{Astrid} --> win_battles>>.
+<<{Astrid} --> pursue_peace> ==> (-- <{Astrid} --> engage_battles>)>.
+<<{Astrid} --> engage_battles> ==> (-- <{Astrid} --> pursue_peace>)>.
+<<{Astrid} --> avoids_risks> ==> (-- <{Astrid} --> is_strategic>)>.
+<<{Astrid} --> is_strategic> ==> (-- <{Astrid} --> avoids_risks>)>.
+<<{Astrid} --> face_dangers> ==> <{Astrid} --> show_bravery>>.
+<<{Astrid} --> face_dangers> ==> <{Astrid} --> lead_warriors>>.
+(-- <{Jeremiah} --> pursue_peace>).
+<<{Jeremiah} --> is_well_trained> ==> <{Jeremiah} --> win_battles>>.
+<<{Jeremiah} --> show_bravery> ==> <{Jeremiah} --> win_battles>>.
+(-- <{Tinsley} --> gain_victory>).
+<<{Astrid} --> leads_triumphantly> ==> <{Astrid} --> has_strong_will>>.
+<<{Astrid} --> leads_triumphantly> ==> <{Astrid} --> engage_battles>>.
+(-- <{Astrid} --> gain_victory>).
+<<{Astrid} --> is_strategic> ==> (-- <{Astrid} --> has_combat_skills>)>.
+<<{Astrid} --> has_combat_skills> ==> (-- <{Astrid} --> is_strategic>)>.
+<<{Astrid} --> is_experienced> ==> <{Astrid} --> is_strategic>>.
+<<{Astrid} --> is_experienced> ==> <{Astrid} --> has_combat_skills>>.
+(-- <{Astrid} --> avoids_risks>).
+(-- <{Tinsley} --> win_battles>).
+<<{Tinsley} --> is_well_trained> ==> (-- <{Tinsley} --> has_combat_skills>)>.
+<<{Tinsley} --> has_combat_skills> ==> (-- <{Tinsley} --> is_well_trained>)>.
+<<{Tinsley} --> is_well_trained> ==> <{Tinsley} --> gain_victory>>.
+<<{Tinsley} --> has_combat_skills> ==> <{Tinsley} --> gain_victory>>.
+<<$1 --> wields_swords> ==> (-- <$1 --> throws_axes>)>.
+<<$1 --> throws_axes> ==> (-- <$1 --> wields_swords>)>.
+<<$1 --> wields_swords> ==> <$1 --> has_combat_skills>>.
+<<$1 --> throws_axes> ==> <$1 --> has_combat_skills>>.
+<<{Astrid} --> is_well_trained> ==> (-- <{Astrid} --> has_combat_skills>)>.
+<<{Astrid} --> has_combat_skills> ==> (-- <{Astrid} --> is_well_trained>)>.
+<<{Astrid} --> is_well_trained> ==> <{Astrid} --> gain_victory>>.
+<<{Astrid} --> has_combat_skills> ==> <{Astrid} --> gain_victory>>.
+<<{Astrid} --> fearless> ==> (-- <{Astrid} --> cowardly>)>.
+<<{Astrid} --> cowardly> ==> (-- <{Astrid} --> fearless>)>.
+<(-- <{Astrid} --> is_experienced>) ==> <{Astrid} --> hold_authority>>.
+<(-- <{Astrid} --> hold_authority>) ==> <{Astrid} --> is_experienced>>.
+(-- <{Astrid} --> pursue_peace>).
+<<{Ana} --> fearless> ==> (-- <{Ana} --> cowardly>)>.
+<<{Ana} --> cowardly> ==> (-- <{Ana} --> fearless>)>.
+(-- <{Tinsley} --> avoids_risks>).
+<<{Astrid} --> engage_battles> ==> <{Astrid} --> show_bravery>>.
+<<{Astrid} --> engage_battles> ==> <{Astrid} --> fearless>>.
+(-- <{Astrid} --> win_battles>).
+<(-- <{Ana} --> is_experienced>) ==> <{Ana} --> hold_authority>>.
+<(-- <{Ana} --> hold_authority>) ==> <{Ana} --> is_experienced>>.
+<<{Ana} --> pursue_peace> ==> (-- <{Ana} --> engage_battles>)>.
+<<{Ana} --> engage_battles> ==> (-- <{Ana} --> pursue_peace>)>.
+(-- <{Astrid} --> hold_authority>).
+
+user:
+Translate the following question into Narsese:
+Astrid is cowardly.
+
+assistant:
+<{Astrid} --> cowardly>?
+
+user:
+Translate the following text into Narsese:
+If Luis is determined, then she has found success and earned recognition. Anyone who has traveled widely or raised a family has life experience. Everyone who leads by example either makes a positive impact or is determined (or both). Davian sets goals or is determined. Anyone who achieves their goals or makes a positive impact can find success. Evelyn is a public figure. For any person, if they have faced challenges and learned from mistakes, then they have life experience. If Evelyn is determined, then she has found success and earned recognition. Evelyn does not set goals. Evelyn has raised a family. If Evelyn has overcome adversity, then she has either lived through hardship or found success (but not both). Evelyn sets goals or is determined. Davian does not set goals. Davian is a public figure. If Evelyn has life experience, then she is either a public figure or an author (but not both). Davian has raised a family. Evelyn has overcome adversity.
+
+assistant:
+<<{Luis} --> determined> ==> <{Luis} --> has_found_success>>.
+<<{Luis} --> determined> ==> <{Luis} --> earned_recognition>>.
+<<$1 --> traveled_widely> ==> <$1 --> has_life_experience>>.
+<<$1 --> raised_family> ==> <$1 --> has_life_experience>>.
+<<$1 --> leads_by_example> ==> <$1 --> makes_positive_impact>>.
+<<$1 --> leads_by_example> ==> <$1 --> determined>>.
+<(-- <{Davian} --> sets_goals>) ==> <{Davian} --> determined>>.
+<(-- <{Davian} --> determined>) ==> <{Davian} --> sets_goals>>.
+<<$1 --> achieved_goals> ==> <$1 --> has_found_success>>.
+<<$1 --> made_impact> ==> <$1 --> has_found_success>>.
+<{Evelyn} --> is_public_figure>.
+<(<$1 --> faced_challenges> && <$1 --> learned_from_mistakes>) ==> <$1 --> has_life_experience>>.
+<<{Evelyn} --> determined> ==> <{Evelyn} --> has_found_success>>.
+<<{Evelyn} --> determined> ==> <{Evelyn} --> earned_recognition>>.
+(-- <{Evelyn} --> sets_goals>).
+<{Evelyn} --> raised_family>.
+<<{Evelyn} --> lived_through_hardship> ==> (-- <{Evelyn} --> has_found_success>)>.
+<<{Evelyn} --> has_found_success> ==> (-- <{Evelyn} --> lived_through_hardship>)>.
+<<{Evelyn} --> has_overcome_adversity> ==> <{Evelyn} --> lived_through_hardship>>.
+<<{Evelyn} --> has_overcome_adversity> ==> <{Evelyn} --> has_found_success>>.
+<(-- <{Evelyn} --> sets_goals>) ==> <{Evelyn} --> determined>>.
+<(-- <{Evelyn} --> determined>) ==> <{Evelyn} --> sets_goals>>.
+(-- <{Davian} --> set_goals>).
+<{Davian} --> public_figure>.
+<<{Evelyn} --> is_public_figure> ==> (-- <{Evelyn} --> written_a_book>)>.
+<<{Evelyn} --> written_a_book> ==> (-- <{Evelyn} --> is_public_figure>)>.
+<<{Evelyn} --> has_life_experience> ==> <{Evelyn} --> is_public_figure>>.
+<<{Evelyn} --> has_life_experience> ==> <{Evelyn} --> written_a_book>>.
+<{Davian} --> raised_family>.
+<{Evelyn} --> has_overcome_adversity>.
+
+user:
+Translate the following question into Narsese:
+Evelyn is not inspirational.
+
+assistant:
+(-- <{Evelyn} --> inspirational>)?
+
+user:
+Translate the following text into Narsese:
+Kevin protects marine life or studies the ocean. Vida either explores terrestrial ecosystems or studies the ocean, but not both. Kevin either investigates ecosystems or pursues space research. Kevin conducts research. If Kevin has a backpack or enjoys hiking, then he can explore terrestrial ecosystems. Kevin is a professor. If someone educates students, then they do not necessarily inspire others, and vice versa. If Kevin has passion, then he can either inspire others or develop innovative solutions, but not both. Kevin does not investigate ecosystems. Kevin either explores terrestrial ecosystems or studies the ocean, but not both. If Kevin studies the ocean, then he can either discover new species or inspire others, but not both. If Kevin is a professor, then he either conducts research or educates students, but not both. Kevin either pursues space research or explores terrestrial ecosystems, but not both.
+
+assistant:
+<(-- <{Kevin} --> protect_marine_life>) ==> <{Kevin} --> study_ocean>>.
+<(-- <{Kevin} --> study_ocean>) ==> <{Kevin} --> protect_marine_life>>.
+<<{Vida} --> explore_terra> ==> (-- <{Vida} --> study_ocean>)>.
+<<{Vida} --> study_ocean> ==> (-- <{Vida} --> explore_terra>)>.
+<(-- <{Kevin} --> investigate_ecosystems>) ==> <{Kevin} --> pursue_space_research>>.
+<(-- <{Kevin} --> pursue_space_research>) ==> <{Kevin} --> investigate_ecosystems>>.
+<{Kevin} --> conduct_research>.
+<<{Kevin} --> has_backpack> ==> <{Kevin} --> explore_terra>>.
+<<{Kevin} --> enjoys_hiking> ==> <{Kevin} --> explore_terra>>.
+<{Kevin} --> is_professor>.
+<<$1 --> educate_students> ==> (-- <$1 --> inspire_others>)>.
+<<$1 --> inspire_others> ==> (-- <$1 --> educate_students>)>.
+<<{Kevin} --> inspire_others> ==> (-- <{Kevin} --> develop_innovative_solutions>)>.
+<<{Kevin} --> develop_innovative_solutions> ==> (-- <{Kevin} --> inspire_others>)>.
+<<{Kevin} --> has_passion> ==> <{Kevin} --> inspire_others>>.
+<<{Kevin} --> has_passion> ==> <{Kevin} --> develop_innovative_solutions>>.
+(-- <{Kevin} --> investigate_ecosystems>).
+<<{Kevin} --> explore_terra> ==> (-- <{Kevin} --> study_ocean>)>.
+<<{Kevin} --> study_ocean> ==> (-- <{Kevin} --> explore_terra>)>.
+<<{Kevin} --> discover_new_species> ==> (-- <{Kevin} --> inspire_others>)>.
+<<{Kevin} --> inspire_others> ==> (-- <{Kevin} --> discover_new_species>)>.
+<<{Kevin} --> study_ocean> ==> <{Kevin} --> discover_new_species>>.
+<<{Kevin} --> study_ocean> ==> <{Kevin} --> inspire_others>>.
+<<{Kevin} --> conduct_research> ==> (-- <{Kevin} --> educate_students>)>.
+<<{Kevin} --> educate_students> ==> (-- <{Kevin} --> conduct_research>)>.
+<<{Kevin} --> is_professor> ==> <{Kevin} --> conduct_research>>.
+<<{Kevin} --> is_professor> ==> <{Kevin} --> educate_students>>.
+<<{Kevin} --> pursue_space_research> ==> (-- <{Kevin} --> explore_terra>)>.
+<<{Kevin} --> explore_terra> ==> (-- <{Kevin} --> pursue_space_research>)>.
+
+user:
+Translate the following question into Narsese:
+Kevin discovers new species.
+
+assistant:
+<{Kevin} --> discover_new_species>?
+
+user:
+Translate the following text into Narsese:
+Lambchop pursues personal gain. Lambchop either avoids risks or is courageous, but not both. Lambchop is either courageous or cowardly, but not both. If Jase faces danger, then he either acts selflessly or avoids risks (or both). If Hallie either makes tough calls or supports others (but not both), then he is in a leadership position. Jase is either courageous or cowardly, but not both. If Jase considers others, then he thinks before acting and avoids risks. Buster holds authority. Jase faces danger. Jase either pursues personal gain or puts others first, but not both. Jase holds authority. If Hallie faces danger, then he either acts selflessly or avoids risks (or both). If Jase values discipline and promotes teamwork, then he is in a leadership position. If Jase holds authority, then he either prioritizes his own safety or puts others first, but not both. Jase supports others. If Jase either sacrifices his time or helps others (but not both), then he acts selflessly. Buster does not make tough calls. Buster either pursues personal gain or puts others first, but not both. Jase either avoids risks or is courageous, but not both. If Jase either makes tough calls or supports others (but not both), then he is in a leadership position. If Buster holds authority, then he either prioritizes his own safety or puts others first, but not both. If Lambchop is in a leadership position, then he either acts selflessly or prioritizes his own safety, but not both. Jase pursues personal gain. Buster faces danger. Jase either helps others or prioritizes his own safety. Jase does not make tough calls. If Jase is in a leadership position, then he either acts selflessly or prioritizes his own safety, but not both.
+
+assistant:
+<{Lambchop} --> pursues_personal_gain>.
+<<{Lambchop} --> avoids_risks> ==> (-- <{Lambchop} --> courageous>)>.
+<<{Lambchop} --> courageous> ==> (-- <{Lambchop} --> avoids_risks>)>.
+<<{Lambchop} --> courageous> ==> (-- <{Lambchop} --> cowardly>)>.
+<<{Lambchop} --> cowardly> ==> (-- <{Lambchop} --> courageous>)>.
+<<{Jase} --> faces_danger> ==> <{Jase} --> acts_selflessly>>.
+<<{Jase} --> faces_danger> ==> <{Jase} --> avoids_risks>>.
+<<{Hallie} --> makes_tough_calls> ==> (-- <{Hallie} --> supports_others>)>.
+<<{Hallie} --> supports_others> ==> (-- <{Hallie} --> makes_tough_calls>)>.
+<<{Hallie} --> makes_tough_calls> ==> <{Hallie} --> is_in_leadership>>.
+<<{Hallie} --> supports_others> ==> <{Hallie} --> is_in_leadership>>.
+<<{Jase} --> courageous> ==> (-- <{Jase} --> cowardly>)>.
+<<{Jase} --> cowardly> ==> (-- <{Jase} --> courageous>)>.
+<<{Jase} --> considers_others> ==> <{Jase} --> thinks_before_acting>>.
+<<{Jase} --> considers_others> ==> <{Jase} --> avoids_risks>>.
+<{Buster} --> holds_authority>.
+<{Jase} --> faces_danger>.
+<<{Jase} --> pursues_personal_gain> ==> (-- <{Jase} --> puts_others_first>)>.
+<<{Jase} --> puts_others_first> ==> (-- <{Jase} --> pursues_personal_gain>)>.
+<{Jase} --> holds_authority>.
+<<{Hallie} --> faces_danger> ==> <{Hallie} --> acts_selflessly>>.
+<<{Hallie} --> faces_danger> ==> <{Hallie} --> avoids_risks>>.
+<(<{Jase} --> values_discipline> && <{Jase} --> promotes_teamwork>) ==> <{Jase} --> is_in_leadership>>.
+<<{Jase} --> puts_others_first> ==> (-- <{Jase} --> prioritizes_safety>)>.
+<<{Jase} --> prioritizes_safety> ==> (-- <{Jase} --> puts_others_first>)>.
+<<{Jase} --> holds_authority> ==> <{Jase} --> puts_others_first>>.
+<<{Jase} --> holds_authority> ==> <{Jase} --> prioritizes_safety>>.
+<{Jase} --> supports_others>.
+<<{Jase} --> sacrifices_time> ==> (-- <{Jase} --> helps_others>)>.
+<<{Jase} --> helps_others> ==> (-- <{Jase} --> sacrifices_time>)>.
+<<{Jase} --> sacrifices_time> ==> <{Jase} --> acts_selflessly>>.
+<<{Jase} --> helps_others> ==> <{Jase} --> acts_selflessly>>.
+(-- <{Buster} --> makes_tough_calls>).
+<<{Buster} --> pursues_personal_gain> ==> (-- <{Buster} --> puts_others_first>)>.
+<<{Buster} --> puts_others_first> ==> (-- <{Buster} --> pursues_personal_gain>)>.
+<<{Jase} --> avoids_risks> ==> (-- <{Jase} --> courageous>)>.
+<<{Jase} --> courageous> ==> (-- <{Jase} --> avoids_risks>)>.
+<<{Jase} --> makes_tough_calls> ==> (-- <{Jase} --> supports_others>)>.
+<<{Jase} --> supports_others> ==> (-- <{Jase} --> makes_tough_calls>)>.
+<<{Jase} --> makes_tough_calls> ==> <{Jase} --> is_in_leadership>>.
+<<{Jase} --> supports_others> ==> <{Jase} --> is_in_leadership>>.
+<<{Buster} --> puts_others_first> ==> (-- <{Buster} --> prioritizes_safety>)>.
+<<{Buster} --> prioritizes_safety> ==> (-- <{Buster} --> puts_others_first>)>.
+<<{Buster} --> holds_authority> ==> <{Buster} --> puts_others_first>>.
+<<{Buster} --> holds_authority> ==> <{Buster} --> prioritizes_safety>>.
+<<{Lambchop} --> acts_selflessly> ==> (-- <{Lambchop} --> prioritizes_safety>)>.
+<<{Lambchop} --> prioritizes_safety> ==> (-- <{Lambchop} --> acts_selflessly>)>.
+<<{Lambchop} --> is_in_leadership> ==> <{Lambchop} --> acts_selflessly>>.
+<<{Lambchop} --> is_in_leadership> ==> <{Lambchop} --> prioritizes_safety>>.
+<{Jase} --> pursues_personal_gain>.
+<{Buster} --> faces_danger>.
+<(-- <{Jase} --> helps_others>) ==> <{Jase} --> prioritizes_safety>>.
+<(-- <{Jase} --> prioritizes_safety>) ==> <{Jase} --> helps_others>>.
+(-- <{Jase} --> makes_tough_calls>).
+<<{Jase} --> acts_selflessly> ==> (-- <{Jase} --> prioritizes_safety>)>.
+<<{Jase} --> prioritizes_safety> ==> (-- <{Jase} --> acts_selflessly>)>.
+<<{Jase} --> is_in_leadership> ==> <{Jase} --> acts_selflessly>>.
+<<{Jase} --> is_in_leadership> ==> <{Jase} --> prioritizes_safety>>.
+
+user:
+Translate the following question into Narsese:
+Jase is cowardly.
+
+assistant:
+<{Jase} --> cowardly>?
+
+user:
+Translate the following text into Narsese:
+Natalie draws from inspiration. If Natalie has creative expression, then she experiments with techniques and produces unique work. Natalie enjoys art or has creative expression. If Natalie appreciates classics, then she is a traditional artist and values originality. If Natalie is inspired by history, then she is either a traditional artist or a free-spirited artist, but not both. Natalie values originality. Natalie either admires masters or appreciates classics. Natalie follows artistic rules. If Natalie has visionary talent, then she is a free-spirited artist or captures the essence of beauty (or both). Anyone who draws from inspiration either has creative expression or innovates their style (or both). If Natalie either explores new colors or pushes boundaries (but not both), then she innovates her style. Natalie is inspired by history. Colby either admires masters or appreciates classics. Anyone who explores colors and experiments with brushstrokes can produce unique work. Natalie does not admire masters. A person either innovates their style or follows artistic rules, but not necessarily both.
+
+assistant:
+<{Natalie} --> draw_from_inspiration>.
+<<{Natalie} --> creative_expression> ==> <{Natalie} --> experiment_with_techniques>>.
+<<{Natalie} --> creative_expression> ==> <{Natalie} --> produce_unique_work>>.
+<(-- <{Natalie} --> enjoys_art>) ==> <{Natalie} --> creative_expression>>.
+<(-- <{Natalie} --> creative_expression>) ==> <{Natalie} --> enjoys_art>>.
+<<{Natalie} --> appreciate_classics> ==> <{Natalie} --> traditional_artist>>.
+<<{Natalie} --> appreciate_classics> ==> <{Natalie} --> value_originality>>.
+<<{Natalie} --> traditional_artist> ==> (-- <{Natalie} --> free_spirited_artist>)>.
+<<{Natalie} --> free_spirited_artist> ==> (-- <{Natalie} --> traditional_artist>)>.
+<<{Natalie} --> inspired_by_history> ==> <{Natalie} --> traditional_artist>>.
+<<{Natalie} --> inspired_by_history> ==> <{Natalie} --> free_spirited_artist>>.
+<{Natalie} --> value_originality>.
+<(-- <{Natalie} --> admires_masters>) ==> <{Natalie} --> appreciate_classics>>.
+<(-- <{Natalie} --> appreciate_classics>) ==> <{Natalie} --> admires_masters>>.
+<{Natalie} --> follows_artistic_rules>.
+<<{Natalie} --> has_visionary_talent> ==> <{Natalie} --> free_spirited_artist>>.
+<<{Natalie} --> has_visionary_talent> ==> <{Natalie} --> capture_essence_beauty>>.
+<<$1 --> draw_from_inspiration> ==> <$1 --> creative_expression>>.
+<<$1 --> draw_from_inspiration> ==> <$1 --> innovate_style>>.
+<<{Natalie} --> explore_new_colors> ==> (-- <{Natalie} --> push_boundaries>)>.
+<<{Natalie} --> push_boundaries> ==> (-- <{Natalie} --> explore_new_colors>)>.
+<<{Natalie} --> explore_new_colors> ==> <{Natalie} --> innovate_style>>.
+<<{Natalie} --> push_boundaries> ==> <{Natalie} --> innovate_style>>.
+<{Natalie} --> inspired_by_history>.
+<(-- <{Colby} --> admires_masters>) ==> <{Colby} --> appreciate_classics>>.
+<(-- <{Colby} --> appreciate_classics>) ==> <{Colby} --> admires_masters>>.
+<(<$1 --> explores_colors> && <$1 --> experiments_with_brushstrokes>) ==> <$1 --> produce_unique_work>>.
+(-- <{Natalie} --> admires_masters>).
+<<$1 --> follows_artistic_rules> ==> (-- <$1 --> innovate_style>)>.
+<<$1 --> innovate_style> ==> (-- <$1 --> follows_artistic_rules>)>.
+
+user:
+Translate the following question into Narsese:
+Natalie does not gain recognition.
+
+assistant:
+(-- <{Natalie} --> gain_recognition>)?
+
+user:
+Translate the following text into Narsese:
+Devin has thick skin. Anyone who has thick skin can handle criticism. Anyone who respects boundaries or values discretion prioritizes privacy. Promise does not ensure security. Devin either builds trust or handles criticism, but not both. If someone is transparent and follows promises, then they can build trust. Iyla does not keep secrets. If Iyla is reliable, then she either values anonymity or prioritizes privacy (but not both). Iyla values anonymity or respects confidentiality. Iyla does not respect confidentiality. If Khaleesi is reliable, then she either values anonymity or prioritizes privacy (but not both). Khaleesi values anonymity or respects confidentiality. Iyla has thick skin. Devin does not keep secrets. Khaleesi does not respect confidentiality. Iyla either builds trust or handles criticism, but not both. Anyone who protects clients' interests or keeps secrets can build trust. Everyone who guards confidential information either protects clients' interests or is reliable (or both). Iyla guards confidential information.
+
+assistant:
+<{Devin} --> has_thick_skin>.
+<<$1 --> has_thick_skin> ==> <$1 --> handles_criticism>>.
+<<$1 --> respects_boundaries> ==> <$1 --> prioritize_privacy>>.
+<<$1 --> values_discretion> ==> <$1 --> prioritize_privacy>>.
+(-- <{Promise} --> ensure_security>).
+<<{Devin} --> build_trust> ==> (-- <{Devin} --> handles_criticism>)>.
+<<{Devin} --> handles_criticism> ==> (-- <{Devin} --> build_trust>)>.
+<(<$1 --> is_transparent> && <$1 --> follows_promises>) ==> <$1 --> build_trust>>.
+(-- <{Iyla} --> keep_secrets>).
+<<{Iyla} --> values_anonymity> ==> (-- <{Iyla} --> prioritize_privacy>)>.
+<<{Iyla} --> prioritize_privacy> ==> (-- <{Iyla} --> values_anonymity>)>.
+<<{Iyla} --> is_reliable> ==> <{Iyla} --> values_anonymity>>.
+<<{Iyla} --> is_reliable> ==> <{Iyla} --> prioritize_privacy>>.
+<(-- <{Iyla} --> values_anonymity>) ==> <{Iyla} --> respects_confidentiality>>.
+<(-- <{Iyla} --> respects_confidentiality>) ==> <{Iyla} --> values_anonymity>>.
+(-- <{Iyla} --> respects_confidentiality>).
+<<{Khaleesi} --> values_anonymity> ==> (-- <{Khaleesi} --> prioritize_privacy>)>.
+<<{Khaleesi} --> prioritize_privacy> ==> (-- <{Khaleesi} --> values_anonymity>)>.
+<<{Khaleesi} --> is_reliable> ==> <{Khaleesi} --> values_anonymity>>.
+<<{Khaleesi} --> is_reliable> ==> <{Khaleesi} --> prioritize_privacy>>.
+<(-- <{Khaleesi} --> values_anonymity>) ==> <{Khaleesi} --> respects_confidentiality>>.
+<(-- <{Khaleesi} --> respects_confidentiality>) ==> <{Khaleesi} --> values_anonymity>>.
+<{Iyla} --> has_thick_skin>.
+(-- <{Devin} --> keeps_secrets>).
+(-- <{Khaleesi} --> respects_confidentiality>).
+<<{Iyla} --> build_trust> ==> (-- <{Iyla} --> handles_criticism>)>.
+<<{Iyla} --> handles_criticism> ==> (-- <{Iyla} --> build_trust>)>.
+<<$1 --> protect_clients_interests> ==> <$1 --> build_trust>>.
+<<$1 --> keep_secrets> ==> <$1 --> build_trust>>.
+<<$1 --> guard_confidential_info> ==> <$1 --> protect_clients_interests>>.
+<<$1 --> guard_confidential_info> ==> <$1 --> is_reliable>>.
+<{Iyla} --> guard_confidential_info>.
+
+user:
+Translate the following question into Narsese:
+Iyla is not trusted.
+
+assistant:
+(-- <{Iyla} --> trusted>)?
+
+user:
+Translate the following text into Narsese:
+Rebekah is either a dedicated researcher or pursues independent projects, but not both. If Rebekah is a well-funded entomologist, then she either has a mentor or makes breakthroughs (but not both). Rebekah specializes in bees. If Rebekah is successful or has experience, then she makes breakthroughs. If Rebekah is curious, then she can solve complex problems and pursue independent projects. Every innovative entomologist either explores remote areas or develops new theories (or both). Rebekah does not explore remote areas. If Rebekah either investigates ecosystems or pursues independent projects (but not both), then she is innovative. Rebekah studies wasps. If Rebekah either makes breakthroughs or publishes papers (but not both), then she advances her field. All entomologists who advance their field are dedicated researchers and inspire others. Rebekah does not publish papers. If Molly either investigates ecosystems or pursues independent projects (but not both), then she is innovative. Rebekah investigates ecosystems. Any entomologist who either collects rare samples or discovers new species can be successful. Rebekah collaborates with colleagues. If Rebekah studies moths, then she either specializes in bees or studies wasps, but not both. Bryce does not develop new theories. If Rebekah either classifies insects or analyzes wing patterns (but not both), then she studies moths. Rebekah does not develop new theories. An entomologist either inspires others or collaborates with colleagues, but not necessarily both. For any entomologist, examining nocturnal behaviors and analyzing camouflage techniques can lead to innovation. If Rebekah either studies butterflies or studies moths (but not both), then she is successful.
+
+assistant:
+<<{Rebekah} --> dedicated_researcher> ==> (-- <{Rebekah} --> pursues_independent_projects>)>.
+<<{Rebekah} --> pursues_independent_projects> ==> (-- <{Rebekah} --> dedicated_researcher>)>.
+<<{Rebekah} --> has_mentor> ==> (-- <{Rebekah} --> makes_breakthrough>)>.
+<<{Rebekah} --> makes_breakthrough> ==> (-- <{Rebekah} --> has_mentor>)>.
+<<{Rebekah} --> well_funded> ==> <{Rebekah} --> has_mentor>>.
+<<{Rebekah} --> well_funded> ==> <{Rebekah} --> makes_breakthrough>>.
+<{Rebekah} --> specialize_in_bees>.
+<<{Rebekah} --> successful> ==> <{Rebekah} --> makes_breakthrough>>.
+<<{Rebekah} --> has_experience> ==> <{Rebekah} --> makes_breakthrough>>.
+<<{Rebekah} --> has_curiosity> ==> <{Rebekah} --> solve_complex_problems>>.
+<<{Rebekah} --> has_curiosity> ==> <{Rebekah} --> pursues_independent_projects>>.
+<<$1 --> is_innovative> ==> <$1 --> explores_remote_areas>>.
+<<$1 --> is_innovative> ==> <$1 --> develops_new_theories>>.
+(-- <{Rebekah} --> explores_remote_areas>).
+<<{Rebekah} --> investigates_ecosystems> ==> (-- <{Rebekah} --> pursues_independent_projects>)>.
+<<{Rebekah} --> pursues_independent_projects> ==> (-- <{Rebekah} --> investigates_ecosystems>)>.
+<<{Rebekah} --> investigates_ecosystems> ==> <{Rebekah} --> is_innovative>>.
+<<{Rebekah} --> pursues_independent_projects> ==> <{Rebekah} --> is_innovative>>.
+<{Rebekah} --> study_wasps>.
+<<{Rebekah} --> makes_breakthrough> ==> (-- <{Rebekah} --> publishes_papers>)>.
+<<{Rebekah} --> publishes_papers> ==> (-- <{Rebekah} --> makes_breakthrough>)>.
+<<{Rebekah} --> makes_breakthrough> ==> <{Rebekah} --> advances_field>>.
+<<{Rebekah} --> publishes_papers> ==> <{Rebekah} --> advances_field>>.
+<<$1 --> advances_field> ==> <$1 --> dedicated_researcher>>.
+<<$1 --> advances_field> ==> <$1 --> inspires_others>>.
+(-- <{Rebekah} --> publishes_papers>).
+<<{Molly} --> investigates_ecosystems> ==> (-- <{Molly} --> pursues_independent_projects>)>.
+<<{Molly} --> pursues_independent_projects> ==> (-- <{Molly} --> investigates_ecosystems>)>.
+<<{Molly} --> investigates_ecosystems> ==> <{Molly} --> is_innovative>>.
+<<{Molly} --> pursues_independent_projects> ==> <{Molly} --> is_innovative>>.
+<{Rebekah} --> investigates_ecosystems>.
+<<$1 --> collect_rare_samples> ==> <$1 --> successful>>.
+<<$1 --> discover_new_species> ==> <$1 --> successful>>.
+<{Rebekah} --> collaborates_with_colleagues>.
+<<{Rebekah} --> specialize_in_bees> ==> (-- <{Rebekah} --> study_wasps>)>.
+<<{Rebekah} --> study_wasps> ==> (-- <{Rebekah} --> specialize_in_bees>)>.
+<<{Rebekah} --> study_moths> ==> <{Rebekah} --> specialize_in_bees>>.
+<<{Rebekah} --> study_moths> ==> <{Rebekah} --> study_wasps>>.
+(-- <{Bryce} --> develop_new_theories>).
+<<{Rebekah} --> classify_insects> ==> (-- <{Rebekah} --> analyze_wing_patterns>)>.
+<<{Rebekah} --> analyze_wing_patterns> ==> (-- <{Rebekah} --> classify_insects>)>.
+<<{Rebekah} --> classify_insects> ==> <{Rebekah} --> study_moths>>.
+<<{Rebekah} --> analyze_wing_patterns> ==> <{Rebekah} --> study_moths>>.
+(-- <{Rebekah} --> develops_new_theories>).
+<<$1 --> inspires_others> ==> (-- <$1 --> collaborates_with_colleagues>)>.
+<<$1 --> collaborates_with_colleagues> ==> (-- <$1 --> inspires_others>)>.
+<(<$1 --> examines_nocturnal_behaviors> && <$1 --> analyzes_camouflage_techniques>) ==> <$1 --> is_innovative>>.
+<<{Rebekah} --> study_butterflies> ==> (-- <{Rebekah} --> study_moths>)>.
+<<{Rebekah} --> study_moths> ==> (-- <{Rebekah} --> study_butterflies>)>.
+<<{Rebekah} --> study_butterflies> ==> <{Rebekah} --> successful>>.
+<<{Rebekah} --> study_moths> ==> <{Rebekah} --> successful>>.
+
+user:
+Translate the following question into Narsese:
+Rebekah does not study butterflies.
+
+assistant:
+(-- <{Rebekah} --> study_butterflies>)?
+
+user:
+Translate the following text into Narsese:
+Iyla does not become an expert. If Iyla excels in experiments, then she will achieve success. Iyla discovers new properties. Eloise conducts experiments. Christian gains recognition or publishes research (or both). Anyone who has an innovative mind or works hard can excel in experiments. Asher does not become an expert. If Iyla conducts experiments, then she either shares her findings or keeps her notes private, but not both. If Iyla pursues her passion, then she either gains recognition or improves people's lives (or both). Iyla conducts experiments. A renowned alchemist excels in experiments. Christian does not achieve success. Iyla does not achieve success. Iyla makes new findings or publishes research. If Asher excels in experiments, then she will achieve success. Asher discovers new properties. If Iyla discovers new properties and shares her findings, then she becomes an expert. Christian does not leave a lasting impact. Christian either publishes her research or keeps her notes private, but not both. Iyla either publishes her research or keeps her notes private, but not both. If Eloise discovers new properties and shares her findings, then she becomes an expert. Iyla gains recognition or publishes research (or both). If Iyla gathers data or analyzes results, then she will share her findings.
+
+assistant:
+(-- <{Iyla} --> becomes_expert>).
+<<{Iyla} --> excel_in_experiments> ==> <{Iyla} --> achieve_success>>.
+<{Iyla} --> discovers_new_properties>.
+<{Eloise} --> conduct_experiments>.
+<(-- <{Christian} --> gain_recognition>) ==> <{Christian} --> publish_research>>.
+<(-- <{Christian} --> publish_research>) ==> <{Christian} --> gain_recognition>>.
+<<$1 --> has_innovative_mind> ==> <$1 --> excel_in_experiments>>.
+<<$1 --> works_hard> ==> <$1 --> excel_in_experiments>>.
+(-- <{Asher} --> become_expert>).
+<<{Iyla} --> share_findings> ==> (-- <{Iyla} --> keep_private_notes>)>.
+<<{Iyla} --> keep_private_notes> ==> (-- <{Iyla} --> share_findings>)>.
+<<{Iyla} --> conduct_experiments> ==> <{Iyla} --> share_findings>>.
+<<{Iyla} --> conduct_experiments> ==> <{Iyla} --> keep_private_notes>>.
+<<{Iyla} --> pursue_passion> ==> <{Iyla} --> gain_recognition>>.
+<<{Iyla} --> pursue_passion> ==> <{Iyla} --> improve_people_lives>>.
+<{Iyla} --> conduct_experiments>.
+<<$1 --> renowned_alchemist> ==> <$1 --> excel_in_experiments>>.
+(-- <{Christian} --> achieves_success>).
+(-- <{Iyla} --> achieve_success>).
+<(-- <{Iyla} --> makes_new_findings>) ==> <{Iyla} --> publish_research>>.
+<(-- <{Iyla} --> publish_research>) ==> <{Iyla} --> makes_new_findings>>.
+<<{Asher} --> excel_in_experiments> ==> <{Asher} --> achieve_success>>.
+<{Asher} --> discovers_new_properties>.
+<(<{Iyla} --> discovers_new_properties> && <{Iyla} --> share_findings>) ==> <{Iyla} --> becomes_expert>>.
+(-- <{Christian} --> leaves_lasting_impact>).
+<<{Christian} --> publish_research> ==> (-- <{Christian} --> keep_private_notes>)>.
+<<{Christian} --> keep_private_notes> ==> (-- <{Christian} --> publish_research>)>.
+<<{Iyla} --> publish_research> ==> (-- <{Iyla} --> keep_private_notes>)>.
+<<{Iyla} --> keep_private_notes> ==> (-- <{Iyla} --> publish_research>)>.
+<(<{Eloise} --> discovers_new_properties> && <{Eloise} --> share_findings>) ==> <{Eloise} --> becomes_expert>>.
+<(-- <{Iyla} --> gain_recognition>) ==> <{Iyla} --> publish_research>>.
+<(-- <{Iyla} --> publish_research>) ==> <{Iyla} --> gain_recognition>>.
+<<{Iyla} --> gather_data> ==> <{Iyla} --> share_findings>>.
+<<{Iyla} --> analyze_results> ==> <{Iyla} --> share_findings>>.
+
+user:
+Translate the following question into Narsese:
+Iyla does not develop innovative remedies.
+
+assistant:
+(-- <{Iyla} --> develop_innovative_remedies>)?
+

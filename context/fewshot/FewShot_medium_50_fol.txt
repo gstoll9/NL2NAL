@@ -1,0 +1,1114 @@
+user:
+Translate the following text into first-order logic:
+Delilah can solve puzzles. If Delilah is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. If Delilah can solve puzzles, then she is able to think analytically and is a network administrator. If Anders is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. For every human, they are either a cybersecurity expert or a non-cybersecurity expert, but not both. Delilah either follows procedures or is a problem solver, but not both. Delilah does not follow procedures. If Delilah has technical skills, then she is either a network administrator or advises on security (or both). If Delilah is highly intelligent and can handle pressure, then she is a cybersecurity expert.
+
+assistant:
+solve_puzzles(Delilah)
+problem_solver(Delilah) → (network_administrator(Delilah) ⊕ cybersecurity_expert(Delilah))
+solve_puzzles(Delilah) → (think_analytically(Delilah) ∧ network_administrator(Delilah))
+problem_solver(Anders) → (network_administrator(Anders) ⊕ cybersecurity_expert(Anders))
+∀x (cybersecurity_expert(x) ⊕ non_cybersecurity_expert(x))
+follows_procedures(Delilah) ⊕ problem_solver(Delilah)
+¬follows_procedures(Delilah)
+has_technical_skills(Delilah) → (network_administrator(Delilah) ∨ advises_on_security(Delilah))
+highly_intelligent(Delilah) → (handle_pressure(Delilah) ∧ cybersecurity_expert(Delilah))
+
+user:
+Translate the following question into first-order logic:
+Delilah is not a non-cybersecurity expert.
+
+assistant:
+¬non_cybersecurity_expert(Delilah)
+
+user:
+Translate the following text into first-order logic:
+Cyrus analyzes biological systems. If Cyrus analyzes biological systems, then he studies urology. If Cyrus investigates diseases and develops treatments, then he can study urology. Gustavo advances medical knowledge or inspires researchers. If Myles analyzes biological systems, then he studies urology. If Cyrus studies urology, then he can either improve healthcare or inspire researchers, but not both. Memphis analyzes biological systems. Cyrus does not advance medical knowledge. Cyrus advances medical knowledge or inspires researchers.
+
+assistant:
+analyze_biological_systems(Cyrus)
+analyze_biological_systems(Cyrus) → study_urology(Cyrus)
+(investigates_diseases(Cyrus) ∧ develops_treatments(Cyrus)) → study_urology(Cyrus)
+advance_medical_knowledge(Gustavo) ∨ inspire_researchers(Gustavo)
+analyze_biological_systems(Myles) → study_urology(Myles)
+study_urology(Cyrus) → (improve_healthcare(Cyrus) ⊕ inspire_researchers(Cyrus))
+analyze_biological_systems(Memphis)
+¬advance_medical_knowledge(Cyrus)
+advance_medical_knowledge(Cyrus) ∨ inspire_researchers(Cyrus)
+
+user:
+Translate the following question into first-order logic:
+Cyrus improves healthcare.
+
+assistant:
+improve_healthcare(Cyrus)
+
+user:
+Translate the following text into first-order logic:
+Anyone who dedicates themselves to research and overcomes challenges can be successful. Brandon finds inner peace. Brandon either achieves his goals or is successful. If Brandon is successful, then he either prioritizes self-care or maintains a work-life balance (or both). Everyone appreciates life or values happiness. Brandon does not achieve his goals. Zara does not achieve his goals. If Brandon values happiness, then he either practices mindfulness or prioritizes self-care (but not both). Anyone who finds inner peace values happiness. Brandon practices mindfulness.
+
+assistant:
+∀x ((dedicates_to_research(x) ∧ overcomes_challenges(x)) → successful(x))
+finds_inner_peace(Brandon)
+achieves_goals(Brandon) ∨ successful(Brandon)
+successful(Brandon) → (prioritize_self_care(Brandon) ∨ maintain_work_life_balance(Brandon))
+∀x (appreciates_life(x) ∨ values_happiness(x))
+¬achieves_goals(Brandon)
+¬achieves_goals(Zara)
+values_happiness(Brandon) → (practices_mindfulness(Brandon) ⊕ prioritize_self_care(Brandon))
+∀x (finds_inner_peace(x) → values_happiness(x))
+practices_mindfulness(Brandon)
+
+user:
+Translate the following question into first-order logic:
+Brandon maintains a work-life balance.
+
+assistant:
+maintain_work_life_balance(Brandon)
+
+user:
+Translate the following text into first-order logic:
+Russell loves wildlife. If Russell loves wildlife and advocates sustainability, then he can be an ecologist. Russell protects endangered species. If Russell is an ecologist, then he either cares about ocean life or protects endangered species, but not both. If Russell values nature, then he is an ecologist. Russell advocates sustainability.
+
+assistant:
+loves_wildlife(Russell)
+(loves_wildlife(Russell) ∧ advocates_sustainability(Russell)) → is_ecologist(Russell)
+protect_endangered_species(Russell)
+is_ecologist(Russell) → (care_about_ocean_life(Russell) ⊕ protect_endangered_species(Russell))
+values_nature(Russell) → is_ecologist(Russell)
+advocates_sustainability(Russell)
+
+user:
+Translate the following question into first-order logic:
+Russell supports marine conservation.
+
+assistant:
+support_marine_conservation(Russell)
+
+user:
+Translate the following text into first-order logic:
+If Hezekiah witnessed war, then he has military experience. Hezekiah volunteered abroad. Hezekiah did not serve in battle. If Hezekiah either served in battle or volunteered abroad (but not both), then he has witnessed war. Either Hezekiah has military experience or he has no military experience, but not both.
+
+assistant:
+witnessed_war(Hezekiah) → has_military_experience(Hezekiah)
+volunteered_abroad(Hezekiah)
+¬served_in_battle(Hezekiah)
+(served_in_battle(Hezekiah) ⊕ volunteered_abroad(Hezekiah)) → witnessed_war(Hezekiah)
+has_military_experience(Hezekiah) ⊕ has_no_military_experience(Hezekiah)
+
+user:
+Translate the following question into first-order logic:
+Hezekiah has military experience.
+
+assistant:
+¬has_no_military_experience(Hezekiah)
+
+user:
+Translate the following text into first-order logic:
+A person who reads widely and thinks abstractly tends to be theory-oriented. Tomas is either theory-oriented or a skilled experimenter, but not both. Tomas thinks abstractly. Tomas reads widely.
+
+assistant:
+∀x ((reads_widely(x) ∧ thinks_abstractly(x)) → theory_oriented(x))
+theory_oriented(Tomas) ⊕ skilled_experimenter(Tomas)
+thinks_abstractly(Tomas)
+reads_widely(Tomas)
+
+user:
+Translate the following question into first-order logic:
+Tomas is either innovative or knowledgeable (or both).
+
+assistant:
+innovative(Tomas) ∨ knowledgeable(Tomas)
+
+user:
+Translate the following text into first-order logic:
+If Lauryn is creative, then she is either a street artist or designer of public installations, but not both. Lauryn creates murals. If Lauryn is a visionary artist, then she either uses unconventional canvases or experiments with new techniques, but not both. If Blossom is a street artist, then she either transforms public spaces or inspires community engagement, but not both. If Lauryn either creates murals or uses unconventional canvases (but not both), then she is a street artist. Jiraiya is a visionary artist. Lauryn does not transform public spaces. Lauryn experiments with new techniques. Lauryn is a visionary artist. If Lauryn is a street artist, then she either transforms public spaces or inspires community engagement, but not both.
+
+assistant:
+is_creative(Lauryn) → (designs_public_installations(Lauryn) ⊕ is_a_street_artist(Lauryn))
+creates_murals(Lauryn)
+is_a_visionary_artist(Lauryn) → (uses_unconventional_canvas(Lauryn) ⊕ experiments_with_new_techniques(Lauryn))
+is_a_street_artist(Blossom) → (transforms_public_spaces(Blossom) ⊕ inspires_community_engagement(Blossom))
+(creates_murals(Lauryn) ⊕ uses_unconventional_canvas(Lauryn)) → is_a_street_artist(Lauryn)
+is_a_visionary_artist(Jiraiya)
+¬transforms_public_spaces(Lauryn)
+experiments_with_new_techniques(Lauryn)
+is_a_visionary_artist(Lauryn)
+is_a_street_artist(Lauryn) → (transforms_public_spaces(Lauryn) ⊕ inspires_community_engagement(Lauryn))
+
+user:
+Translate the following question into first-order logic:
+Lauryn inspires community engagement.
+
+assistant:
+inspires_community_engagement(Lauryn)
+
+user:
+Translate the following text into first-order logic:
+Clay has a beard. Everyone has hair or is bald. If Clay spends time outdoors, then he has weathered skin and has hair. Everyone either has a beard or has hair, but not necessarily both in the same sense, since having a beard implies having hair.
+
+assistant:
+has_beard(Clay)
+∀x (has_hair(x) ∨ bald_head(x))
+spends_time_outdoors(Clay) → (has_weathered_skin(Clay) ∧ has_hair(Clay))
+∀x (has_beard(x) ⊕ has_hair(x))
+
+user:
+Translate the following question into first-order logic:
+Clay does not cope well with cold temperatures.
+
+assistant:
+¬copes_well_with_cold(Clay)
+
+user:
+Translate the following text into first-order logic:
+Wayne does not risk his own life. Yaretzi helps others. Wayne is not responsible. If Joel either assumes control or makes quick decisions (but not both), then he possesses leadership skills. Joel helps others. Reuben does not think strategically. Wayne does not communicate effectively. If Joel either risks his own life or helps others (but not both), then he prioritizes human lives. Joel does not risk his own life.
+
+assistant:
+¬risks_own_life(Wayne)
+help_others(Yaretzi)
+¬is_responsible(Wayne)
+(assumes_control(Joel) ⊕ makes_quick_decisions(Joel)) → possesses_leadership_skills(Joel)
+helps_others(Joel)
+¬thinks_strategically(Reuben)
+¬communicates_effectively(Wayne)
+(risks_own_life(Joel) ⊕ helps_others(Joel)) → prioritize_human_lives(Joel)
+¬risks_own_life(Joel)
+
+user:
+Translate the following question into first-order logic:
+Joel possesses leadership skills, takes decisive actions and prioritizes human lives.
+
+assistant:
+possesses_leadership_skills(Joel) ∧ (take_decisive_actions(Joel) ∧ prioritize_human_lives(Joel))
+
+user:
+Translate the following text into first-order logic:
+Devin enjoys sharing. Devin appreciates nature or learns about marine life. Jon does not explore outdoors. Devin attends seminars. If someone reads books and attends seminars, then they can gain knowledge. Devin does not explore outdoors. For anyone who has knowledge and enjoys sharing, they can teach others. Devin either teaches others or learns about marine life, but not both. If Jayden loves the bay and learns about marine life, then he becomes a conservationist. Jayden does not love the bay. Devin either explores outdoors or reads books.
+
+assistant:
+enjoys_sharing(Devin)
+appreciates_nature(Devin) ∨ learn_about_marine_life(Devin)
+¬explores_outdoors(Jon)
+attends_seminars(Devin)
+∀x ((reads_books(x) ∧ attends_seminars(x)) → has_knowledge(x))
+¬explores_outdoors(Devin)
+∀x ((has_knowledge(x) ∧ enjoys_sharing(x)) → teach_others(x))
+teach_others(Devin) ⊕ learn_about_marine_life(Devin)
+(love_the_bay(Jayden) ∧ learn_about_marine_life(Jayden)) → become_a_conservationalist(Jayden)
+¬love_the_bay(Jayden)
+explores_outdoors(Devin) ∨ reads_books(Devin)
+
+user:
+Translate the following question into first-order logic:
+Devin does not become a conservationist.
+
+assistant:
+¬become_a_conservationalist(Devin)
+
+user:
+Translate the following text into first-order logic:
+Amara does not roll into balls. Any hedgehog that defends itself or rolls into balls has sharp quills. Amara eats insects. Amara defends herself. All hedgehogs that eat insects and have sharp quills are insectivorous. For all hedgehogs, if a hedgehog is insectivorous, then it is an efficient hunter and contributes to ecosystem balance.
+
+assistant:
+¬rolls_into_balls(Amara)
+∀x ((defends_itself(x) ∨ rolls_into_balls(x)) → has_sharp_quills(x))
+eats_insects(Amara)
+defends_itself(Amara)
+∀x ((eats_insects(x) ∧ has_sharp_quills(x)) → insectivorous(x))
+∀x (insectivorous(x) → (efficient_hunter(x) ∧ contribute_to_ecosystem_balance(x)))
+
+user:
+Translate the following question into first-order logic:
+Amara contributes to ecosystem balance.
+
+assistant:
+contribute_to_ecosystem_balance(Amara)
+
+user:
+Translate the following text into first-order logic:
+Goldie either wears costumes or has charisma, but not both. If Goldie either uses props or recites lines (but not both), then she wears costumes. Andres either plays an instrument or performs acrobatics. Myra does not take bows. Davina either wears costumes or has charisma, but not both. Davina plays an instrument. Goldie does not take bows. Goldie either takes bows or wears costumes.
+
+assistant:
+wear_costumes(Goldie) ⊕ have_charisma(Goldie)
+(use_props(Goldie) ⊕ recite_lines(Goldie)) → wear_costumes(Goldie)
+play_instrument(Andres) ∨ perform_acrobatics(Andres)
+¬takes_bows(Myra)
+wear_costumes(Davina) ⊕ have_charisma(Davina)
+plays_instrument(Davina)
+¬takes_bows(Goldie)
+takes_bows(Goldie) ∨ wear_costumes(Goldie)
+
+user:
+Translate the following question into first-order logic:
+Goldie captivates the audience, or she has charisma and performs acrobatics.
+
+assistant:
+captivate_audience(Goldie) ∨ (have_charisma(Goldie) ∧ perform_acrobatics(Goldie))
+
+user:
+Translate the following text into first-order logic:
+Daniela rests easily. Xiomara has good sleep or sleeps soundly. Xiomara has good health. Collin either has restless nights or dreams deeply, but not both. Xiomara has high energy. Xiomara has restless nights. If Laney has good health, then she either has high energy or sleeps soundly, but not both. If Xiomara either wakes up at dawn or has light slumber (but not both), then she sleeps very lightly. If Daniela sleeps soundly and snores loudly, then she brings comfort to her loved ones. Xiomara either has restless nights or dreams deeply, but not both. If Xiomara rests easily, then she either sleeps very lightly or dreams deeply (or both). Xiomara either sleeps very lightly or snores loudly, but not both. If Xiomara has good health, then she either has high energy or sleeps soundly, but not both. Xiomara rests easily.
+
+assistant:
+rest_easy(Daniela)
+has_good_sleep(Xiomara) ∨ sleep_soundly(Xiomara)
+has_good_health(Xiomara)
+has_restless_nights(Collin) ⊕ dream_deeply(Collin)
+has_high_energy(Xiomara)
+has_restless_nights(Xiomara)
+has_good_health(Laney) → (has_high_energy(Laney) ⊕ sleep_soundly(Laney))
+(wake_at_dawn(Xiomara) ⊕ has_light_slumber(Xiomara)) → sleep_very_lightly(Xiomara)
+(sleep_soundly(Daniela) ∧ snore_loudly(Daniela)) → bring_comfort(Daniela)
+has_restless_nights(Xiomara) ⊕ dream_deeply(Xiomara)
+rest_easy(Xiomara) → (sleep_very_lightly(Xiomara) ∨ dream_deeply(Xiomara))
+sleep_very_lightly(Xiomara) ⊕ snore_loudly(Xiomara)
+has_good_health(Xiomara) → (has_high_energy(Xiomara) ⊕ sleep_soundly(Xiomara))
+rest_easy(Xiomara)
+
+user:
+Translate the following question into first-order logic:
+Xiomara does not bring comfort to her loved ones.
+
+assistant:
+¬bring_comfort(Xiomara)
+
+user:
+Translate the following text into first-order logic:
+If Amiyah uses public transport, she does not conserve water, and if Amiyah conserves water, she does not use public transport. If Amiyah uses renewable energy, then she either recycles waste or educates others (but not both). Amiyah uses public transport. Amiyah supports marine conservation. Amiyah educates others. If someone cares for nature, then they support marine conservation and reduce plastic waste. Amiyah uses renewable energy. Amiyah protects wildlife or reduces plastic waste. Amiyah cares for nature.
+
+assistant:
+uses_public_transport(Amiyah) ⊕ conserve_water(Amiyah)
+uses_renewable_energy(Amiyah) → (recycle_waste(Amiyah) ⊕ educates_others(Amiyah))
+uses_public_transport(Amiyah)
+support_marine_conservation(Amiyah)
+educates_others(Amiyah)
+∀x (care_for_nature(x) → (support_marine_conservation(x) ∧ reduce_plastic_waste(x)))
+uses_renewable_energy(Amiyah)
+protect_wildlife(Amiyah) ∨ reduce_plastic_waste(Amiyah)
+care_for_nature(Amiyah)
+
+user:
+Translate the following question into first-order logic:
+Amiyah promotes sustainable practices.
+
+assistant:
+promote_sustainable_practices(Amiyah)
+
+user:
+Translate the following text into first-order logic:
+Julian cares for others or has good intentions. Dax values his community. Dax is not respectful. Julian values his community. Julian is either willing to help others or unwilling to help others, but not both. Jade is either willing to help others or unwilling to help others, but not both. Lottie is not selfless. Anyone who has good intentions or values their community is willing to help others.
+
+assistant:
+cares_for_others(Julian) ∨ has_good_intentions(Julian)
+values_community(Dax)
+¬respectful(Dax)
+values_community(Julian)
+willing_to_help(Julian) ⊕ unwilling_to_help(Julian)
+willing_to_help(Jade) ⊕ unwilling_to_help(Jade)
+¬selfless(Lottie)
+∀x ((has_good_intentions(x) ∨ values_community(x)) → willing_to_help(x))
+
+user:
+Translate the following question into first-order logic:
+Julian is unwilling to help others.
+
+assistant:
+unwilling_to_help(Julian)
+
+user:
+Translate the following text into first-order logic:
+For all humans, if they value safety or understand the importance of decelerating (or both), then they drive defensively. Brandon avoids risks. Brandon does not respect limits. Brandon respects limits or values safety. Anyone who avoids risks will prioritize cautiousness.
+
+assistant:
+∀x ((value_safety(x) ∨ understand_the_importance_of_decaccelerating(x)) → drive_defensively(x))
+avoids_risks(Brandon)
+¬respects_limits(Brandon)
+respects_limits(Brandon) ∨ value_safety(Brandon)
+∀x (avoids_risks(x) → prioritizes_cautiousness(x))
+
+user:
+Translate the following question into first-order logic:
+Brandon drives defensively.
+
+assistant:
+drive_defensively(Brandon)
+
+user:
+Translate the following text into first-order logic:
+If Bryson either creates blueprints or designs prototypes (but not both), then he becomes a visionary. For anyone who has creative ideas and draws sketches, they can create blueprints. Rio draws sketches. If Rio works in a workshop, then he is either a polymath or builds innovative devices, but not both. If Rio solves complex problems or pushes boundaries, then he can become a visionary. Rio has creative ideas.
+
+assistant:
+(create_blueprints(Bryson) ⊕ design_prototypes(Bryson)) → become_a_visionary(Bryson)
+∀x ((has_creative_ideas(x) ∧ draws_sketches(x)) → create_blueprints(x))
+draws_sketches(Rio)
+work_in_a_workshop(Rio) → (be_a_polymath(Rio) ⊕ build_innovative_devices(Rio))
+(solve_complex_problems(Rio) ∨ push_boundaries(Rio)) → become_a_visionary(Rio)
+has_creative_ideas(Rio)
+
+user:
+Translate the following question into first-order logic:
+If Rio studies futuristic concepts or builds innovative devices (or both), then he becomes a visionary.
+
+assistant:
+(study_futuristic_concepts(Rio) ∨ build_innovative_devices(Rio)) → become_a_visionary(Rio)
+
+user:
+Translate the following text into first-order logic:
+Karter experiments with sound. Malik seeks knowledge. If Malik pursues new ideas, then he is either curious or asks questions, but not both. Jett plays classical instruments. Malik is analyzing data. Malik either plays classical instruments or explores different genres, but not both. If Jett pursues new ideas, then he is either curious or asks questions, but not both. If Malik seeks knowledge, then he is either analyzing data or asking questions, but not both. For anyone who reads widely and listens to others, they tend to ask questions. Malik plays classical instruments. Malik pursues new ideas. Jett either plays classical instruments or explores different genres, but not both. If Malik is curious, then he either thinks outside the box or takes risks, but not both. Malik takes risks.
+
+assistant:
+experiment_with_sound(Karter)
+seek_knowledge(Malik)
+pursue_new_ideas(Malik) → (is_curious(Malik) ⊕ ask_questions(Malik))
+play_classical_instruments(Jett)
+analyze_data(Malik)
+play_classical_instruments(Malik) ⊕ explore_different_genres(Malik)
+pursue_new_ideas(Jett) → (is_curious(Jett) ⊕ ask_questions(Jett))
+seek_knowledge(Malik) → (analyze_data(Malik) ⊕ ask_questions(Malik))
+∀x ((reads_widely(x) ∧ listens_to_others(x)) → ask_questions(x))
+play_classical_instruments(Malik)
+pursue_new_ideas(Malik)
+play_classical_instruments(Jett) ⊕ explore_different_genres(Jett)
+is_curious(Malik) → (take_risks(Malik) ⊕ think_outside_box(Malik))
+take_risks(Malik)
+
+user:
+Translate the following question into first-order logic:
+If Malik experiments with sound or explores different genres, then he creates innovative music.
+
+assistant:
+(experiment_with_sound(Malik) ∨ explore_different_genres(Malik)) → create_innovative_music(Malik)
+
+user:
+Translate the following text into first-order logic:
+If Rio has free will, then he either pursues knowledge or seeks power, but not both. Nehemiah has free will. If Rio is curious, then he either values freedom or seeks power, but not both. Nehemiah does not pursue knowledge. Rio has free will. If Rio seeks power, then he either thrives on risk or enjoys challenges, but not both. Rio either seeks adventure or loves pranks. Rio does not pursue knowledge. Rio thrives on risk.
+
+assistant:
+has_free_will(Rio) → (pursues_knowledge(Rio) ⊕ seeks_power(Rio))
+has_free_will(Nehemiah)
+is_curious(Rio) → (values_freedom(Rio) ⊕ seeks_power(Rio))
+¬pursues_knowledge(Nehemiah)
+has_free_will(Rio)
+seeks_power(Rio) → (thrives_on_risk(Rio) ⊕ enjoys_challenges(Rio))
+seeks_adventure(Rio) ∨ loves_pranks(Rio)
+¬pursues_knowledge(Rio)
+thrives_on_risk(Rio)
+
+user:
+Translate the following question into first-order logic:
+Rio, as a Luminari sprite, has a mischievous nature, possesses magical abilities, and protects Aethoria.
+
+assistant:
+mischievous_nature(Rio) ∧ (possess_magical_abilities(Rio) ∧ protect_their_realms(Rio))
+
+user:
+Translate the following text into first-order logic:
+Queenie is either competing for resources or forming symbiotic relationships, but not both. Queenie regulates her growth. If Queenie attaches securely or regulates her growth, then she can produce beneficial compounds. Queenie either harms her host or competes for resources, but not both. If Queenie produces beneficial compounds or forms symbiotic relationships, then she coexists with her host. Queenie does not harm her host.
+
+assistant:
+compete_for_resources(Queenie) ⊕ form_symbiotic_relationships(Queenie)
+regulate_growth(Queenie)
+(attach_securely(Queenie) ∨ regulate_growth(Queenie)) → produce_beneficial_compounds(Queenie)
+harm_host(Queenie) ⊕ compete_for_resources(Queenie)
+(produce_beneficial_compounds(Queenie) ∨ form_symbiotic_relationships(Queenie)) → coexist_with_host(Queenie)
+¬harm_host(Queenie)
+
+user:
+Translate the following question into first-order logic:
+Queenie coexists with her host.
+
+assistant:
+coexist_with_host(Queenie)
+
+user:
+Translate the following text into first-order logic:
+For anyone who has curiosity and is honest, they seek truth. Lionel pursues justice. Everyone values integrity or seeks truth. Hottie stands for the truth. Kartier has evidence. Hottie does not value integrity. Kartier does not value integrity. If someone has evidence and seeks truth, then they can investigate corruption. If Kartier investigates corruption, then she will either face resistance or bring corrupt officials to justice, but not both. If Kartier either challenges authority or speaks against those in power (but not both), then she will face resistance. If someone stands for the truth, then they fight injustice and face resistance. Kartier stands for the truth.
+
+assistant:
+∀x ((has_curiosity(x) ∧ is_honest(x)) → seeks_truth(x))
+pursue_justice(Lionel)
+∀x (values_integrity(x) ∨ seeks_truth(x))
+stand_for_truth(Hottie)
+has_evidence(Kartier)
+¬values_integrity(Hottie)
+¬values_integrity(Kartier)
+∀x ((has_evidence(x) ∧ seeks_truth(x)) → investigate_corruption(x))
+investigate_corruption(Kartier) → (face_resistance(Kartier) ⊕ bring_officials_to_justice(Kartier))
+(challenge_authority(Kartier) ⊕ speak_against_power(Kartier)) → face_resistance(Kartier)
+∀x (stand_for_truth(x) → (fight_injustice(x) ∧ face_resistance(x)))
+stand_for_truth(Kartier)
+
+user:
+Translate the following question into first-order logic:
+Kartier brings corrupt officials to justice.
+
+assistant:
+bring_officials_to_justice(Kartier)
+
+user:
+Translate the following text into first-order logic:
+Alvaro does not challenge authority. Alvaro stands by his convictions. Lottie stands by his convictions. If Alvaro takes risks, then he either refuses to compromise or stays authentic (or both). Alvaro shows creativity. If Alvaro refuses to compromise, then he will either gain recognition or earn admiration, but not both. If Alvaro shows creativity, then he will gain recognition. If Alvaro either stands by his convictions or challenges authority (but not both), then he refuses to compromise.
+
+assistant:
+¬challenges_authority(Alvaro)
+stands_by_convictions(Alvaro)
+stands_by_convictions(Lottie)
+take_risks(Alvaro) → (refuse_to_compromise(Alvaro) ∨ stay_authentic(Alvaro))
+show_creativity(Alvaro)
+refuse_to_compromise(Alvaro) → (gain_recognition(Alvaro) ⊕ earn_admiration(Alvaro))
+show_creativity(Alvaro) → gain_recognition(Alvaro)
+(stands_by_convictions(Alvaro) ⊕ challenges_authority(Alvaro)) → refuse_to_compromise(Alvaro)
+
+user:
+Translate the following question into first-order logic:
+Alvaro does not earn admiration.
+
+assistant:
+¬earn_admiration(Alvaro)
+
+user:
+Translate the following text into first-order logic:
+Aubree likes solitude. Everyone either has good insights or is introspective, but not necessarily both. Anyone who reads often or likes solitude can be introspective.
+
+assistant:
+likes_solitude(Aubree)
+∀x (is_introspective(x) ⊕ has_good_insights(x))
+∀x ((reads_often(x) ∨ likes_solitude(x)) → is_introspective(x))
+
+user:
+Translate the following question into first-order logic:
+Aubree is either open-minded or brilliant (or both).
+
+assistant:
+open_minded(Aubree) ∨ brilliant(Aubree)
+
+user:
+Translate the following text into first-order logic:
+If Aria stays motivated, then she takes risks and has big dreams. Everyone who has big dreams either overcomes obstacles or is ambitious (or both). Alisson either pursues worldly success or seeks spiritual enlightenment. Alisson values inner peace. If Alisson stays motivated, then she takes risks and has big dreams. Everyone who meditates regularly either seeks spiritual enlightenment or finds inner calm (or both). Cuteness does not overcome obstacles. If Alisson is ambitious, then she either values inner peace or pursues worldly success, but not both. Cuteness stays motivated. Either Alisson seeks spiritual enlightenment or she rejects spiritual enlightenment, but not both. Aria values inner peace. If someone sets goals and works hard, then they can pursue worldly success. Alisson does not overcome obstacles. Kashton either pursues worldly success or seeks spiritual enlightenment. Alisson stays motivated. If Aria is ambitious, then she either values inner peace or pursues worldly success, but not both.
+
+assistant:
+stay_motivated(Aria) → (take_risks(Aria) ∧ has_big_dreams(Aria))
+∀x (has_big_dreams(x) → (overcome_obstacles(x) ∨ is_ambitious(x)))
+pursue_worldly_success(Alisson) ∨ seek_spiritual_enlightenment(Alisson)
+value_inner_peace(Alisson)
+stay_motivated(Alisson) → (take_risks(Alisson) ∧ has_big_dreams(Alisson))
+∀x (meditate_regularly(x) → (find_inner_calm(x) ∨ seek_spiritual_enlightenment(x)))
+¬overcome_obstacles(Cuteness)
+is_ambitious(Alisson) → (value_inner_peace(Alisson) ⊕ pursue_worldly_success(Alisson))
+stays_motivated(Cuteness)
+seek_spiritual_enlightenment(Alisson) ⊕ reject_spiritual_enlightenment(Alisson)
+values_Inner_peace(Aria)
+∀x ((sets_goals(x) ∧ works_hard(x)) → pursue_worldly_success(x))
+¬overcome_obstacles(Alisson)
+pursue_worldly_success(Kashton) ∨ seek_spiritual_enlightenment(Kashton)
+stay_motivated(Alisson)
+is_ambitious(Aria) → (value_inner_peace(Aria) ⊕ pursue_worldly_success(Aria))
+
+user:
+Translate the following question into first-order logic:
+Alisson does not reject spiritual enlightenment.
+
+assistant:
+¬reject_spiritual_enlightenment(Alisson)
+
+user:
+Translate the following text into first-order logic:
+If Yummers either remembers routes or learns quickly (but not both), then she has good memory. Yummers is playful. If Yummers is agile, then she is either playful or curious, but not both. Yummers remembers routes. If Nicholas either remembers routes or learns quickly (but not both), then she has good memory. Yummers either has good memory or is intelligent, but not both. Nicholas either has good memory or is intelligent, but not both. If a cat is dexterous, then it loves food and is curious. Yummers is agile. Yummers does not learn quickly. If Nicholas is agile, then she is either playful or curious, but not both. Nicholas does not learn quickly.
+
+assistant:
+(remembers_routes(Yummers) ⊕ learns_quickly(Yummers)) → has_good_memory(Yummers)
+playful(Yummers)
+agile(Yummers) → (playful(Yummers) ⊕ curious(Yummers))
+remembers_routes(Yummers)
+(remembers_routes(Nicholas) ⊕ learns_quickly(Nicholas)) → has_good_memory(Nicholas)
+has_good_memory(Yummers) ⊕ intelligent(Yummers)
+has_good_memory(Nicholas) ⊕ intelligent(Nicholas)
+∀x (dexterous(x) → (loves_food(x) ∧ curious(x)))
+agile(Yummers)
+¬learns_quickly(Yummers)
+agile(Nicholas) → (playful(Nicholas) ⊕ curious(Nicholas))
+¬learns_quickly(Nicholas)
+
+user:
+Translate the following question into first-order logic:
+Yummers is mischievous.
+
+assistant:
+mischievous(Yummers)
+
+user:
+Translate the following text into first-order logic:
+Valeria has medical knowledge. If Valeria either assists doctors or helps patients (but not both), then she works in healthcare. Valeria either works in healthcare or has experienced war, but not necessarily both. Kobe has experienced war or advocates for palliative care (or both). If Valeria has compassion, then she either assists doctors or provides care. If Kobe either assists doctors or helps patients (but not both), then she works in healthcare. Emery either works in healthcare or has experienced war, but not necessarily both. If Valeria cares for others, then she either makes a difference in people's lives or works in healthcare (or both). Valeria has experienced war or advocates for palliative care (or both). Valeria does not help patients. Valeria does not have nursing skills. Anyone who has medical knowledge or has nursing skills can assist doctors. Kobe has medical knowledge. Emery does not have nursing skills.
+
+assistant:
+has_medical_knowledge(Valeria)
+(assists_doctors(Valeria) ⊕ helps_patients(Valeria)) → works_in_healthcare(Valeria)
+works_in_healthcare(Valeria) ⊕ experienced_war(Valeria)
+experienced_war(Kobe) ∨ advocates_palliative_care(Kobe)
+has_compassion(Valeria) → (assists_doctors(Valeria) ∨ provides_care(Valeria))
+(assists_doctors(Kobe) ⊕ helps_patients(Kobe)) → works_in_healthcare(Kobe)
+works_in_healthcare(Emery) ⊕ experienced_war(Emery)
+cares_for_others(Valeria) → (makes_difference(Valeria) ∨ works_in_healthcare(Valeria))
+experienced_war(Valeria) ∨ advocates_palliative_care(Valeria)
+¬helps_patients(Valeria)
+¬has_nursing_skills(Valeria)
+∀x ((has_medical_knowledge(x) ∨ has_nursing_skills(x)) → assists_doctors(x))
+has_medical_knowledge(Kobe)
+¬has_nursing_skills(Emery)
+
+user:
+Translate the following question into first-order logic:
+Valeria does not advocate for palliative care.
+
+assistant:
+¬advocates_palliative_care(Valeria)
+
+user:
+Translate the following text into first-order logic:
+Elian does not value his heritage. If Elian respects traditions, then he either lives in a historic city or enjoys classical music, but not both. If Legacy masters the art of glassblowing, then he can create beautiful crystal pieces. If Elian collects antiques, then he either respects traditions or follows customs, but not both. Elian either masters the art of glassblowing or appreciates local culture, but not both. Elian develops skills or masters the art of glassblowing. Anyone who lives in a historic city or values their heritage can appreciate local culture. Elian is not embracing innovation. Elian does not enjoy classical music. If someone is embracing innovation, then they may not necessarily respect traditions, and vice versa. Legacy is not embracing innovation.
+
+assistant:
+¬value_heritage(Elian)
+respect_traditions(Elian) → (live_in_historic_city(Elian) ⊕ enjoy_classical_music(Elian))
+master_the_art_of_glassblowing(Legacy) → create_beautiful_crystal_pieces(Legacy)
+collect_antiques(Elian) → (respect_traditions(Elian) ⊕ follow_customs(Elian))
+appreciate_local_culture(Elian) ⊕ master_the_art_of_glassblowing(Elian)
+develops_skills(Elian) ∨ master_the_art_of_glassblowing(Elian)
+∀x ((live_in_historic_city(x) ∨ value_heritage(x)) → appreciate_local_culture(x))
+¬embracing_innovation(Elian)
+¬enjoy_classical_music(Elian)
+∀x (embracing_innovation(x) ⊕ respect_traditions(x))
+¬embracing_innovation(Legacy)
+
+user:
+Translate the following question into first-order logic:
+Elian cannot create beautiful crystal pieces.
+
+assistant:
+¬create_beautiful_crystal_pieces(Elian)
+
+user:
+Translate the following text into first-order logic:
+If Justin either faces challenges or overcomes obstacles (but not both), then he has a strong will. Everyone who pursues their passion either finds inner strength or faces challenges (or both). If someone refuses to quit, then they remain determined and face challenges. Justin does not overcome obstacles. Justin refuses to quit. Justin either has a strong will or he easily gives up, but not both.
+
+assistant:
+(faces_challenges(Justin) ⊕ overcomes_obstacles(Justin)) → has_a_strong_will(Justin)
+∀x (pursues_passion(x) → (finds_inner_strength(x) ∨ faces_challenges(x)))
+∀x (refuses_to_quit(x) → (remains_determined(x) ∧ faces_challenges(x)))
+¬overcomes_obstacles(Justin)
+refuses_to_quit(Justin)
+has_a_strong_will(Justin) ⊕ easily_gives_up(Justin)
+
+user:
+Translate the following question into first-order logic:
+Justin does not easily give up.
+
+assistant:
+¬easily_gives_up(Justin)
+
+user:
+Translate the following text into first-order logic:
+For Melissa, either she follows family traditions or she experiments with recipes, but not both. If Melissa loves food, then she enjoys cooking. If Melissa either tries new ingredients or tests cooking methods (but not both), then she experiments with recipes. Melissa either writes a food blog or shares personal stories, but not both. Melissa either writes a food blog or enjoys cooking, but not both. Melissa creates original content or shares personal stories. Melissa does not create original content. Melissa follows family traditions.
+
+assistant:
+follow_family_traditions(Melissa) ⊕ experiment_with_recipes(Melissa)
+love_food(Melissa) → enjoy_cooking(Melissa)
+(try_new_ingredients(Melissa) ⊕ test_cooking_methods(Melissa)) → experiment_with_recipes(Melissa)
+share_personal_stories(Melissa) ⊕ write_food_blog(Melissa)
+write_food_blog(Melissa) ⊕ enjoy_cooking(Melissa)
+create_original_content(Melissa) ∨ share_personal_stories(Melissa)
+¬create_original_content(Melissa)
+follow_family_traditions(Melissa)
+
+user:
+Translate the following question into first-order logic:
+Melissa can become a successful chef.
+
+assistant:
+become_a_successful_chef(Melissa)
+
+user:
+Translate the following text into first-order logic:
+Kevin is either a conservation advocate or an environmentalist, but not both. Kevin is a conservation advocate. Kevin is either an ocean explorer or a marine biologist, but not both. Kevin is either a researcher or a marine biologist. Kevin is an ocean explorer. Heath is either a conservation advocate or an environmentalist, but not both.
+
+assistant:
+conservation_advocate(Kevin) ⊕ environmentalist(Kevin)
+conservation_advocate(Kevin)
+ocean_explorer(Kevin) ⊕ marine_biologist(Kevin)
+researcher(Kevin) ∨ marine_biologist(Kevin)
+ocean_explorer(Kevin)
+conservation_advocate(Heath) ⊕ environmentalist(Heath)
+
+user:
+Translate the following question into first-order logic:
+Kevin is an influential figure.
+
+assistant:
+influential_figure(Kevin)
+
+user:
+Translate the following text into first-order logic:
+Rayna is passionate. Rayna does not gain recognition. Rayna does not make a difference in people's lives. Rayna works hard. If Rayna studies medicine and reads medical literature, then she is knowledgeable. Anyone who is passionate makes a difference in people's lives or is knowledgeable (or both). If Rayna sets goals, then she is dedicated and achieves success. If Rayna is a urologist, then she is either experienced or dedicated, but not both. Rayna is a urologist. Anyone who works hard is either experienced or gains recognition.
+
+assistant:
+passionate(Rayna)
+¬gain_recognition(Rayna)
+¬make_difference(Rayna)
+work_hard(Rayna)
+(studies_medicine(Rayna) ∧ reads_medical_literature(Rayna)) → knowledgeable(Rayna)
+∀x (passionate(x) → (make_difference(x) ∨ knowledgeable(x)))
+set_goals(Rayna) → (dedicated(Rayna) ∧ achieve_success(Rayna))
+urologist(Rayna) → (experienced(Rayna) ⊕ dedicated(Rayna))
+urologist(Rayna)
+∀x (work_hard(x) → (experienced(x) ∨ gain_recognition(x)))
+
+user:
+Translate the following question into first-order logic:
+Rayna is compassionate, or she is both knowledgeable and dedicated.
+
+assistant:
+compassionate(Rayna) ∨ (knowledgeable(Rayna) ∧ dedicated(Rayna))
+
+user:
+Translate the following text into first-order logic:
+If Wyatt prefers to work alone, then he is either reclusive or outgoing, but not both. Anyone who loves social events is outgoing. If Enzo prefers to work alone, then he is either reclusive or outgoing, but not both. Enzo is a perfectionist. If Wyatt either avoids crowds or values privacy (but not both), then he is reclusive. Wyatt is a perfectionist. Wyatt does not work independently. Wyatt loves social events. If Wyatt is a perfectionist, then he either works independently or prefers to work alone, but not both. If Wyatt values his privacy, then he prefers to work alone.
+
+assistant:
+prefers_solo_work(Wyatt) → (reclusive(Wyatt) ⊕ outgoing(Wyatt))
+∀x (loves_social_events(x) → outgoing(x))
+prefers_solo_work(Enzo) → (reclusive(Enzo) ⊕ outgoing(Enzo))
+is_perfectionist(Enzo)
+(avoids_crowds(Wyatt) ⊕ values_privacy(Wyatt)) → reclusive(Wyatt)
+is_perfectionist(Wyatt)
+¬works_independently(Wyatt)
+loves_social_events(Wyatt)
+is_perfectionist(Wyatt) → (works_independently(Wyatt) ⊕ prefers_solo_work(Wyatt))
+values_privacy(Wyatt) → prefers_solo_work(Wyatt)
+
+user:
+Translate the following question into first-order logic:
+Wyatt is not isolated.
+
+assistant:
+¬isolated(Wyatt)
+
+user:
+Translate the following text into first-order logic:
+If Jase gossips a lot, then he will spread rumors. Precious lies to others. Jase manipulates people. Precious does not look down on others. If Elora manipulates people, then he either spreads rumors or lies to others (but not both). Jase does not look down on others. If Jase is selfish, then he will either lose friends or damage his reputation, but not both. If a person either spreads rumors or hurts others (but not both), then they will damage their reputation. Jase hurts others. Elora does not alienate people. If someone either looks down on others or talks only about themselves (but not both), then they are arrogant. Jase does not alienate people. Precious talks only about themselves. Jase talks only about themselves. Precious hurts others. Elora manipulates people. Jase lies to others. If Jase manipulates people, then he either spreads rumors or lies to others (but not both). For all humans, if they either betray trust or act irresponsibly (but not both), then they will damage their reputation. Everyone who is arrogant either alienates people or is selfish (or both).
+
+assistant:
+gossips_alot(Jase) → spread_rumors(Jase)
+lie_to_others(Precious)
+manipulate_people(Jase)
+¬looks_down_on_others(Precious)
+manipulate_people(Elora) → (spread_rumors(Elora) ⊕ lie_to_others(Elora))
+¬looks_down_on_others(Jase)
+selfish(Jase) → (lose_friends(Jase) ⊕ damage_reputation(Jase))
+∀x ((spread_rumors(x) ⊕ hurt_others(x)) → damage_reputation(x))
+hurt_others(Jase)
+¬alienate_people(Elora)
+∀x ((looks_down_on_others(x) ⊕ talks_only_about_themselves(x)) → arrogant(x))
+¬alienate_people(Jase)
+talks_only_about_themselves(Precious)
+talks_only_about_themselves(Jase)
+hurt_others(Precious)
+manipulate_people(Elora)
+lie_to_others(Jase)
+manipulate_people(Jase) → (spread_rumors(Jase) ⊕ lie_to_others(Jase))
+∀x ((betray_trust(x) ⊕ act_irresponsibly(x)) → damage_reputation(x))
+∀x (arrogant(x) → (alienate_people(x) ∨ selfish(x)))
+
+user:
+Translate the following question into first-order logic:
+Jase loses his friends.
+
+assistant:
+lose_friends(Jase)
+
+user:
+Translate the following text into first-order logic:
+Any gamer who masters roles or makes strategic plans is influential. Andy is charismatic. Andy plays casually. Andy either participates in tournaments or has high ranks. Andy does not participate in tournaments. Simba is charismatic. If Simba has high ranks, then he is either influential or charismatic, but not both. Forest does not participate in tournaments. Andy is either an experienced player or a casual player, but not both. A gamer either watches tutorials or studies game mechanics, but it's not necessary to do both to improve gaming skills. If Andy competes professionally, then he is either skilled or leads guilds (or both). If a gamer knows the game mechanics and masters their character controls, then they are experienced. Andy watches tutorials. Violet either participates in tournaments or has high ranks. If Andy has high ranks, then he is either influential or charismatic, but not both. Violet watches tutorials. Forest does not practice daily.
+
+assistant:
+∀x ((masters_roles(x) ∨ makes_strategic_plans(x)) → influential(x))
+is_charismatic(Andy)
+plays_casually(Andy)
+participates_tournaments(Andy) ∨ has_high_ranks(Andy)
+¬participates_tournaments(Andy)
+is_charismatic(Simba)
+has_high_ranks(Simba) → (influential(Simba) ⊕ is_charismatic(Simba))
+¬participates_tournaments(Forest)
+plays_casually(Andy) ⊕ experienced(Andy)
+∀x (watches_tutorials(x) ⊕ studies_game_mechanics(x))
+competes_professionally(Andy) → (skilled(Andy) ∨ leads_guilds(Andy))
+∀x ((knows_game_insides(x) ∧ masters_controls(x)) → experienced(x))
+watches_tutorials(Andy)
+participates_tournaments(Violet) ∨ has_high_ranks(Violet)
+has_high_ranks(Andy) → (influential(Andy) ⊕ is_charismatic(Andy))
+watches_tutorials(Violet)
+¬practices_daily(Forest)
+
+user:
+Translate the following question into first-order logic:
+If Andy is either experienced or skilled (but not both), then he is influential.
+
+assistant:
+(experienced(Andy) ⊕ skilled(Andy)) → influential(Andy)
+
+user:
+Translate the following text into first-order logic:
+If Mariah achieves success, then she will receive recognition. Mariah does not produce best sellers. Mariah has a unique style. Anyone who writes from the heart or has a unique style is a talented writer. Louie achieves success. If Mariah has creative expression, then she is either a talented writer or makes an impact through art, but not both. If Mariah is a published author, then she either performs publicly or inspires others (or both). If Mariah is a talented writer, then she is either a published author or produces best sellers, but not both. If Mariah receives recognition, then she either performs publicly or creates original work, but not both. Mariah does not write from the heart. Mariah creates original work. Mariah achieves success.
+
+assistant:
+achieve_success(Mariah) → receive_recognition(Mariah)
+¬produces_best_sellers(Mariah)
+has_unique_style(Mariah)
+∀x ((writes_from_heart(x) ∨ has_unique_style(x)) → talented_writer(x))
+achieve_success(Louie)
+has_creative_expression(Mariah) → (makes_impact_through_art(Mariah) ⊕ talented_writer(Mariah))
+published_author(Mariah) → (perform_publicly(Mariah) ∨ inspire_others(Mariah))
+talented_writer(Mariah) → (published_author(Mariah) ⊕ produces_best_sellers(Mariah))
+receive_recognition(Mariah) → (perform_publicly(Mariah) ⊕ create_original_work(Mariah))
+¬writes_from_heart(Mariah)
+create_original_work(Mariah)
+achieve_success(Mariah)
+
+user:
+Translate the following question into first-order logic:
+Mariah inspires others.
+
+assistant:
+inspire_others(Mariah)
+
+user:
+Translate the following text into first-order logic:
+Arlo either pursues personal interests or inspires others, but not both. Arlo collaborates with experts. Anyone who conducts extensive studies or collaborates with experts can make key discoveries in botany. Arlo has dedicated his career to botany. Arlo pursues personal interests. If Arlo has dedicated his career to botany, then he either achieves groundbreaking research or inspires others (or both). Anyone who follows their passion either develops innovative methods or inspires others. Everyone who makes key discoveries in botany is a leading botanist.
+
+assistant:
+pursues_personal_interests(Arlo) ⊕ inspire_others(Arlo)
+collaborates_with_experts(Arlo)
+∀x ((conducts_extensive_studies(x) ∨ collaborates_with_experts(x)) → makes_key_discoveries(x))
+dedicated_career(Arlo)
+pursues_personal_interests(Arlo)
+dedicated_career(Arlo) → (inspire_others(Arlo) ∨ has_groundbreaking_research(Arlo))
+∀x (follows_passion(x) → (develops_innovative_methods(x) ∨ inspire_others(x)))
+∀x (makes_key_discoveries(x) → leading_botanist(x))
+
+user:
+Translate the following question into first-order logic:
+Arlo is internationally recognized.
+
+assistant:
+is_internationally_recognized(Arlo)
+
+user:
+Translate the following text into first-order logic:
+Mary does not value her privacy. Mary has many hobbies. If Mary has good listening skills, then she loves socializing and is approachable. If Mary either reads novels or listens to music (but not both), then she enjoys alone time. Mary is either reserved or sociable, but not both. Shane is sociable or warm-hearted (or both). Mary is sociable or warm-hearted (or both). Mary either has many hobbies or loves socializing, but it's not necessarily the case that she does both. Everyone who enjoys alone time is either reserved or values their privacy (or both). Everyone loves socializing or enjoys alone time. Shane does not value her privacy.
+
+assistant:
+¬values_privacy(Mary)
+has_many_hobbies(Mary)
+has_good_listening_skills(Mary) → (loves_socializing(Mary) ∧ is_approachable(Mary))
+(reads_novels(Mary) ⊕ listens_music(Mary)) → enjoys_alone_time(Mary)
+is_reserved(Mary) ⊕ sociable(Mary)
+sociable(Shane) ∨ warm_hearted(Shane)
+sociable(Mary) ∨ warm_hearted(Mary)
+has_many_hobbies(Mary) ⊕ loves_socializing(Mary)
+∀x (enjoys_alone_time(x) → (is_reserved(x) ∨ values_privacy(x)))
+∀x (loves_socializing(x) ∨ enjoys_alone_time(x))
+¬values_privacy(Shane)
+
+user:
+Translate the following question into first-order logic:
+Mary is not warm-hearted.
+
+assistant:
+¬warm_hearted(Mary)
+
+user:
+Translate the following text into first-order logic:
+For every human, either they have a green thumb or they do not have a green thumb, but not both. If Coraline studies cacti, then she develops new plant species. Coraline conducts botanical research. Coraline creates gardening guides. If Coraline conducts botanical research, then she either develops new plant species or has a green thumb. Coraline either creates gardening guides or develops new plant species, but not both. Miguel conducts botanical research.
+
+assistant:
+∀x (has_a_green_thumb(x) ⊕ has_no_green_thumb(x))
+studies_cacti(Coraline) → develops_new_plant_species(Coraline)
+conducts_botanical_research(Coraline)
+creates_gardening_guides(Coraline)
+conducts_botanical_research(Coraline) → (develops_new_plant_species(Coraline) ∨ has_a_green_thumb(Coraline))
+creates_gardening_guides(Coraline) ⊕ develops_new_plant_species(Coraline)
+conducts_botanical_research(Miguel)
+
+user:
+Translate the following question into first-order logic:
+Coraline has a green thumb.
+
+assistant:
+¬has_no_green_thumb(Coraline)
+
+user:
+Translate the following text into first-order logic:
+Kevin does not examine coastal ecosystems. If Kevin studies either marine plants or desert plants (but not both), then he is a respected botanist. If Kevin is a botanist, then he either studies marine plants or explores alpine flora, but not both. Kevin classifies species. If Kevin is a researcher, then he either examines coastal ecosystems or explores alpine flora, but not both. Kevin studies desert plants. If Kevin loves nature or classifies species, then he is a botanist. Kevin is a researcher. If Kevin discovers a rare plant, then he studies either marine plants or tropical flora (but not both). If Kevin is passionate about discovery, then he is both dedicated to science and a botanist.
+
+assistant:
+¬examine_coastal_ecosystems(Kevin)
+(study_marine_plants(Kevin) ⊕ study_desert_plants(Kevin)) → respected_botanist(Kevin)
+botanist(Kevin) → (study_marine_plants(Kevin) ⊕ explore_alpine_flora(Kevin))
+classify_species(Kevin)
+researcher(Kevin) → (examine_coastal_ecosystems(Kevin) ⊕ explore_alpine_flora(Kevin))
+study_desert_plants(Kevin)
+(loves_nature(Kevin) ∨ classify_species(Kevin)) → botanist(Kevin)
+researcher(Kevin)
+discover_rare_plant(Kevin) → (study_marine_plants(Kevin) ⊕ study_tropical_flora(Kevin))
+passionate_about_discovery(Kevin) → (dedicated_to_science(Kevin) ∧ botanist(Kevin))
+
+user:
+Translate the following question into first-order logic:
+Kevin is a respected botanist.
+
+assistant:
+respected_botanist(Kevin)
+
+user:
+Translate the following text into first-order logic:
+Joyce is dedicated to conservancy. Joyce conducts marine research. If Joyce is dedicated to conservancy, then she pursues groundbreaking research and works with algae. Anyone who thinks creatively will develop innovative solutions. If Joyce works with algae, then she is either an environmental scientist or conducts marine research, but not both.
+
+assistant:
+dedicated_to_conservancy(Joyce)
+conducts_marine_research(Joyce)
+dedicated_to_conservancy(Joyce) → (pursue_groundbreaking_research(Joyce) ∧ works_with_algae(Joyce))
+∀x (think_creatively(x) → develop_innovative_solutions(x))
+works_with_algae(Joyce) → (conducts_marine_research(Joyce) ⊕ study_environmental_science(Joyce))
+
+user:
+Translate the following question into first-order logic:
+Joyce does not make an environmental impact.
+
+assistant:
+¬make_environmental_impact(Joyce)
+
+user:
+Translate the following text into first-order logic:
+If Meadow is informed, then she either raises awareness or takes action, but not both. Meadow is informed. Lacey is informed. Lacey does not oppose pollution. Meadow does not understand the issues. Meadow either supports causes or takes action. Meadow does not express concern. If Meadow is well-informed, then she cares about the environment and supports sustainable practices. Meadow expresses concern or speaks passionately. Anyone who understands the issues or speaks passionately can raise awareness.
+
+assistant:
+is_informed(Meadow) → (raise_awareness(Meadow) ⊕ take_action(Meadow))
+is_informed(Meadow)
+is_informed(Lacey)
+¬opposes_pollution(Lacey)
+¬understand_issues(Meadow)
+supports_causes(Meadow) ∨ take_action(Meadow)
+¬expresses_concern(Meadow)
+be_well_informed(Meadow) → (care_about_the_environment(Meadow) ∧ support_sustainable_practices(Meadow))
+expresses_concern(Meadow) ∨ speak_passionately(Meadow)
+∀x ((understand_issues(x) ∨ speak_passionately(x)) → raise_awareness(x))
+
+user:
+Translate the following question into first-order logic:
+Meadow does not make a difference.
+
+assistant:
+¬make_a_difference(Meadow)
+
+user:
+Translate the following text into first-order logic:
+Melissa either creates unique recipes or builds loyal customers, but not both. Tessa does not gain recognition. If Tessa is experienced, then she either follows tradition or creates unique recipes, but not both. Melissa is passionate about food. Tessa does not follow tradition. If Melissa is experienced, then she either follows tradition or creates unique recipes, but not both. Tessa reads cookbooks or learns from others. If Melissa attends cooking school or works under a mentor, then she is experienced. If Melissa is passionate about food, then she learns from others and attends cooking school. If Melissa has a good palate, then she enjoys experimenting and creates unique recipes. Tessa is passionate about food. If Vada is passionate about food, then she learns from others and attends cooking school. Anyone who values feedback or seeks guidance can learn from others. Melissa does not follow tradition. Vada reads cookbooks.
+
+assistant:
+create_unique_recipes(Melissa) ⊕ build_loyal_customers(Melissa)
+¬gain_recognition(Tessa)
+is_experienced(Tessa) → (follow_tradition(Tessa) ⊕ create_unique_recipes(Tessa))
+passionate_about_food(Melissa)
+¬follows_tradition(Tessa)
+is_experienced(Melissa) → (follow_tradition(Melissa) ⊕ create_unique_recipes(Melissa))
+reads_cookbooks(Tessa) ∨ learn_from_others(Tessa)
+(attend_cooking_school(Melissa) ∨ work_under_mentor(Melissa)) → is_experienced(Melissa)
+passionate_about_food(Melissa) → (learn_from_others(Melissa) ∧ attend_cooking_school(Melissa))
+has_good_palate(Melissa) → (enjoys_experimenting(Melissa) ∧ create_unique_recipes(Melissa))
+passionate_about_food(Tessa)
+passionate_about_food(Vada) → (learn_from_others(Vada) ∧ attend_cooking_school(Vada))
+∀x ((values_feedback(x) ∨ seeks_guidance(x)) → learn_from_others(x))
+¬follow_tradition(Melissa)
+reads_cookbooks(Vada)
+
+user:
+Translate the following question into first-order logic:
+If Melissa is an innovative chef, then she either gains recognition or builds loyal customers, but not both.
+
+assistant:
+innovative_chef(Melissa) → (gain_recognition(Melissa) ⊕ build_loyal_customers(Melissa))
+
+user:
+Translate the following text into first-order logic:
+If Cairo is a rare specimen, then it is either epiphytic or grows on rocks. Mariam is either epiphytic or terrestrial, but not both. Khalid loves high humidity. Cairo either climbs trees or grows on rocks. For Cairo, it either thrives in water or grows on rocks, but not both. Cairo loves high humidity. Cairo is either epiphytic or terrestrial, but not both. Cairo is a rare specimen. If Cairo is a rainforest plant, then it will thrive in water. Any plant that has aerial roots or attaches to trees is epiphytic. Cairo prefers shaded areas. If Evander is a rare specimen, then it is either epiphytic or grows on rocks. Khalid prefers shaded areas. If Cairo loves high humidity and prefers shaded areas, then it lives in rainforests.
+
+assistant:
+rare_specimen(Cairo) → (epiphytic(Cairo) ∨ grow_on_rocks(Cairo))
+epiphytic(Mariam) ⊕ terrestrial(Mariam)
+love_high_humidity(Khalid)
+climb_trees(Cairo) ∨ grow_on_rocks(Cairo)
+thrive_in_water(Cairo) ⊕ grow_on_rocks(Cairo)
+love_high_humidity(Cairo)
+epiphytic(Cairo) ⊕ terrestrial(Cairo)
+rare_specimen(Cairo)
+live_in_rainforests(Cairo) → thrive_in_water(Cairo)
+∀x ((has_aerial_roots(x) ∨ attach_to_trees(x)) → epiphytic(x))
+prefer_shaded_areas(Cairo)
+rare_specimen(Evander) → (epiphytic(Evander) ∨ grow_on_rocks(Evander))
+prefer_shaded_areas(Khalid)
+(love_high_humidity(Cairo) ∧ prefer_shaded_areas(Cairo)) → live_in_rainforests(Cairo)
+
+user:
+Translate the following question into first-order logic:
+Cairo is terrestrial.
+
+assistant:
+terrestrial(Cairo)
+
+user:
+Translate the following text into first-order logic:
+Avery either has good cooking skills or poor cooking skills, but not both. For all x, if x follows recipes and practices innovation, then x has good cooking skills. Brecken follows recipes. If Myla experiments creatively, then she practices innovation and understands flavors. Avery follows recipes. Brecken experiments creatively. If Avery experiments creatively, then she practices innovation and understands flavors. Avery understands flavors. If Avery either knows ingredients or masters techniques (but not both), then she has good cooking skills. Everyone who develops a unique style either demonstrates attention to detail or practices innovation (or both). Avery experiments creatively.
+
+assistant:
+has_good_cooking_skills(Avery) ⊕ has_poor_cooking_skills(Avery)
+∀x ((follows_recipes(x) ∧ practices_innovation(x)) → has_good_cooking_skills(x))
+follows_recipes(Brecken)
+experiment_creatively(Myla) → (practices_innovation(Myla) ∧ understand_flavors(Myla))
+follows_recipes(Avery)
+experiment_creatively(Brecken)
+experiment_creatively(Avery) → (practices_innovation(Avery) ∧ understand_flavors(Avery))
+understand_flavors(Avery)
+(knows_ingredients(Avery) ⊕ masters_techniques(Avery)) → has_good_cooking_skills(Avery)
+∀x (develops_unique_style(x) → (demonstrates_attention_to_detail(x) ∨ practices_innovation(x)))
+experiment_creatively(Avery)
+
+user:
+Translate the following question into first-order logic:
+Avery has poor cooking skills.
+
+assistant:
+has_poor_cooking_skills(Avery)
+
+user:
+Translate the following text into first-order logic:
+Anyone who speaks many languages or has a mixed heritage is culturally diverse. Whoever appreciates different worldviews values diverse experiences. If Zain is culturally diverse, then he can either become a scholar or lead expeditions, but not both. Zain does not live in two cultures. If someone honors their family customs and learns from others, then they can follow two traditions. If Zain either descends from immigrants or marries across cultures (but not both), then he has a mixed heritage. Zain becomes a scholar. Zain does not embrace a dual identity. Zain appreciates different worldviews. If Zain either follows two traditions or lives in two cultures (but not both), then he has a mixed heritage. If Zain values diverse experiences, then he either follows two traditions or embraces a dual identity (or both). Zain does not speak many languages.
+
+assistant:
+∀x ((speak_many_languages(x) ∨ have_mixed_heritage(x)) → culturally_diverse(x))
+∀x (appreciate_different_worldviews(x) → value_diverse_experiences(x))
+culturally_diverse(Zain) → (become_scholar(Zain) ⊕ lead_expeditions(Zain))
+¬live_in_two_cultures(Zain)
+∀x ((honor_family_customs(x) ∧ learn_from_others(x)) → follow_two_traditions(x))
+(descend_from_immigrants(Zain) ⊕ marry_across_cultures(Zain)) → have_mixed_heritage(Zain)
+become_scholar(Zain)
+¬embrace_dual_identity(Zain)
+appreciate_different_worldviews(Zain)
+(follow_two_traditions(Zain) ⊕ live_in_two_cultures(Zain)) → have_mixed_heritage(Zain)
+value_diverse_experiences(Zain) → (follow_two_traditions(Zain) ∨ embrace_dual_identity(Zain))
+¬speak_many_languages(Zain)
+
+user:
+Translate the following question into first-order logic:
+Zain leads expeditions.
+
+assistant:
+lead_expeditions(Zain)
+
+user:
+Translate the following text into first-order logic:
+Archer is organized. Anyone who is self-critical strives for flawlessness. If someone sets high standards and strives for flawlessness, then they are a perfectionist. If Archer is a perfectionist, then he either has attention to detail or is organized (but not both). Archer sets high standards. Archer is self-critical.
+
+assistant:
+is_organized(Archer)
+∀x (is_self_critical(x) → strives_for_flawlessness(x))
+∀x ((sets_high_standards(x) ∧ strives_for_flawlessness(x)) → is_perfectionist(x))
+is_perfectionist(Archer) → (has_attention_to_detail(Archer) ⊕ is_organized(Archer))
+sets_high_standards(Archer)
+is_self_critical(Archer)
+
+user:
+Translate the following question into first-order logic:
+Archer is not a successful event planner.
+
+assistant:
+¬is_successful_event_planner(Archer)
+
+user:
+Translate the following text into first-order logic:
+If Hunter thrives in his environment, then he has a long lifespan. Hunter is of unique appearance. If Hunter either has a distinct color or has adaptive behavior (but not both), then he has a long lifespan. Hunter swims effortlessly. If a catfish has adaptability and strong immunity, then it thrives in its environment. Hunter does not find food easily. If Hunter has a long lifespan, then he is either of unique appearance or has a gentle nature, but not both. Hunter lives in the depths of the Mississippi River. Every catfish either lives in the depths of a body of water or is of large size, but not necessarily both. If Santiago thrives in his environment, then he has a long lifespan. If Hunter either swims effortlessly or finds food easily (but not both), then he thrives in his environment. Diana does not find food easily.
+
+assistant:
+thrives_environment(Hunter) → long_lifespan(Hunter)
+unique_appearance(Hunter)
+(has_distinct_color(Hunter) ⊕ has_adaptive_behavior(Hunter)) → long_lifespan(Hunter)
+swims_effortlessly(Hunter)
+∀x ((has_adaptability(x) ∧ has_strong_immunity(x)) → thrives_environment(x))
+¬finds_food_easily(Hunter)
+long_lifespan(Hunter) → (unique_appearance(Hunter) ⊕ gentle_nature(Hunter))
+lives_in_depth(Hunter)
+∀x (lives_in_depth(x) ⊕ large_size(x))
+thrives_environment(Santiago) → long_lifespan(Santiago)
+(swims_effortlessly(Hunter) ⊕ finds_food_easily(Hunter)) → thrives_environment(Hunter)
+¬finds_food_easily(Diana)
+
+user:
+Translate the following question into first-order logic:
+Hunter is respected by fishermen.
+
+assistant:
+respected_by_fishermen(Hunter)
+
+user:
+Translate the following text into first-order logic:
+Noelle is either musically gifted or has rhythmic flair, but not both. Noelle cannot analyze patterns. Noelle can solve equations. Anyone who can analyze patterns or solve equations is mathematically inclined. Noelle is either mathematically inclined or has rhythmic flair, but not both. Noelle is either musically gifted or tone deaf, but not both.
+
+assistant:
+has_rhythmic_flair(Noelle) ⊕ musically_gifted(Noelle)
+¬analyze_patterns(Noelle)
+solve_equations(Noelle)
+∀x ((analyze_patterns(x) ∨ solve_equations(x)) → mathematically_inclined(x))
+mathematically_inclined(Noelle) ⊕ has_rhythmic_flair(Noelle)
+musically_gifted(Noelle) ⊕ tone_deaf(Noelle)
+
+user:
+Translate the following question into first-order logic:
+Noelle is not tone deaf.
+
+assistant:
+¬tone_deaf(Noelle)
+
+user:
+Translate the following text into first-order logic:
+Payton does not drink contaminated water. Liam does not receive treatment. If Leland either drinks contaminated water or eats infected food (but not both), then she will contract a parasite. Everything eats infected food. If Everything either drinks contaminated water or eats infected food (but not both), then she will contract a parasite. Everything does not drink contaminated water. Leland requires medicine. If Everything has good sanitation, then she either follows a deworming regimen or maintains a healthy diet, but not both.
+
+assistant:
+¬drink_contaminated_water(Payton)
+¬receive_treatment(Liam)
+(drink_contaminated_water(Leland) ⊕ eat_infected_food(Leland)) → contract_parasite(Leland)
+eat_infected_food(Everything)
+(drink_contaminated_water(Everything) ⊕ eat_infected_food(Everything)) → contract_parasite(Everything)
+¬drink_contaminated_water(Everything)
+require_medicine(Leland)
+has_good_sanitation(Everything) → (follow_deworming_regimen(Everything) ⊕ maintain_healthy_diet(Everything))
+
+user:
+Translate the following question into first-order logic:
+Everything will not recover from illness.
+
+assistant:
+¬recover_from_illness(Everything)
+
+user:
+Translate the following text into first-order logic:
+Jenna either seeks recognition or is a genius artist, but not both. Jenna seeks recognition.
+
+assistant:
+seeks_recognition(Jenna) ⊕ genius_artist(Jenna)
+seeks_recognition(Jenna)
+
+user:
+Translate the following question into first-order logic:
+Jenna does not create innovative work.
+
+assistant:
+¬create_innovative_work(Jenna)
+

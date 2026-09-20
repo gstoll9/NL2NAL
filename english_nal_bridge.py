@@ -291,8 +291,19 @@ def _bare_word(node: Term) -> Optional[str]:
     return node.word if isinstance(node, Atom) else None
 
 
+def _is_variable(word: str) -> bool:
+    """True for a NAL variable token (`$name` independent, `#name` dependent)
+    rather than an ordinary word. nl2narsese's quantifier-variable assignment
+    (translation/translate.pl's assign_quantifier_vars/1) is the only producer
+    of these; no English word is spelled starting with `$`/`#`, so this can't
+    misfire on ordinary vocabulary."""
+    return len(word) > 1 and word[0] in "$#"
+
+
 def _compile_term(node: Term) -> str:
     if isinstance(node, Atom):
+        if _is_variable(node.word):
+            return node.word  # bare, not quoted -- a variable, not a string constant
         return f'"{node.word}"'
     if isinstance(node, Instance):
         return f'(ext-set "{_bare_word(node.inner) or _compile_term(node.inner)}")'
@@ -397,9 +408,9 @@ def translate_sentence_to_narsese(text: str) -> List[str]:
     english-nal (Prolog) to DriftScript (this module's compiler), then
     through the DriftNARS `driftscript` binary, which does the actual
     DriftScript -> Narsese compilation (the same one
-    driftscript_pipeline.validate_driftscript() uses for validation - its
+    wiki_driftscript_pipeline.validate_driftscript() uses for validation - its
     stdout on success *is* the compiled Narsese)."""
-    from driftscript_pipeline import validate_driftscript
+    from wiki_driftscript_pipeline import validate_driftscript
 
     statements = translate_sentence(text)
     if not statements:

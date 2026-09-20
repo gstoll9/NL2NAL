@@ -1,0 +1,207 @@
+user:
+Translate the following text into first-order logic:
+Delilah can solve puzzles. If Delilah is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. If Delilah can solve puzzles, then she is able to think analytically and is a network administrator. If Anders is a problem solver, then she is either a network administrator or a cybersecurity expert, but not both. For every human, they are either a cybersecurity expert or a non-cybersecurity expert, but not both. Delilah either follows procedures or is a problem solver, but not both. Delilah does not follow procedures. If Delilah has technical skills, then she is either a network administrator or advises on security (or both). If Delilah is highly intelligent and can handle pressure, then she is a cybersecurity expert.
+
+assistant:
+solve_puzzles(Delilah)
+problem_solver(Delilah) → (network_administrator(Delilah) ⊕ cybersecurity_expert(Delilah))
+solve_puzzles(Delilah) → (think_analytically(Delilah) ∧ network_administrator(Delilah))
+problem_solver(Anders) → (network_administrator(Anders) ⊕ cybersecurity_expert(Anders))
+∀x (cybersecurity_expert(x) ⊕ non_cybersecurity_expert(x))
+follows_procedures(Delilah) ⊕ problem_solver(Delilah)
+¬follows_procedures(Delilah)
+has_technical_skills(Delilah) → (network_administrator(Delilah) ∨ advises_on_security(Delilah))
+highly_intelligent(Delilah) → (handle_pressure(Delilah) ∧ cybersecurity_expert(Delilah))
+
+user:
+Translate the following question into first-order logic:
+Delilah is not a non-cybersecurity expert.
+
+assistant:
+¬non_cybersecurity_expert(Delilah)
+
+user:
+Translate the following text into first-order logic:
+Cyrus analyzes biological systems. If Cyrus analyzes biological systems, then he studies urology. If Cyrus investigates diseases and develops treatments, then he can study urology. Gustavo advances medical knowledge or inspires researchers. If Myles analyzes biological systems, then he studies urology. If Cyrus studies urology, then he can either improve healthcare or inspire researchers, but not both. Memphis analyzes biological systems. Cyrus does not advance medical knowledge. Cyrus advances medical knowledge or inspires researchers.
+
+assistant:
+analyze_biological_systems(Cyrus)
+analyze_biological_systems(Cyrus) → study_urology(Cyrus)
+(investigates_diseases(Cyrus) ∧ develops_treatments(Cyrus)) → study_urology(Cyrus)
+advance_medical_knowledge(Gustavo) ∨ inspire_researchers(Gustavo)
+analyze_biological_systems(Myles) → study_urology(Myles)
+study_urology(Cyrus) → (improve_healthcare(Cyrus) ⊕ inspire_researchers(Cyrus))
+analyze_biological_systems(Memphis)
+¬advance_medical_knowledge(Cyrus)
+advance_medical_knowledge(Cyrus) ∨ inspire_researchers(Cyrus)
+
+user:
+Translate the following question into first-order logic:
+Cyrus improves healthcare.
+
+assistant:
+improve_healthcare(Cyrus)
+
+user:
+Translate the following text into first-order logic:
+Anyone who dedicates themselves to research and overcomes challenges can be successful. Brandon finds inner peace. Brandon either achieves his goals or is successful. If Brandon is successful, then he either prioritizes self-care or maintains a work-life balance (or both). Everyone appreciates life or values happiness. Brandon does not achieve his goals. Zara does not achieve his goals. If Brandon values happiness, then he either practices mindfulness or prioritizes self-care (but not both). Anyone who finds inner peace values happiness. Brandon practices mindfulness.
+
+assistant:
+∀x ((dedicates_to_research(x) ∧ overcomes_challenges(x)) → successful(x))
+finds_inner_peace(Brandon)
+achieves_goals(Brandon) ∨ successful(Brandon)
+successful(Brandon) → (prioritize_self_care(Brandon) ∨ maintain_work_life_balance(Brandon))
+∀x (appreciates_life(x) ∨ values_happiness(x))
+¬achieves_goals(Brandon)
+¬achieves_goals(Zara)
+values_happiness(Brandon) → (practices_mindfulness(Brandon) ⊕ prioritize_self_care(Brandon))
+∀x (finds_inner_peace(x) → values_happiness(x))
+practices_mindfulness(Brandon)
+
+user:
+Translate the following question into first-order logic:
+Brandon maintains a work-life balance.
+
+assistant:
+maintain_work_life_balance(Brandon)
+
+user:
+Translate the following text into first-order logic:
+Russell loves wildlife. If Russell loves wildlife and advocates sustainability, then he can be an ecologist. Russell protects endangered species. If Russell is an ecologist, then he either cares about ocean life or protects endangered species, but not both. If Russell values nature, then he is an ecologist. Russell advocates sustainability.
+
+assistant:
+loves_wildlife(Russell)
+(loves_wildlife(Russell) ∧ advocates_sustainability(Russell)) → is_ecologist(Russell)
+protect_endangered_species(Russell)
+is_ecologist(Russell) → (care_about_ocean_life(Russell) ⊕ protect_endangered_species(Russell))
+values_nature(Russell) → is_ecologist(Russell)
+advocates_sustainability(Russell)
+
+user:
+Translate the following question into first-order logic:
+Russell supports marine conservation.
+
+assistant:
+support_marine_conservation(Russell)
+
+user:
+Translate the following text into first-order logic:
+If Hezekiah witnessed war, then he has military experience. Hezekiah volunteered abroad. Hezekiah did not serve in battle. If Hezekiah either served in battle or volunteered abroad (but not both), then he has witnessed war. Either Hezekiah has military experience or he has no military experience, but not both.
+
+assistant:
+witnessed_war(Hezekiah) → has_military_experience(Hezekiah)
+volunteered_abroad(Hezekiah)
+¬served_in_battle(Hezekiah)
+(served_in_battle(Hezekiah) ⊕ volunteered_abroad(Hezekiah)) → witnessed_war(Hezekiah)
+has_military_experience(Hezekiah) ⊕ has_no_military_experience(Hezekiah)
+
+user:
+Translate the following question into first-order logic:
+Hezekiah has military experience.
+
+assistant:
+¬has_no_military_experience(Hezekiah)
+
+user:
+Translate the following text into first-order logic:
+A person who reads widely and thinks abstractly tends to be theory-oriented. Tomas is either theory-oriented or a skilled experimenter, but not both. Tomas thinks abstractly. Tomas reads widely.
+
+assistant:
+∀x ((reads_widely(x) ∧ thinks_abstractly(x)) → theory_oriented(x))
+theory_oriented(Tomas) ⊕ skilled_experimenter(Tomas)
+thinks_abstractly(Tomas)
+reads_widely(Tomas)
+
+user:
+Translate the following question into first-order logic:
+Tomas is either innovative or knowledgeable (or both).
+
+assistant:
+innovative(Tomas) ∨ knowledgeable(Tomas)
+
+user:
+Translate the following text into first-order logic:
+If Lauryn is creative, then she is either a street artist or designer of public installations, but not both. Lauryn creates murals. If Lauryn is a visionary artist, then she either uses unconventional canvases or experiments with new techniques, but not both. If Blossom is a street artist, then she either transforms public spaces or inspires community engagement, but not both. If Lauryn either creates murals or uses unconventional canvases (but not both), then she is a street artist. Jiraiya is a visionary artist. Lauryn does not transform public spaces. Lauryn experiments with new techniques. Lauryn is a visionary artist. If Lauryn is a street artist, then she either transforms public spaces or inspires community engagement, but not both.
+
+assistant:
+is_creative(Lauryn) → (designs_public_installations(Lauryn) ⊕ is_a_street_artist(Lauryn))
+creates_murals(Lauryn)
+is_a_visionary_artist(Lauryn) → (uses_unconventional_canvas(Lauryn) ⊕ experiments_with_new_techniques(Lauryn))
+is_a_street_artist(Blossom) → (transforms_public_spaces(Blossom) ⊕ inspires_community_engagement(Blossom))
+(creates_murals(Lauryn) ⊕ uses_unconventional_canvas(Lauryn)) → is_a_street_artist(Lauryn)
+is_a_visionary_artist(Jiraiya)
+¬transforms_public_spaces(Lauryn)
+experiments_with_new_techniques(Lauryn)
+is_a_visionary_artist(Lauryn)
+is_a_street_artist(Lauryn) → (transforms_public_spaces(Lauryn) ⊕ inspires_community_engagement(Lauryn))
+
+user:
+Translate the following question into first-order logic:
+Lauryn inspires community engagement.
+
+assistant:
+inspires_community_engagement(Lauryn)
+
+user:
+Translate the following text into first-order logic:
+Clay has a beard. Everyone has hair or is bald. If Clay spends time outdoors, then he has weathered skin and has hair. Everyone either has a beard or has hair, but not necessarily both in the same sense, since having a beard implies having hair.
+
+assistant:
+has_beard(Clay)
+∀x (has_hair(x) ∨ bald_head(x))
+spends_time_outdoors(Clay) → (has_weathered_skin(Clay) ∧ has_hair(Clay))
+∀x (has_beard(x) ⊕ has_hair(x))
+
+user:
+Translate the following question into first-order logic:
+Clay does not cope well with cold temperatures.
+
+assistant:
+¬copes_well_with_cold(Clay)
+
+user:
+Translate the following text into first-order logic:
+Wayne does not risk his own life. Yaretzi helps others. Wayne is not responsible. If Joel either assumes control or makes quick decisions (but not both), then he possesses leadership skills. Joel helps others. Reuben does not think strategically. Wayne does not communicate effectively. If Joel either risks his own life or helps others (but not both), then he prioritizes human lives. Joel does not risk his own life.
+
+assistant:
+¬risks_own_life(Wayne)
+help_others(Yaretzi)
+¬is_responsible(Wayne)
+(assumes_control(Joel) ⊕ makes_quick_decisions(Joel)) → possesses_leadership_skills(Joel)
+helps_others(Joel)
+¬thinks_strategically(Reuben)
+¬communicates_effectively(Wayne)
+(risks_own_life(Joel) ⊕ helps_others(Joel)) → prioritize_human_lives(Joel)
+¬risks_own_life(Joel)
+
+user:
+Translate the following question into first-order logic:
+Joel possesses leadership skills, takes decisive actions and prioritizes human lives.
+
+assistant:
+possesses_leadership_skills(Joel) ∧ (take_decisive_actions(Joel) ∧ prioritize_human_lives(Joel))
+
+user:
+Translate the following text into first-order logic:
+Devin enjoys sharing. Devin appreciates nature or learns about marine life. Jon does not explore outdoors. Devin attends seminars. If someone reads books and attends seminars, then they can gain knowledge. Devin does not explore outdoors. For anyone who has knowledge and enjoys sharing, they can teach others. Devin either teaches others or learns about marine life, but not both. If Jayden loves the bay and learns about marine life, then he becomes a conservationist. Jayden does not love the bay. Devin either explores outdoors or reads books.
+
+assistant:
+enjoys_sharing(Devin)
+appreciates_nature(Devin) ∨ learn_about_marine_life(Devin)
+¬explores_outdoors(Jon)
+attends_seminars(Devin)
+∀x ((reads_books(x) ∧ attends_seminars(x)) → has_knowledge(x))
+¬explores_outdoors(Devin)
+∀x ((has_knowledge(x) ∧ enjoys_sharing(x)) → teach_others(x))
+teach_others(Devin) ⊕ learn_about_marine_life(Devin)
+(love_the_bay(Jayden) ∧ learn_about_marine_life(Jayden)) → become_a_conservationalist(Jayden)
+¬love_the_bay(Jayden)
+explores_outdoors(Devin) ∨ reads_books(Devin)
+
+user:
+Translate the following question into first-order logic:
+Devin does not become a conservationist.
+
+assistant:
+¬become_a_conservationalist(Devin)
+

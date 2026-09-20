@@ -62,7 +62,7 @@ def make_nl2narsese_translate_fn() -> TranslateFn:
         sys.path.insert(0, REPO_ROOT)
 
     import bridge  # nl2narsese/bridge.py
-    from driftscript_pipeline import validate_driftscript
+    from wiki_driftscript_pipeline import validate_driftscript
 
     def translate_fn(sentence: str) -> Tuple[List[str], List[str]]:
         statements = bridge.translate_sentence(sentence)
@@ -82,7 +82,7 @@ def make_english_nal_translate_fn() -> TranslateFn:
     if REPO_ROOT not in sys.path:
         sys.path.insert(0, REPO_ROOT)
 
-    from driftscript_pipeline import validate_driftscript
+    from wiki_driftscript_pipeline import validate_driftscript
     from english_nal_bridge import translate_sentence, TranslationError
 
     def translate_fn(sentence: str) -> Tuple[List[str], List[str]]:
